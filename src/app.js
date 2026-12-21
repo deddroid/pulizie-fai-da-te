@@ -137,7 +137,9 @@ for(const c of cards)c.addEventListener('toggle',()=>{if(c.open)requestAnimation
 document.addEventListener('click',e=>{const b=e.target.closest('.close');if(!b)return;const c=b.closest('details.card');c.open=false;reveal(c);});
 function openId(id){
  let use=null;if(ALIAS[id]){use=ALIAS[id][1];id=ALIAS[id][0];}
- const el=id&&document.getElementById(id);if(!el||el.tagName!=='DETAILS')return false;
+ const el=id&&document.getElementById(id);
+ if(el&&el.tagName==='SECTION'){const d=el.querySelector(':scope>details.sect');if(!d)return false;d.open=true;requestAnimationFrame(()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-topOff(),behavior:smooth()}));return true;}
+ if(!el||el.tagName!=='DETAILS')return false;
  if(el.hidden)resetAll();
  if(use&&!usi.includes(use)){usi=[...usi,use];renderUses();}
  el.open=true;
@@ -244,7 +246,7 @@ renderCost();
 $('#labels').innerHTML=R.filter(r=>Q[r.id]&&r.ing&&LAB[r.id]).map(r=>'<label class="lab"><input type="checkbox" class="lab-ck" id="l-'+r.id+'" checked data-nohot><span class="lab-c"><b>'+LAB[r.id][0]+'</b><span>'+Q[r.id][0]+'</span><span class="lab-hz">'+LAB[r.id][1]+'</span><span class="lab-d">'+T.madeOn+'</span></span></label>').join('');
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 if(framed){$('#lab-print').hidden=true;$('#lab-hint').textContent=T.printHint;}
-$('#lab-print').addEventListener('click',()=>{document.body.classList.add('print-labels');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-labels'),500);});
+$('#lab-print').addEventListener('click',()=>{$('#etichette details.sect').open=true;document.body.classList.add('print-labels');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-labels'),500);});
 
 /* ---------- tema: auto, chiaro, scuro ---------- */
 function setTheme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',String(b.dataset.themeSet===t));try{t==='auto'?localStorage.removeItem('pfd-tema'):localStorage.setItem('pfd-tema',t)}catch(e){}}

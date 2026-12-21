@@ -243,6 +243,20 @@ footer{margin:56px 0 32px;color:var(--ink2);font-size:14px;max-width:70ch}
 .up.show{opacity:1;pointer-events:auto;transform:none}
 .up svg{width:22px;height:22px;stroke-width:2.4}
 
+
+/* sezioni di consultazione richiudibili */
+details.sect>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;border-radius:16px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease)}
+details.sect>summary::-webkit-details-marker{display:none}
+details.sect>summary:hover{background:var(--sf2)}
+.sect-t{flex:1;display:grid;gap:2px}
+.sect-t h2{margin:0}
+details.sect>summary .chev{flex:none;background:var(--sf2)}
+details.sect[open]>summary{background:transparent;box-shadow:none;padding-left:0}
+details.sect[open]>summary .sect-t .muted{display:none}
+.sect-b{padding-top:4px}
+main section.fold{margin-top:12px}
+main section.fold:first-of-type,#sicurezza+section.fold{margin-top:56px}
+
 /* PC: filtri e indice in una colonna fissa a sinistra, contenuto largo a destra */
 @media(min-width:700px){
  .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -285,6 +299,7 @@ footer{margin:56px 0 32px;color:var(--ink2);font-size:14px;max-width:70ch}
  .stack td.num{text-align:start;white-space:normal}
  .shop.stack td:first-child{padding-inline-start:12px}
  .shop.stack td:first-child::before{content:none}
+ .legend .mr{grid-template-columns:1fr;justify-items:start}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
@@ -445,40 +460,52 @@ footer{margin:56px 0 32px;color:var(--ink2);font-size:14px;max-width:70ch}
  <div id="sos"></div>
 </section>
 
-<section id="miti">
- <h2>Miti smontati</h2>
+<section id="miti" class="fold">
+ <details class="sect"><summary><span class="sect-t"><h2>Miti smontati</h2><span class="muted">11 convinzioni diffuse confrontate con le prove: bicarbonato e aceto, aceto che disinfetta, oli essenziali e altre.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+ <div class="sect-b">
  <div id="t-miti"></div>
+ </div></details>
 </section>
 
-<section id="spesa">
- <h2>Ingredienti da comprare</h2>
+<section id="spesa" class="fold">
+ <details class="sect"><summary><span class="sect-t"><h2>Ingredienti da comprare</h2><span class="muted">15 ingredienti e attrezzi, dove trovarli in Italia e quanto costano, con le spunte per quello che hai già.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+ <div class="sect-b">
  <p class="muted">Spunta quello che hai già: la spunta resta su questo telefono. Prezzi indicativi rilevati online a dicembre 2026, variano per marca e formato.</p>
  <div id="t-spesa"></div>
+ </div></details>
 </section>
 
-<section id="costi">
- <h2>Quanto si risparmia</h2>
+<section id="costi" class="fold">
+ <details class="sect"><summary><span class="sect-t"><h2>Quanto si risparmia</h2><span class="muted">Fai da te contro prodotti in commercio, ricalcolato con i prezzi del tuo negozio.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+ <div class="sect-b">
  <p class="muted">Costo della dose pronta, solo ingredienti, contro un prodotto commerciale dello stesso tipo (prezzo medio indicativo). Metti i prezzi del tuo negozio e i conti si aggiornano.</p>
  <details class="more" id="prezzi-box"><summary>I tuoi prezzi<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><div><div class="prices" id="prezzi"></div><button type="button" class="btn sm" id="prezzi-reset">Ripristina i prezzi indicativi</button></div></details>
  <div id="t-costi"></div>
+ </div></details>
 </section>
 
-<section id="etichette">
- <h2>Etichette per i flaconi</h2>
+<section id="etichette" class="fold">
+ <details class="sect"><summary><span class="sect-t"><h2>Etichette per i flaconi</h2><span class="muted">Etichette da stampare con contenuto, avvertenze e spazio per la data.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+ <div class="sect-b">
  <p class="muted">Ogni flacone va etichettato con contenuto e data, così nessuno lo scambia con altro o lo mescola. Togli la spunta a quelle che non ti servono e stampa su carta adesiva.</p>
  <div class="row-actions"><button type="button" class="btn pri" id="lab-print">Stampa le etichette scelte</button><span class="muted" id="lab-hint"></span></div>
  <div class="labels" id="labels"></div>
+ </div></details>
 </section>
 
-<section id="scartate">
- <h2>Ricette scartate o sconsigliate</h2>
+<section id="scartate" class="fold">
+ <details class="sect"><summary><span class="sect-t"><h2>Ricette scartate o sconsigliate</h2><span class="muted">Ricette diffuse che non funzionano o sono rischiose, e cosa usare invece.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+ <div class="sect-b">
  <div id="t-scartate"></div>
+ </div></details>
 </section>
 
-<section id="prove">
- <h2>Quanto sono solide le prove</h2>
+<section id="prove" class="fold">
+ <details class="sect"><summary><span class="sect-t"><h2>Quanto sono solide le prove</h2><span class="muted">Cosa vogliono dire prove solide, parziali e deboli.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+ <div class="sect-b">
  <p class="muted">Ogni scheda ha un livello, scritto in alto. Indica quanto è dimostrato che la ricetta funziona e che le dosi sono giuste.</p>
  <div id="t-prove"></div>
+ </div></details>
 </section>
 
 <footer>
@@ -1479,7 +1506,9 @@ for(const c of cards)c.addEventListener('toggle',()=>{if(c.open)requestAnimation
 document.addEventListener('click',e=>{const b=e.target.closest('.close');if(!b)return;const c=b.closest('details.card');c.open=false;reveal(c);});
 function openId(id){
  let use=null;if(ALIAS[id]){use=ALIAS[id][1];id=ALIAS[id][0];}
- const el=id&&document.getElementById(id);if(!el||el.tagName!=='DETAILS')return false;
+ const el=id&&document.getElementById(id);
+ if(el&&el.tagName==='SECTION'){const d=el.querySelector(':scope>details.sect');if(!d)return false;d.open=true;requestAnimationFrame(()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-topOff(),behavior:smooth()}));return true;}
+ if(!el||el.tagName!=='DETAILS')return false;
  if(el.hidden)resetAll();
  if(use&&!usi.includes(use)){usi=[...usi,use];renderUses();}
  el.open=true;
@@ -1586,7 +1615,7 @@ renderCost();
 $('#labels').innerHTML=R.filter(r=>Q[r.id]&&r.ing&&LAB[r.id]).map(r=>'<label class="lab"><input type="checkbox" class="lab-ck" id="l-'+r.id+'" checked data-nohot><span class="lab-c"><b>'+LAB[r.id][0]+'</b><span>'+Q[r.id][0]+'</span><span class="lab-hz">'+LAB[r.id][1]+'</span><span class="lab-d">'+T.madeOn+'</span></span></label>').join('');
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 if(framed){$('#lab-print').hidden=true;$('#lab-hint').textContent=T.printHint;}
-$('#lab-print').addEventListener('click',()=>{document.body.classList.add('print-labels');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-labels'),500);});
+$('#lab-print').addEventListener('click',()=>{$('#etichette details.sect').open=true;document.body.classList.add('print-labels');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-labels'),500);});
 
 /* ---------- tema: auto, chiaro, scuro ---------- */
 function setTheme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',String(b.dataset.themeSet===t));try{t==='auto'?localStorage.removeItem('pfd-tema'):localStorage.setItem('pfd-tema',t)}catch(e){}}
