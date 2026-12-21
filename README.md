@@ -15,7 +15,7 @@ indipendenti (Altroconsumo, Which?). Dove la prova manca, la pagina lo dice.
 
 | Parte | Contenuto |
 |---|---|
-| Ricette | 36 schede in 8 gruppi: dose, posa, conservazione, costo, preparazione, uso, superfici sì e no, sicurezza, livello di prova, fonti |
+| Ricette | 33 schede in 8 gruppi: dose, posa, conservazione, costo, preparazione, uso, superfici sì e no, sicurezza, livello di prova, fonti. Gli anticalcari sono una scheda sola: una soluzione madre al 20% e gli usi a spunte con la diluizione giusta per ciascuno |
 | Livelli di prova | prove solide, parziali o deboli, spiegati in ogni scheda e in una legenda |
 | Scelta rapida | 12 tessere per problema (calcare, grasso, vetri, disinfettare, pavimenti, forno, gioielli, …) |
 | Calcolatore | diluizioni di liquidi (candeggina, alcol) e soluzioni di polveri (acido citrico) |
@@ -29,7 +29,17 @@ indipendenti (Altroconsumo, Which?). Dove la prova manca, la pagina lo dice.
 Un file per lingua, `index.html` (italiano) e `en/index.html` (inglese), senza dipendenze esterne: funzionano anche
 offline. Si aprono dal link sopra, oppure si scarica il file e lo si apre nel browser del telefono o del computer.
 Spunte, date della manutenzione, prezzi e tema scelto restano salvati nel browser del dispositivo.
-Tema automatico, chiaro o scuro con il selettore in alto; pensata prima per il telefono.
+Tema automatico, chiaro o scuro con il selettore in alto. Sul telefono filtri e ricerca stanno in una barra in alto; sul computer in una colonna fissa a sinistra, con l'indice delle sezioni.
+
+## Come si modifica
+
+Le due pagine si generano da `src/`: `style.css` e `app.js` sono comuni, `shell.<lingua>.html` e `data.<lingua>.js` hanno i testi. Dopo una modifica:
+
+```
+python3 build.py
+```
+
+Non modificare a mano `index.html` ed `en/index.html`: vengono riscritti dalla build.
 
 ## Avvertenze
 

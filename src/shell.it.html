@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{const t=localStorage.getItem('pfd-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Pulizie fai da te con le prove</title>
+<meta name="claude:search" content="Ricettario di detergenti per la casa da preparare in casa, ognuno con dosi, uso, superfici adatte, sicurezza, livello di prova scientifica e fonti. Si sceglie il problema da una griglia di icone, si cerca e si filtra; ci sono un calcolatore di diluizioni, una guida per materiale, un calendario di manutenzione degli elettrodomestici, costi con prezzi modificabili ed etichette stampabili per i flaconi. Pagina sobria, chiara o scura, pensata per il telefono.">
+<style>
+<!--CSS-->
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+ <a class="lang" href="en/index.html" hreflang="en" lang="en">English</a>
+ <div class="seg theme" role="group" aria-label="Tema">
+  <button type="button" class="segb" data-theme-set="auto" aria-pressed="true">Auto</button>
+  <button type="button" class="segb" data-theme-set="light" aria-pressed="false">Chiaro</button>
+  <button type="button" class="segb" data-theme-set="dark" aria-pressed="false">Scuro</button>
+ </div>
+</div>
+<header class="top">
+ <h1>Pulizie fai da te, con le prove</h1>
+ <p class="lead">Ricette da preparare in casa che funzionano davvero: dosi, uso, sicurezza e fonti. Dove la prova manca, è scritto.</p>
+ <details class="ainote"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Scritta con l'aiuto dell'intelligenza artificiale: verifica le fonti</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><p><b>Scritta con l'aiuto dell'intelligenza artificiale.</b> Ricette e fonti sono state raccolte con un assistente AI e controllate una per una da revisori, anch'essi AI, che hanno aperto ogni fonte; possono comunque restare errori: non darle per scontate. Prima di usare una ricetta su qualcosa di delicato o di valore, apri la fonte e verifica.</p></details>
+</header>
+
+<div class="layout">
+<aside class="side" aria-label="Cerca e filtra">
+ <div class="search">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Cerca: calcare, forno…" aria-label="Cerca nelle ricette" autocomplete="off">
+   <button id="clear" type="button" aria-label="Cancella ricerca">×</button>
+  </div>
+ <div class="chips scroll" role="group" aria-label="Filtra per stanza o uso e per livello di prova">
+   <button class="chip" data-room="all" aria-pressed="true">Tutte<span class="n"></span></button>
+   <button class="chip" data-room="cucina" aria-pressed="false">Cucina<span class="n"></span></button>
+   <button class="chip" data-room="bagno" aria-pressed="false">Bagno<span class="n"></span></button>
+   <button class="chip" data-room="bucato" aria-pressed="false">Bucato<span class="n"></span></button>
+   <button class="chip" data-room="elettro" aria-pressed="false">Elettrodomestici<span class="n"></span></button>
+   <button class="chip" data-room="casa" aria-pressed="false">Tutta la casa<span class="n"></span></button>
+   <span class="sep" aria-hidden="true"></span>
+   <button class="chip" data-ev="alto" aria-pressed="false" aria-label="Solo prove solide">Prove solide</button>
+   <button class="chip" data-ev="medio" aria-pressed="false" aria-label="Solo prove parziali">Prove parziali</button>
+   <button class="chip" data-ev="basso" aria-pressed="false" aria-label="Solo prove deboli">Prove deboli</button>
+   <a class="chip info" href="#prove" aria-label="Cosa vogliono dire i livelli di prova">?</a>
+  </div>
+ <nav class="toc" aria-label="Sezioni">
+ <a href="#ricette">Ricette</a>
+  <a href="#calcolo">Calcolatore</a>
+  <a href="#materiali">Superfici</a>
+  <a href="#manutenzione">Manutenzione</a>
+  <a href="#sicurezza">Sicurezza</a>
+  <a href="#miti">Miti smontati</a>
+  <a href="#spesa">Da comprare</a>
+  <a href="#costi">Costi</a>
+  <a href="#etichette">Etichette</a>
+  <a href="#scartate">Scartate</a>
+  <a href="#prove">Livelli di prova</a>
+</nav>
+</aside>
+
+<main class="mainc">
+<section class="pick" aria-labelledby="pick-t">
+ <h2 id="pick-t">Cosa devi pulire?</h2>
+ <div class="tiles">
+  <a class="tile" href="#anticalcare"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>Calcare</a>
+  <a class="tile" href="#sgrassatore"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="13" r="6"/><path d="M16 13h5"/><path d="M8 4c0 1 1 1.5 1 2.5M11 3c0 1 1 1.5 1 2.5"/></svg></span>Grasso</a>
+  <a class="tile" href="#vetri"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></span>Vetri</a>
+  <a class="tile" href="#quando-disinfettare"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="M12 9v6M9 12h6"/></svg></span>Disinfettare</a>
+  <a class="tile" href="#g-pavimenti"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15 12 9l9 6-9 6-9-6Z"/><path d="m7.5 12 9 6M16.5 12l-9 6"/></svg></span>Pavimenti</a>
+  <a class="tile" href="#bicarbonato"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><rect x="7" y="12" width="10" height="5" rx="1"/></svg></span>Forno</a>
+  <a class="tile" href="#induzione"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="3"/></svg></span>Piano cottura</a>
+  <a class="tile" href="#microonde"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="6" y="8" width="9" height="8" rx="1"/><path d="M18 9v.01M18 12v.01"/></svg></span>Microonde</a>
+  <a class="tile" href="#percarbonato"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></span>Bucato</a>
+  <a class="tile" href="#muffa"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="7.5" r="2"/><circle cx="14.5" cy="16" r="3.5"/><circle cx="6" cy="17.5" r="1.5"/></svg></span>Muffa</a>
+  <a class="tile" href="#scarichi"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 10h8M7.5 14h9"/></svg></span>Scarichi</a>
+  <a class="tile" href="#g-oggetti"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="m9 5 3-2 3 2-3 3.5L9 5Z"/></svg></span>Gioielli</a>
+ </div>
+</section>
+
+<aside class="alert" aria-labelledby="alert-t">
+ <h2 id="alert-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Mai mescolare</h2>
+ <ul class="mix">
+  <li><b>Candeggina + acidi</b><span>aceto, acido citrico, anticalcare: libera cloro</span></li>
+  <li><b>Candeggina + ammoniaca o alcol</b><span>clorammine, cloroformio</span></li>
+  <li><b>Acqua ossigenata + aceto</b><span>acido peracetico, corrosivo</span></li>
+ </ul>
+ <p>Un prodotto alla volta, risciacqua tra uno e l'altro, finestra aperta. <a href="#sicurezza">Tutte le regole e i centri antiveleni</a></p>
+</aside>
+
+<nav class="sec scroll mob" aria-label="Sezioni">
+ <a href="#ricette">Ricette</a><a href="#calcolo">Calcolatore</a><a href="#materiali">Superfici</a><a href="#manutenzione">Manutenzione</a><a href="#sicurezza">Sicurezza</a><a href="#miti">Miti smontati</a><a href="#spesa">Da comprare</a><a href="#costi">Costi</a><a href="#etichette">Etichette</a><a href="#scartate">Scartate</a><a href="#prove">Livelli di prova</a>
+</nav>
+
+<section id="ricette">
+ <div class="lh"><h2>Ricette</h2><span class="cnt" id="count" aria-live="polite"></span></div>
+ <p class="muted">1 cucchiaio raso di polvere ≈ 15 g, 1 cucchiaino ≈ 5 g. Meglio pesare con la bilancia da cucina.</p>
+ <div id="list"></div>
+ <div class="empty" id="empty"><p>Nessuna ricetta con questi filtri.</p><button type="button" class="btn" id="reset">Mostra tutte</button></div>
+</section>
+
+<section id="calcolo">
+ <h2>Calcolatore di diluizioni</h2>
+ <p class="muted">Scegli una preparazione, poi correggi la concentrazione se l'etichetta del tuo prodotto dice altro.</p>
+ <div class="chips wrapc" role="group" aria-label="Preparazioni pronte" id="presets"></div>
+ <div class="panel calc">
+  <div class="seg" role="group" aria-label="Tipo di preparazione">
+   <button type="button" class="segb" data-mode="liq" aria-pressed="true">Liquido da diluire</button>
+   <button type="button" class="segb" data-mode="pol" aria-pressed="false">Polvere da sciogliere</button>
+  </div>
+  <div class="fields">
+   <label class="field" id="f-from"><span>Concentrazione del prodotto</span><span class="inp"><input id="c-from" type="number" inputmode="decimal" min="0" step="any" value="5"><i>%</i></span></label>
+   <label class="field"><span>Concentrazione voluta</span><span class="inp"><input id="c-to" type="number" inputmode="decimal" min="0" step="any" value="0.1"><i>%</i></span></label>
+   <label class="field"><span>Quantità da preparare</span><span class="inp"><input id="c-vol" type="number" inputmode="numeric" min="0" step="any" value="1000"><i>ml</i></span></label>
+  </div>
+  <output id="c-out" class="result" for="c-from c-to c-vol" aria-live="polite"></output>
+  <p class="muted" id="c-note"></p>
+ </div>
+</section>
+
+<section id="materiali">
+ <h2>Su quale superficie?</h2>
+ <p class="muted">Scegli il materiale: vedi cosa puoi usare, con cautela o mai.</p>
+ <div class="panel"><label class="field"><span>Materiale</span><select id="mat-sel" data-nohot></select></label></div>
+ <div id="mat-out"></div>
+</section>
+
+<section id="manutenzione">
+ <h2>Manutenzione periodica</h2>
+ <p class="muted">Segna quando fai un lavoro: la pagina calcola la prossima volta. Le date restano su questo dispositivo.</p>
+ <div class="panel">
+  <label class="field"><span>Durezza della tua acqua</span>
+   <select id="durezza" data-nohot>
+    <option value="media">Media, 15–30 °f (o non so)</option>
+    <option value="dolce">Dolce, sotto 15 °f</option>
+    <option value="dura">Dura, sopra 30 °f</option>
+   </select>
+  </label>
+  <p class="muted" id="durezza-nota"></p>
+ </div>
+ <div id="mnt"></div>
+</section>
+
+<section id="sicurezza">
+ <h2>Sicurezza e incompatibilità</h2>
+ <p class="lead">Le miscele pericolose nascono quasi sempre da due prodotti usati insieme o in successione senza risciacquo, spesso nel WC o in un secchio.</p>
+ <h3>Coppie da non fare mai</h3>
+ <div id="t-danger"></div>
+ <h3>Protezioni</h3>
+ <div id="t-dpi"></div>
+ <h3>Se succede qualcosa</h3>
+ <div id="sos"></div>
+</section>
+
+<section id="miti">
+ <h2>Miti smontati</h2>
+ <div id="t-miti"></div>
+</section>
+
+<section id="spesa">
+ <h2>Ingredienti da comprare</h2>
+ <p class="muted">Spunta quello che hai già: la spunta resta su questo telefono. Prezzi indicativi rilevati online a dicembre 2026, variano per marca e formato.</p>
+ <div id="t-spesa"></div>
+</section>
+
+<section id="costi">
+ <h2>Quanto si risparmia</h2>
+ <p class="muted">Costo della dose pronta, solo ingredienti, contro un prodotto commerciale dello stesso tipo (prezzo medio indicativo). Metti i prezzi del tuo negozio e i conti si aggiornano.</p>
+ <details class="more" id="prezzi-box"><summary>I tuoi prezzi<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><div><div class="prices" id="prezzi"></div><button type="button" class="btn sm" id="prezzi-reset">Ripristina i prezzi indicativi</button></div></details>
+ <div id="t-costi"></div>
+</section>
+
+<section id="etichette">
+ <h2>Etichette per i flaconi</h2>
+ <p class="muted">Ogni flacone va etichettato con contenuto e data, così nessuno lo scambia con altro o lo mescola. Togli la spunta a quelle che non ti servono e stampa su carta adesiva.</p>
+ <div class="row-actions"><button type="button" class="btn pri" id="lab-print">Stampa le etichette scelte</button><span class="muted" id="lab-hint"></span></div>
+ <div class="labels" id="labels"></div>
+</section>
+
+<section id="scartate">
+ <h2>Ricette scartate o sconsigliate</h2>
+ <div id="t-scartate"></div>
+</section>
+
+<section id="prove">
+ <h2>Quanto sono solide le prove</h2>
+ <p class="muted">Ogni scheda ha un livello, scritto in alto. Indica quanto è dimostrato che la ricetta funziona e che le dosi sono giuste.</p>
+ <div id="t-prove"></div>
+</section>
+
+<footer>
+ <p>Raccolta fatta a dicembre 2026 su fonti di enti sanitari (ISS, CDC, EPA, OMS, ECHA), studi pubblicati, schede di sicurezza e manuali dei produttori. Non sostituisce le istruzioni dell'elettrodomestico né l'etichetta dei prodotti: dove differiscono, vale il produttore.</p>
+</footer>
+</main>
+</div>
+</div>
+
+
+<button id="up" class="up" type="button" aria-label="Torna su"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<script>
+<!--DATA-->
+</script>
+<script>
+<!--APP-->
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-nohot]),textarea,select:not([data-nohot])').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

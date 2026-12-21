@@ -7,91 +7,178 @@
 <title>Pulizie fai da te con le prove</title>
 <meta name="claude:search" content="Ricettario di detergenti per la casa da preparare in casa, ognuno con dosi, uso, superfici adatte, sicurezza, livello di prova scientifica e fonti. Si sceglie il problema da una griglia di icone, si cerca e si filtra; ci sono un calcolatore di diluizioni, una guida per materiale, un calendario di manutenzione degli elettrodomestici, costi con prezzi modificabili ed etichette stampabili per i flaconi. Pagina sobria, chiara o scura, pensata per il telefono.">
 <style>
+/* Palette "Chiaro sistema" + "Grafite" (skill interfacce). Un solo accento: selezione, valore attivo, azione principale, link. */
 :root{color-scheme:light dark;
---bg:light-dark(#f5f5f7,#242424);--sf:light-dark(#ffffff,#363636);--sf2:light-dark(#ececf0,#2d2d2d);
---ink:light-dark(#1d1d1f,#ffffff);--ink2:light-dark(#6e6e73,#a8a8a8);--ink3:light-dark(#8e8e93,#8a8a8a);
---ac:light-dark(#0a6fd6,#5a9cf0);--ac-bg:light-dark(#0a84ff1a,#3584e433);--tr:light-dark(#d1d1d6,#555555);
---line:light-dark(#1d1d1f14,#ffffff17);
---dg:light-dark(#b3261e,#ff8a80);--dg-bg:light-dark(#fdecea,#4a2624);--dg-line:light-dark(#b3261e40,#ff8a8055);
---ok:light-dark(#1b7f3b,#7ad492);--md:light-dark(#9a6700,#e6b450);--lo:light-dark(#8e3b46,#f0a0aa);
+--bg:light-dark(#f5f5f7,#242424);--sf:light-dark(#ffffff,#2f2f2f);--sf2:light-dark(#efeff2,#3a3a3a);
+--ink:light-dark(#1d1d1f,#ffffff);--ink2:light-dark(#5f5f66,#b4b4b4);--ink3:light-dark(#86868b,#8f8f8f);
+--ac:light-dark(#0a6fd6,#6aa8f5);--ac-bg:light-dark(#0a84ff14,#3584e42e);--on-ac:light-dark(#ffffff,#0b1b2e);--tr:light-dark(#d1d1d6,#555555);
+--line:light-dark(#1d1d1f17,#ffffff1c);
+--dg:light-dark(#b3261e,#ff8a80);--dg-bg:light-dark(#fdeeec,#3b2423);--dg-line:light-dark(#b3261e33,#ff8a8040);
+--ok:light-dark(#1b7f3b,#7ad492);--md:light-dark(#8a5c00,#e6b450);--lo:light-dark(#8e3b46,#f0a0aa);
 --ease:cubic-bezier(.23,1,.32,1);
 --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --fh:"Fraunces","Iowan Old Style","Charter","Georgia",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:140px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
 a{color:var(--ac);text-underline-offset:2px}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--ac);outline-offset:2px}
-h1,h2,h3{font-family:var(--fh);font-weight:500;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,8vw,48px);letter-spacing:-.01em}
-h2{font-size:clamp(24px,5.5vw,32px);margin:40px 0 6px}
-h3{font-size:18px;margin:20px 0 6px;font-family:var(--f);font-weight:650}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{line-height:1.12;margin:0}
+h1{font-family:var(--fh);font-weight:500;font-size:clamp(32px,6vw,48px);letter-spacing:-.01em}
+h2{font-family:var(--fh);font-weight:500;font-size:clamp(24px,3.4vw,30px);margin:0 0 8px}
+h3{font-size:17px;font-weight:650;margin:20px 0 6px}
 p{margin:6px 0}
-.wrap{max-width:900px;margin:0 auto;padding:0 16px}
-.lead{color:var(--ink2);max-width:62ch}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .muted{color:var(--ink2);font-size:14px}
-header.top{padding:28px 0 12px}
-.scroll{overflow-x:auto;scrollbar-width:none}
-.scroll::-webkit-scrollbar{display:none}
-nav.sec{display:flex;gap:8px;padding:4px 0 12px;white-space:nowrap}
-nav.sec a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
-nav.sec a.dg{color:var(--dg);box-shadow:inset 0 0 0 1px var(--dg-line)}
+.lead{color:var(--ink2);max-width:60ch;font-size:17px}
 
-/* barra di ricerca */
-.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 0 6px;border-bottom:1px solid var(--line)}
+/* pagina e colonne */
+.page{max-width:1320px;margin:0 auto;padding:0 16px}
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-top:12px;flex-wrap:wrap}
+header.top{padding:8px 0 16px}
+main section{margin-top:56px;scroll-margin-top:140px}
+main section.pick{margin-top:20px}
+#ricette{margin-top:40px}
+
+/* lingua e tema */
+.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.lang:hover{background:var(--sf2)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--sf2)}
+.segb{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
+.segb[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px #0002}
+.seg.theme{display:inline-grid;grid-template-columns:repeat(3,auto);padding:2px}
+.seg.theme .segb{padding:0 12px;font-size:14px}
+
+/* nota sull'IA: una riga, si apre se serve */
+details.ainote{margin-top:14px;max-width:70ch;border-radius:16px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--ink2)}
+details.ainote>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;cursor:pointer;border-radius:16px}
+details.ainote>summary::-webkit-details-marker{display:none}
+details.ainote>summary svg{flex:none;width:18px;height:18px}
+details.ainote>summary span:not(.chev){flex:1}
+details.ainote p{padding:0 14px 12px;margin:0}
+details.ainote b{color:var(--ink)}
+details.ainote[open]>summary .chev{transform:rotate(180deg)}
+
+/* barra laterale: ricerca, filtri, indice */
+.side{position:sticky;top:0;z-index:5;margin:0 -16px;padding:10px 16px 8px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .search{position:relative}
-.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--ink2);pointer-events:none}
-.search input{width:100%;height:48px;border:0;border-radius:999px;padding:0 44px 0 44px;font:inherit;font-size:16px;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--ink2);pointer-events:none;width:18px;height:18px}
+.search input{width:100%;height:48px;border:0;border-radius:999px;padding:0 44px;font:inherit;font-size:16px;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .search input::placeholder{color:var(--ink3)}
+.search input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ac)}
 .search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:20px;cursor:pointer;display:none}
 .search.has button{display:block}
-.chips{display:flex;gap:8px;padding:8px 0 4px;white-space:nowrap}
-.chip{flex:none;height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--sf);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease),color .15s var(--ease)}
-.chip[aria-pressed=true]{background:var(--ac);color:#fff;box-shadow:none}
-.sep{flex:none;width:1px;margin:6px 2px;background:var(--tr)}
-.chip .n{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
-.count{font-size:13px;color:var(--ink2);padding:2px 2px 0;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:8px;padding:8px 0 2px;white-space:nowrap}
+.chips.wrapc{flex-wrap:wrap;white-space:normal}
+.chip{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--sf);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease),color .15s var(--ease)}
+.chip:hover{background:var(--sf2)}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--on-ac);box-shadow:none}
+.chip .n{opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
+.chip.info{justify-content:center;width:44px;padding:0;font-weight:700;color:var(--ac)}
+.chip.sm{height:40px}
+.sep{flex:none;width:1px;margin:8px 2px;background:var(--tr)}
+.toc{display:none}
+nav.sec{display:flex;gap:8px;margin-top:20px;white-space:nowrap}
+nav.sec a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+@media(pointer:fine){.chips,nav.sec{flex-wrap:wrap;white-space:normal}}
 
-/* sicurezza in breve */
-.alert{margin:16px 0 0;background:var(--dg-bg);border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px var(--dg-line)}
-.alert h2{font-family:var(--f);font-weight:700;font-size:17px;color:var(--dg);margin:0 0 8px;display:flex;gap:8px;align-items:center}
-.alert ul{margin:0;padding-left:20px}
-.alert li{margin:4px 0}
-.alert b{color:var(--dg)}
+/* scelta rapida */
+.pick h2{font-family:var(--f);font-size:18px;font-weight:650;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:16px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:13px;font-weight:550;letter-spacing:-.01em;text-align:center;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease),transform .15s var(--ease)}
+.tile:hover{background:var(--sf2)}
+.tile:active{transform:scale(.97)}
+.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sf2);color:var(--ink)}
+.ico svg{width:24px;height:24px}
 
-/* schede */
-#list{display:grid;gap:10px;margin-top:12px}
+/* mai mescolare */
+.alert{margin-top:16px;background:var(--dg-bg);border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--dg-line)}
+.alert h2{font-family:var(--f);font-weight:700;font-size:16px;color:var(--dg);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.alert h2 svg{width:18px;height:18px;stroke-width:2.4}
+.alert .mix{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px;align-items:start}
+.alert .mix li{display:grid}
+.alert .mix b{color:var(--dg)}
+.alert .mix span{color:var(--ink2);font-size:14px}
+.alert p{margin:0;font-size:14px}
+
+/* ricette */
+.lh{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.cnt{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.gh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;color:var(--ink);margin:28px 2px 10px}
+.grp:first-child .gh{margin-top:12px}
+.gh svg{width:18px;height:18px;color:var(--ink2)}
+.grp{scroll-margin-top:140px}
+.cards{display:grid;gap:8px}
 details.card{background:var(--sf);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
-details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;border-radius:16px;transition:background .15s var(--ease)}
+details.card[open]{box-shadow:inset 0 0 0 1.5px var(--ac)}
+details.card>summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:start;border-radius:16px;transition:background .15s var(--ease)}
 details.card>summary::-webkit-details-marker{display:none}
 details.card>summary:hover{background:var(--sf2)}
-.ttl{font-weight:650;font-size:17px;line-height:1.3}
-.sub{grid-column:1;color:var(--ink2);font-size:14px;line-height:1.4}
-.chev{grid-row:1/3;grid-column:2;align-self:center;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--sf2);color:var(--ink2);transition:transform .2s var(--ease)}
+.cico{grid-row:1/4;grid-column:1;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sf2);color:var(--ink2)}
+.cico svg{width:22px;height:22px}
+.ttl{grid-column:2;font-weight:650;font-size:17px;line-height:1.3}
+.sub{grid-column:2;color:var(--ink2);font-size:14px;line-height:1.4}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px}
+.rm{font-size:13px;color:var(--ink3)}
+details.card[open]>summary .sub{display:none}
+.chev{grid-row:1/3;grid-column:3;align-self:center;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--ink2);transition:transform .2s var(--ease)}
+.chev svg{width:18px;height:18px;stroke-width:2.2}
 details[open]>summary .chev{transform:rotate(180deg)}
-.tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.tag{font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;background:var(--sf2);color:var(--ink2)}
-.ev{font-weight:650}
-.ev.alto{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-.ev.medio{color:var(--md);background:color-mix(in srgb,var(--md) 16%,transparent)}
-.ev.basso{color:var(--lo);background:color-mix(in srgb,var(--lo) 16%,transparent)}
-.body{padding:0 16px 16px}
-.verdict{background:var(--sf2);border-radius:12px;padding:12px 14px;margin-top:2px}
-.verdict b{display:block;margin-bottom:2px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tag{display:inline-block;white-space:nowrap;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;background:var(--sf2);color:var(--ink2);font-weight:600}
+.ev.alto{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.ev.medio{color:var(--md);background:color-mix(in srgb,var(--md) 15%,transparent)}
+.ev.basso{color:var(--lo);background:color-mix(in srgb,var(--lo) 15%,transparent)}
+.body{padding:4px 16px 16px}
+p.verdict{font-size:18px;font-weight:650;line-height:1.35;margin:0 0 8px}
+.evl{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;margin:0 0 14px;font-size:14px;color:var(--ink2)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 12px}
+.facts div{background:var(--sf2);border-radius:12px;padding:10px 12px}
+.facts dt{font-size:12px;color:var(--ink2)}
+.facts dd{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.35}
+details.more{margin:8px 0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+details.more>summary{list-style:none;cursor:pointer;min-height:44px;padding:0 6px 0 14px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;border-radius:12px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:hover{background:var(--sf2)}
+details.more>div{padding:0 14px 12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
 .yes,.no{border-radius:12px;padding:10px 14px;background:var(--sf2)}
-.yes h4,.no h4{margin:0 0 4px;font-size:14px}
+.yes h4,.no h4{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:14px}
+.yes h4 svg,.no h4 svg{width:16px;height:16px;stroke-width:2.6}
 .yes h4{color:var(--ok)}.no h4{color:var(--dg)}
 .yes ul,.no ul{margin:0;padding-left:18px;font-size:15px}
-.warn{margin-top:12px;border-radius:12px;padding:10px 14px;background:var(--dg-bg);box-shadow:inset 0 0 0 1px var(--dg-line)}
+.warn{margin-top:12px;border-radius:12px;padding:10px 14px;background:var(--dg-bg)}
 .warn h4{margin:0 0 4px;font-size:14px;color:var(--dg)}
 .warn ul{margin:0;padding-left:18px;font-size:15px}
 ol.steps{padding-left:22px;margin:6px 0}
 ol.steps li{margin:4px 0}
 ol.src{padding-left:22px;margin:6px 0;font-size:14px;color:var(--ink2)}
 ol.src li{margin:4px 0;overflow-wrap:anywhere}
+.rooms{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sf2);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s var(--ease)}
+.btn:hover{background:var(--tr)}
+.btn.sm{padding:0 14px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink2)}
+.btn.pri{background:var(--ac);color:var(--on-ac)}
+.btn.pri:hover{background:color-mix(in srgb,var(--ac) 88%,#000)}
+.body .close{margin-top:16px;width:100%}
 .empty{display:none;padding:24px;text-align:center;color:var(--ink2);background:var(--sf);border-radius:16px}
+.empty .btn{margin-top:8px}
+
+/* anticalcare: usi a spunte */
+.uses{margin:16px 0 4px;padding:14px;border-radius:16px;background:var(--sf2)}
+.uses-q{margin:0;font-weight:650}
+.uses .chips{padding-top:10px}
+.uses .chip{background:var(--sf)}
+.uses .chip[aria-pressed=true]{background:var(--ac)}
+.uses-tot{margin:12px 0 10px;font-size:15px}
+.use-list{display:grid;gap:8px}
+.use{background:var(--sf);border-radius:12px;padding:12px 14px}
+.use-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.use-dose{display:flex;gap:12px;align-items:center;margin:8px 0}
+.pct{flex:none;display:grid;place-items:center;min-width:64px;height:44px;padding:0 10px;border-radius:999px;background:var(--ac-bg);color:var(--ac);font-weight:700;font-variant-numeric:tabular-nums}
 
 /* tabelle */
 .tbl{overflow-x:auto;margin:8px 0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:var(--sf)}
@@ -101,67 +188,15 @@ th{font-size:13px;font-weight:600;color:var(--ink2);background:var(--sf2)}
 tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .body .tbl{background:transparent}
+.ing td:not(:first-child),.ing th:not(:first-child){width:24%}
 .danger td:first-child{font-weight:600}
 .ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:-10px 0;cursor:pointer;font-weight:600}
 .ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ac)}
 .shop tr.got .ck span{text-decoration:line-through;color:var(--ink2)}
-.ing td:not(:first-child),.ing th:not(:first-child){width:24%}
-details.card[open]>summary .sub{display:none}
-footer{margin:48px 0 32px;color:var(--ink2);font-size:14px}
-section,.grp{scroll-margin-top:128px}
 
-/* scelta rapida */
-.pick{margin:8px 0 0}
-.pick h2{font-size:20px;margin:0 0 10px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:16px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:13px;font-weight:550;letter-spacing:-.01em;text-align:center;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease),transform .15s var(--ease)}
-.tile:hover{background:var(--sf2)}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.tile:active{transform:scale(.97)}
-.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--ac-bg);color:var(--ac)}
-svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ico svg{width:24px;height:24px}
-.alert .mix{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}
-.alert .mix li{display:grid;margin:0}
-.alert .mix span{color:var(--ink2);font-size:14px}
-.alert p{margin:0;font-size:14px}
-nav.sec{padding:16px 0 12px}
-.lh{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
-.cnt{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
-.gh{font-size:13px;font-weight:600;color:var(--ink2);margin:20px 4px 8px}
-.grp:first-child .gh{margin-top:8px}
-.cards{display:grid;gap:8px}
-.where{flex:1;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-details.card .tags{flex-wrap:nowrap;align-items:center}
-.tag{flex:none}
-p.verdict{font-size:17px;margin:0 0 12px;background:none;padding:0}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 12px}
-.facts div{background:var(--sf2);border-radius:12px;padding:10px 12px}
-.facts dt{font-size:12px;color:var(--ink2)}
-.facts dd{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.35}
-details.more{margin:8px 0;border-radius:12px;background:var(--sf2)}
-details.more>summary{list-style:none;cursor:pointer;min-height:44px;padding:0 8px 0 14px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;border-radius:12px}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>div{padding:0 14px 12px}
-details.more .chev{width:28px;height:28px;background:transparent}
-details.more[open]>summary .chev{transform:rotate(180deg)}
-.chev svg{width:16px;height:16px;stroke-width:2.4}
-.yes h4,.no h4{display:flex;align-items:center;gap:6px}
-.yes h4 svg,.no h4 svg{width:16px;height:16px;stroke-width:2.6}
-.cols{margin-top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sf2);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s var(--ease)}
-.btn:hover{background:var(--tr)}
-.body .close{margin-top:16px;width:100%}
-.empty .btn{margin-top:8px;background:var(--ac);color:#fff}
-.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border:0;border-radius:999px;background:var(--sf);color:var(--ink);box-shadow:0 2px 12px #0002,inset 0 0 0 1px var(--line);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
-.up.show{opacity:1;pointer-events:auto;transform:none}
-.up svg{width:22px;height:22px;stroke-width:2.4}
 /* strumenti */
-.chips.wrapc{flex-wrap:wrap;white-space:normal}
 .panel{background:var(--sf);border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px var(--line);margin-top:12px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--sf2);margin-bottom:14px}
-.segb{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
-.segb[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px #0002}
+.calc .seg{margin-bottom:14px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .field{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
 .field.row{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;color:var(--ink);font-size:15px;padding:4px 0}
@@ -174,25 +209,24 @@ select{height:44px;border:0;border-radius:12px;padding:0 12px;background:var(--b
 .result{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ac-bg)}
 .result .big{font-family:var(--fh);font-size:34px;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums}
 #c-note{margin-top:8px}
-.mat-tip{margin:0 0 10px;font-weight:600}
+.mat-tip{margin:14px 0 10px;font-weight:650}
 .mlist{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
-.mr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--sf2)}
+.mr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line)}
 .mv{min-width:6.6em;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;text-align:center}
-.mr.si .mv{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-.mr.cauto .mv{color:var(--md);background:color-mix(in srgb,var(--md) 16%,transparent)}
-.mr.no .mv{color:var(--dg);background:color-mix(in srgb,var(--dg) 14%,transparent)}
+.mr.si .mv{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.mr.cauto .mv{color:var(--md);background:color-mix(in srgb,var(--md) 15%,transparent)}
+.mr.no .mv{color:var(--dg);background:color-mix(in srgb,var(--dg) 13%,transparent)}
+.legend .mr{align-items:center}
+.legend .tag{font-size:13px;padding:6px 10px}
+.mgrid{display:grid;gap:8px}
 .mrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
-.mi{display:grid;gap:2px;flex:1 1 240px}
+.mi{display:grid;gap:2px;flex:1 1 220px}
 .mi .muted{font-size:13px}
 .ma{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sf2);color:var(--ink2);font-variant-numeric:tabular-nums}
-.st.late{color:var(--dg);background:color-mix(in srgb,var(--dg) 14%,transparent)}
-.st.soon{color:var(--md);background:color-mix(in srgb,var(--md) 16%,transparent)}
-.st.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
-.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
-.btn.ghost{background:transparent;color:var(--ink2)}
-.btn.pri{background:var(--ac);color:#fff}
-.btn.pri:hover{background:color-mix(in srgb,var(--ac) 88%,#000)}
+.st.late{color:var(--dg);background:color-mix(in srgb,var(--dg) 13%,transparent)}
+.st.soon{color:var(--md);background:color-mix(in srgb,var(--md) 15%,transparent)}
+.st.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}
 .prices{display:grid;gap:4px;margin-bottom:12px}
 #prezzi-box>div{padding-top:4px}
 .row-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 12px}
@@ -204,42 +238,42 @@ select{height:44px;border:0;border-radius:12px;padding:0 12px;background:var(--b
 .lab-hz{color:#b3261e;font-weight:600}
 .lab-d{color:#6e6e73;padding-top:4px}
 .lab:has(.lab-ck:not(:checked)) .lab-c{opacity:.45}
-@media print{
- body.print-labels *{visibility:hidden}
- body.print-labels #labels,body.print-labels #labels *{visibility:visible}
- body.print-labels #labels{position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(2,1fr)}
- body.print-labels .lab-ck{display:none}
- body.print-labels .lab:has(.lab-ck:not(:checked)){display:none}
- body.print-labels .lab-c{break-inside:avoid;opacity:1}
- .up{display:none}
+footer{margin:56px 0 32px;color:var(--ink2);font-size:14px;max-width:70ch}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border:0;border-radius:999px;background:var(--sf);color:var(--ink);box-shadow:0 2px 12px #0002,inset 0 0 0 1px var(--line);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.up.show{opacity:1;pointer-events:auto;transform:none}
+.up svg{width:22px;height:22px;stroke-width:2.4}
+
+/* PC: filtri e indice in una colonna fissa a sinistra, contenuto largo a destra */
+@media(min-width:700px){
+ .tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .alert .mix{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
-/* barra in alto, nota IA, icone */
-.topbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-top:12px;flex-wrap:wrap}
-.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
-.lang:hover{background:var(--sf)}
-.seg.theme{display:inline-grid;grid-template-columns:repeat(3,auto);margin:0;padding:2px}
-.seg.theme .segb{min-height:40px;padding:0 12px;font-size:14px}
-header.top{padding-top:8px}
-.ainote{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:16px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--ink2);max-width:70ch}
-.ainote svg{flex:none;width:20px;height:20px;color:var(--ac);margin-top:1px}
-.ainote b{color:var(--ink)}
-details.card>summary{grid-template-columns:40px minmax(0,1fr) auto}
-.cico{grid-row:1/4;grid-column:1;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ac-bg);color:var(--ac)}
-.cico svg{width:22px;height:22px}
-.ttl,.sub,.tags{grid-column:2}
-.chev{grid-column:3}
-.tag{white-space:nowrap}
-.tag.rm{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-details.card .tags{flex-wrap:wrap}
-.evl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;font-size:14px;color:var(--ink2)}
-.cwhere{margin:-4px 0 12px}
-.rooms{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:14px}
-.chip.sm{height:40px}
-.chip.info{display:inline-grid;place-items:center;width:44px;padding:0;text-decoration:none;font-weight:700;color:var(--ac)}
-.gh{display:flex;align-items:center;gap:8px}
-.gh svg{width:18px;height:18px;color:var(--ac)}
-.legend .mr{grid-template-columns:auto minmax(0,1fr);align-items:center;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line)}
-.legend .tag{font-size:13px;padding:6px 10px}
+@media(min-width:1000px){
+ .page{padding:0 32px}
+ html{scroll-padding-top:24px}
+ main section,.grp{scroll-margin-top:24px}
+ .layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:40px;align-items:start}
+ .side{top:16px;margin:0;padding:16px;border:0;border-radius:20px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;max-height:calc(100vh - 32px);overflow:auto}
+ .side .search input{background:var(--bg)}
+ .side .chips{flex-wrap:wrap;white-space:normal;padding-top:12px}
+ .side .chips{gap:6px}
+ .side .chip{height:36px;padding:0 12px;font-size:13px}
+ .side .chip.info{width:36px}
+ .side .sep{flex-basis:100%;height:1px;width:auto;margin:4px 0;background:var(--line)}
+ .toc{display:grid;gap:2px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+ .toc a{display:flex;align-items:center;min-height:34px;padding:0 12px;border-radius:12px;color:var(--ink2);text-decoration:none;font-size:14px}
+ .toc a:hover{background:var(--sf2);color:var(--ink)}
+ .toc a.on{background:var(--ac-bg);color:var(--ac);font-weight:600}
+ nav.sec.mob{display:none}
+ main section.pick{margin-top:0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards details.card[open]{grid-column:1/-1}
+ .mlist.two,.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .calc .fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1400px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* telefono: tabelle impilate */
 @media(max-width:600px){
  table{font-size:14px}
  .stack thead{display:none}
@@ -253,12 +287,22 @@ details.card .tags{flex-wrap:wrap}
  .shop.stack td:first-child::before{content:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.bar,nav.sec{display:none}details.card{break-inside:avoid}}
+@media print{
+ .side,nav.sec,.topbar,.up{display:none}
+ details.card{break-inside:avoid}
+ body.print-labels *{visibility:hidden}
+ body.print-labels #labels,body.print-labels #labels *{visibility:visible}
+ body.print-labels #labels{position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(2,1fr)}
+ body.print-labels .lab-ck{display:none}
+ body.print-labels .lab:has(.lab-ck:not(:checked)){display:none}
+ body.print-labels .lab-c{break-inside:avoid;opacity:1}
+}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
 <div class="topbar">
  <a class="lang" href="en/index.html" hreflang="en" lang="en">English</a>
  <div class="seg theme" role="group" aria-label="Tema">
@@ -270,9 +314,45 @@ details.card .tags{flex-wrap:wrap}
 <header class="top">
  <h1>Pulizie fai da te, con le prove</h1>
  <p class="lead">Ricette da preparare in casa che funzionano davvero: dosi, uso, sicurezza e fonti. Dove la prova manca, è scritto.</p>
- <p class="ainote"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><b>Scritta con l'aiuto dell'intelligenza artificiale.</b> Ricette e fonti sono state raccolte con un assistente AI e controllate una per una da revisori, anch'essi AI, che hanno aperto ogni fonte; possono comunque restare errori: non darle per scontate. Prima di usare una ricetta su qualcosa di delicato o di valore, apri la fonte e verifica.</span></p>
+ <details class="ainote"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Scritta con l'aiuto dell'intelligenza artificiale: verifica le fonti</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><p><b>Scritta con l'aiuto dell'intelligenza artificiale.</b> Ricette e fonti sono state raccolte con un assistente AI e controllate una per una da revisori, anch'essi AI, che hanno aperto ogni fonte; possono comunque restare errori: non darle per scontate. Prima di usare una ricetta su qualcosa di delicato o di valore, apri la fonte e verifica.</p></details>
 </header>
 
+<div class="layout">
+<aside class="side" aria-label="Cerca e filtra">
+ <div class="search">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Cerca: calcare, forno…" aria-label="Cerca nelle ricette" autocomplete="off">
+   <button id="clear" type="button" aria-label="Cancella ricerca">×</button>
+  </div>
+ <div class="chips scroll" role="group" aria-label="Filtra per stanza o uso e per livello di prova">
+   <button class="chip" data-room="all" aria-pressed="true">Tutte<span class="n"></span></button>
+   <button class="chip" data-room="cucina" aria-pressed="false">Cucina<span class="n"></span></button>
+   <button class="chip" data-room="bagno" aria-pressed="false">Bagno<span class="n"></span></button>
+   <button class="chip" data-room="bucato" aria-pressed="false">Bucato<span class="n"></span></button>
+   <button class="chip" data-room="elettro" aria-pressed="false">Elettrodomestici<span class="n"></span></button>
+   <button class="chip" data-room="casa" aria-pressed="false">Tutta la casa<span class="n"></span></button>
+   <span class="sep" aria-hidden="true"></span>
+   <button class="chip" data-ev="alto" aria-pressed="false" aria-label="Solo prove solide">Prove solide</button>
+   <button class="chip" data-ev="medio" aria-pressed="false" aria-label="Solo prove parziali">Prove parziali</button>
+   <button class="chip" data-ev="basso" aria-pressed="false" aria-label="Solo prove deboli">Prove deboli</button>
+   <a class="chip info" href="#prove" aria-label="Cosa vogliono dire i livelli di prova">?</a>
+  </div>
+ <nav class="toc" aria-label="Sezioni">
+ <a href="#ricette">Ricette</a>
+  <a href="#calcolo">Calcolatore</a>
+  <a href="#materiali">Superfici</a>
+  <a href="#manutenzione">Manutenzione</a>
+  <a href="#sicurezza">Sicurezza</a>
+  <a href="#miti">Miti smontati</a>
+  <a href="#spesa">Da comprare</a>
+  <a href="#costi">Costi</a>
+  <a href="#etichette">Etichette</a>
+  <a href="#scartate">Scartate</a>
+  <a href="#prove">Livelli di prova</a>
+</nav>
+</aside>
+
+<main class="mainc">
 <section class="pick" aria-labelledby="pick-t">
  <h2 id="pick-t">Cosa devi pulire?</h2>
  <div class="tiles">
@@ -301,35 +381,10 @@ details.card .tags{flex-wrap:wrap}
  <p>Un prodotto alla volta, risciacqua tra uno e l'altro, finestra aperta. <a href="#sicurezza">Tutte le regole e i centri antiveleni</a></p>
 </aside>
 
-<nav class="sec scroll" aria-label="Sezioni">
+<nav class="sec scroll mob" aria-label="Sezioni">
  <a href="#ricette">Ricette</a><a href="#calcolo">Calcolatore</a><a href="#materiali">Superfici</a><a href="#manutenzione">Manutenzione</a><a href="#sicurezza">Sicurezza</a><a href="#miti">Miti smontati</a><a href="#spesa">Da comprare</a><a href="#costi">Costi</a><a href="#etichette">Etichette</a><a href="#scartate">Scartate</a><a href="#prove">Livelli di prova</a>
 </nav>
-</div>
 
-<div class="bar">
- <div class="wrap">
-  <div class="search">
-   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-   <input id="q" type="search" placeholder="Cerca: calcare, forno, muffa, vetri…" aria-label="Cerca nelle ricette" autocomplete="off">
-   <button id="clear" type="button" aria-label="Cancella ricerca">×</button>
-  </div>
-  <div class="chips scroll" role="group" aria-label="Filtra per stanza o uso e per livello di prova">
-   <button class="chip" data-room="all" aria-pressed="true">Tutte<span class="n"></span></button>
-   <button class="chip" data-room="cucina" aria-pressed="false">Cucina<span class="n"></span></button>
-   <button class="chip" data-room="bagno" aria-pressed="false">Bagno<span class="n"></span></button>
-   <button class="chip" data-room="bucato" aria-pressed="false">Bucato<span class="n"></span></button>
-   <button class="chip" data-room="elettro" aria-pressed="false">Elettrodomestici<span class="n"></span></button>
-   <button class="chip" data-room="casa" aria-pressed="false">Tutta la casa<span class="n"></span></button>
-   <span class="sep" aria-hidden="true"></span>
-   <button class="chip" data-ev="alto" aria-pressed="false" aria-label="Solo prove solide">Prove solide</button>
-   <button class="chip" data-ev="medio" aria-pressed="false" aria-label="Solo prove parziali">Prove parziali</button>
-   <button class="chip" data-ev="basso" aria-pressed="false" aria-label="Solo prove deboli">Prove deboli</button>
-   <a class="chip info" href="#prove" aria-label="Cosa vogliono dire i livelli di prova">?</a>
-  </div>
- </div>
-</div>
-
-<main class="wrap">
 <section id="ricette">
  <div class="lh"><h2>Ricette</h2><span class="cnt" id="count" aria-live="polite"></span></div>
  <p class="muted">1 cucchiaio raso di polvere ≈ 15 g, 1 cucchiaino ≈ 5 g. Meglio pesare con la bilancia da cucina.</p>
@@ -430,7 +485,11 @@ details.card .tags{flex-wrap:wrap}
  <p>Raccolta fatta a dicembre 2026 su fonti di enti sanitari (ISS, CDC, EPA, OMS, ECHA), studi pubblicati, schede di sicurezza e manuali dei produttori. Non sostituisce le istruzioni dell'elettrodomestico né l'etichetta dei prodotti: dove differiscono, vale il produttore.</p>
 </footer>
 </main>
+</div>
+</div>
 
+
+<button id="up" class="up" type="button" aria-label="Torna su"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <script>
 /* FONTI: tutte aperte e controllate a dicembre 2026 */
 const S={
@@ -495,68 +554,41 @@ usgs:{t:`USGS Water Science School: perché il sapone fa residui con l'acqua dur
 easyoff:{t:`Scheda di sicurezza Easy-Off Heavy Duty, 2021 (PDF): idrossido di sodio, corrosivo`,u:`https://rbnainfo.com/MSDS/US/HDOvenCleanerEN1202021.pdf`}
 };
 
+Object.assign(S,{
+sccs2012:{t:`SCCS (Commissione europea), parere sugli allergeni delle fragranze, 2012 (PDF): 82 allergeni, nessuna soglia sicura per gli estratti naturali`,u:`https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf`},
+skold2002:{t:`Sköld e coll., Contact Dermatitis 2002: il linalolo ossidato all'aria diventa sensibilizzante`,u:`https://pubmed.ncbi.nlm.nih.gov/12084079/`},
+brared2016:{t:`Bråred Christensson e coll., Contact Dermatitis 2016: limonene e linalolo ossidati, reazioni nel 5–7% dei pazienti`,u:`https://pubmed.ncbi.nlm.nih.gov/26918793/`},
+reg648:{t:`Reg. CE 648/2004 sui detergenti, allegato VII: allergeni in etichetta oltre lo 0,01%`,u:`https://www.legislation.gov.uk/eur/2004/648/annex/VII`},
+singer2006:{t:`Singer e coll., Indoor Air 2006: emissioni di terpeni da detergenti all'olio di pino`,u:`https://pubmed.ncbi.nlm.nih.gov/16683937/`},
+destaillats2006:{t:`Destaillats e coll., ES&T 2006: terpeni + ozono formano formaldeide e particelle`,u:`https://pubmed.ncbi.nlm.nih.gov/16903280/`},
+carb:{t:`California Air Resources Board, Cleaning products and indoor air quality`,u:`https://ww2.arb.ca.gov/resources/fact-sheets/cleaning-products-indoor-air-quality`},
+ufsp:{t:`Ufficio federale della sanità pubblica (Svizzera), Oli essenziali`,u:`https://www.bag.admin.ch/it/olii-essenziali`},
+merckvet:{t:`Merck Veterinary Manual, intossicazioni da oli essenziali negli animali, 2025`,u:`https://www.merckvetmanual.com/toxicology/household-hazards/toxicoses-from-essential-oils-in-animals`},
+aspca_oil:{t:`ASPCA, gli oli essenziali sono pericolosi per gli animali?`,u:`https://www.aspcapro.org/resource/are-essential-oils-dangerous-pets`},
+mja2020:{t:`Lee e coll., Med J Aust 2020: 4.412 esposizioni a oli essenziali, metà in bambini di 1–4 anni`,u:`https://www.mja.com.au/journal/2020/212/3/essential-oil-exposures-australia-analysis-cases-reported-nsw-poisons`},
+rch:{t:`Royal Children's Hospital Melbourne, linea guida sull'avvelenamento da oli essenziali`,u:`https://www.rch.org.au/clinicalguide/guideline_index/Essential_Oil_Poisoning/`},
+carson2006:{t:`Carson e coll., Clin Microbiol Rev 2006: il tea tree agisce da concentrazioni dello 0,5–8%`,u:`https://pmc.ncbi.nlm.nih.gov/articles/PMC1360273/`},
+epa25b:{t:`EPA, pesticidi "a rischio minimo": non possono dichiarare di disinfettare`,u:`https://www.epa.gov/minimum-risk-pesticides/conditions-minimum-risk-pesticides`},
+wang2019:{t:`Wang e coll., ES&T 2019: il limonene reagisce con la candeggina e forma particelle clorurate`,u:`https://pubmed.ncbi.nlm.nih.gov/31576741/`},
+pc_limonene:{t:`PubChem, limonene: infiammabile, irritante, allergizzante (H226, H315, H317)`,u:`https://pubchem.ncbi.nlm.nih.gov/compound/440917`}
+});
+
 /* RICETTE */
 const R=[
-{id:`anticalcare`,t:`Anticalcare spray all'acido citrico`,s:`Rubinetti, box doccia, lavelli, sanitari`,rooms:[`bagno`,`cucina`],ev:`alto`,
-v:`Funziona, ed è il migliore del test.`,
-why:`L'acido citrico (pKa 3,1) trasforma il carbonato di calcio del calcare in sali solubili e anidride carbonica, e lega il calcio (chelazione), così non si rideposita. Nel test Altroconsumo del 2026 la soluzione al 20% ha preso 78/100, più degli 8 spray provati (il migliore, Chanteclair, 72/100); l'aceto è risultato meno efficace.`,
+{id:`anticalcare`,t:`Anticalcare all'acido citrico`,s:`Una bottiglia al 20%, diluita per ogni uso`,rooms:[`bagno`,`cucina`,`elettro`,`bucato`],ev:`alto`,
+v:`Funziona, ed è il migliore del test; per ogni uso cambia solo quanto lo diluisci.`,
+why:`L'acido citrico (pKa 3,1) trasforma il carbonato di calcio del calcare in sali solubili e anidride carbonica, e lega il calcio (chelazione), così non si rideposita. Nel test Altroconsumo del 2026 la soluzione al 20% ha preso 78/100, più degli 8 spray provati (il migliore, Chanteclair, 72/100); l'aceto è risultato meno efficace.<br><br><b>Perché non usare il 20% ovunque?</b> Sulle superfici serve forza. Negli elettrodomestici le fonti indicano soluzioni più diluite (macchina del caffè 5–7%, bollitore circa 3%): basta meno acido, si risciacqua meglio e si stressano meno guarnizioni e circuiti; De'Longhi scrive che l'efficacia "dipende dalla corretta diluizione", e a caldo il citrato di calcio è meno solubile. Per questo conviene <b>una sola bottiglia al 20%</b>, la soluzione madre, da diluire secondo l'uso.`,
+extra:`<div data-uses></div>`,
 ing:[[`Acido citrico anidro`,`100 g`,`200 g`],[`Acqua demineralizzata (o del rubinetto)`,`fino a 500 ml`,`fino a 1 l`]],
-steps:[`Pesa l'acido citrico e mettilo nel flacone con un imbuto.`,`Aggiungi acqua tiepida fino a metà, chiudi e agita finché è limpida.`,`Completa con acqua fino al volume, agita ancora, scrivi sul flacone "Acido citrico 20%" e la data.`],
-use:`Spruzza sul calcare, lascia agire <b>5–10 minuti</b>, passa la spugna e <b>risciacqua bene</b> con acqua, poi asciuga. Su incrostazioni spesse puoi appoggiare carta da cucina imbevuta e lasciarla agire più a lungo (tempo non indicato dalle fonti: controlla ogni 15 minuti). Per i vetri basta il 10% (metà dose).`,
-yes:[`acciaio inox (rubinetti, lavelli)`,`vetro e box doccia`,`ceramica e sanitari`,`piastrelle smaltate`],
-no:[`marmo, travertino, pietre calcaree (anche lucidate o sigillate)`,`fughe cementizie, se usato spesso`,`alluminio`,`rame, argento, oro, vasche smaltate, legno verniciato (sconsigliati da Altroconsumo)`],
-keep:`Flacone chiuso, al riparo dalla luce. Le fonti non danno una durata: con acqua demineralizzata e flacone pulito dura alcune settimane; se diventa torbida o compaiono filamenti, buttala.`,
-safe:[`Irrita gli occhi: spruzza dal basso e non verso il viso; occhiali se pulisci in alto (doccia).`,`Guanti e occhiali quando prepari e usi la soluzione al 20% (lo indica Altroconsumo).`,`<b>Mai con la candeggina</b>, nemmeno in successione senza risciacquo: libera cloro.`],
-cost:[[`1 litro`,`≈ 3 € (2,97 € nel test)`,`≈ 3,9 €/l (Smac, prezzo del test)`]],costNote:`Altroconsumo ha calcolato 2,97 €/l per la sua soluzione al 20%; con acido citrico in sacchi da 1–5 kg si spende meno.`,
-src:[`ac_test`,`ac_citrico`,`ac_limone`,`pka`,`hc_citric`,`nsi`,`hg_fughe`,`seri`]},
-
-{id:`bollitore`,t:`Bollitore senza calcare`,s:`Acido citrico in acqua appena bollita`,rooms:[`elettro`,`cucina`],ev:`medio`,
-v:`Funziona: stesso risultato dell'aceto, senza odore.`,
-why:`Stessa chimica dell'anticalcare spray. Which? lo indica efficace quanto l'aceto e Altroconsumo indica 30 g per litro, ma nessuno dei due ha testato questa ricetta.`,
-ing:[[`Acido citrico anidro`,`15 g (1 cucchiaio)`,`30 g (2 cucchiai)`],[`Acqua`,`500 ml`,`1 l`]],
-steps:[`Riempi il bollitore d'acqua fino a metà o al livello indicato in tabella e portala a ebollizione.`,`Spegni, aggiungi l'acido citrico (fa un po' di schiuma).`,`Lascia agire 15–20 minuti.`],
-use:`Svuota, risciacqua, fai bollire una volta acqua pulita e buttala. Circa una volta al mese (Which?, Altroconsumo), più spesso con acqua dura.`,
-yes:[`bollitori in acciaio inox, vetro, plastica`],no:[`bollitori in alluminio`],
-keep:`Si prepara al momento.`,
-safe:[`Attenzione al vapore e alla schiuma quando versi l'acido nell'acqua calda.`],
-cost:[[`Una pulizia`,`≈ 0,10–0,30 €`,`decalcificante specifico: alcuni euro`]],
-src:[`which_kettle`,`ac_calcare`,`ac_citrico`]},
-
-{id:`caffe`,t:`Decalcificante per macchina del caffè`,s:`Solo dove il manuale lo permette`,rooms:[`elettro`,`cucina`],ev:`medio`,
-v:`Funziona, ma prima leggi il manuale.`,
-why:`Altroconsumo indica una soluzione al 5–7% e la considera più efficace dell'aceto. De'Longhi, Bosch e Nespresso sconsigliano l'aceto (odori, danni alle parti interne). Jura chiede solo le sue pastiglie: altri decalcificanti, scrive, possono danneggiare la macchina o lasciare residui. A caldo il citrato di calcio è meno solubile: per questo si usa la soluzione diluita e si risciacqua bene.`,
-ing:[[`Acido citrico anidro`,`30 g`,`60 g`],[`Acqua`,`fino a 500 ml`,`fino a 1 l`]],
-steps:[`Sciogli l'acido citrico nell'acqua in una caraffa, non versare la polvere nella macchina.`,`Togli il filtro addolcitore se c'è.`,`Versa la soluzione nel serbatoio.`],
-use:`Avvia il programma di decalcificazione della macchina, o fai scorrere la soluzione a tazze dall'erogatore e dal vapore, con qualche pausa. Poi almeno <b>un serbatoio di acqua pulita</b> per risciacquare (due per prudenza). Frequenza: quella del manuale.`,
-yes:[`macchine a cialde, capsule e moka elettriche il cui manuale non vieta l'acido citrico`],no:[`superautomatiche che richiedono il decalcificante della marca`,`macchine con parti in alluminio a contatto (es. caldaia in alluminio)`],
-keep:`Si prepara al momento.`,
-safe:[`Non mescolare con decalcificanti commerciali.`],
-cost:[[`Un ciclo`,`≈ 0,25–0,50 €`,`decalcificante di marca: diversi euro a ciclo`]],
-src:[`ac_citrico`,`ac_decalc`,`ac_calcare`,`delonghi`,`bosch_caffe`,`nespresso`,`jura`,`vavrusova`]},
-
-{id:`lavatrice`,t:`Anticalcare per lavatrice`,s:`Ciclo a vuoto ogni 3 mesi, se il produttore non lo vieta`,rooms:[`elettro`,`bucato`],ev:`medio`,
-v:`Scioglie il calcare, ma Bosch lo sconsiglia.`,
-why:`Altroconsumo indica 100 g di acido citrico (soluzione al 18–20%) a 60 °C ogni circa 3 mesi, più efficace ed economico di un litro d'aceto. Bosch invece scrive di evitare l'acido citrico e l'aceto per non danneggiare le parti in gomma.`,
-ing:[[`Acido citrico anidro`,`100 g`,`—`],[`Acqua`,`fino a 500 ml`,`—`]],
-steps:[`Sciogli l'acido citrico nell'acqua.`,`Versa la soluzione nel cestello vuoto o nella vaschetta del detersivo.`],
-use:`Ciclo a vuoto a <b>60 °C</b>. Non superare il 20–25% di concentrazione. Una volta ogni 3–6 mesi, secondo la durezza dell'acqua.`,
-yes:[`lavatrici il cui manuale non vieta prodotti acidi`],no:[`lavatrici Bosch e marche che vietano anticalcari acidi fai da te`,`ogni lavaggio (l'acido ripetuto stressa le guarnizioni)`],
-keep:`Si prepara al momento.`,
-safe:[`Mai insieme a candeggina o a prodotti al cloro nello stesso ciclo.`],
-cost:[[`Un ciclo`,`≈ 0,60–1 €`,`anticalcare per lavatrice: ≈ 1–3 € a ciclo`]],
-src:[`ac_citrico`,`ac_lavatrice`,`bosch_cit`,`bosch_ace`,`which_vin`,`hera_carb`]},
-
-{id:`lavastoviglie`,t:`Anticalcare per lavastoviglie`,s:`Ciclo a vuoto caldo con acido citrico`,rooms:[`elettro`,`cucina`],ev:`medio`,
-v:`Utile solo se vedi patina bianca; non sostituisce sale e brillantante.`,
-why:`Altroconsumo indica 1 litro di soluzione al 15% sul fondo e un ciclo a vuoto caldo, ma avverte che in generale l'acido citrico in lavastoviglie non è utile se l'addolcitore funziona. È la stessa chimica dell'anticalcare: scioglie i depositi di calcio. Il sale rigenera l'addolcitore e il brillantante serve all'asciugatura: sono altre funzioni.`,
-ing:[[`Acido citrico anidro`,`75 g`,`150 g`],[`Acqua`,`fino a 500 ml`,`fino a 1 l`]],
-steps:[`Sciogli l'acido citrico nell'acqua.`,`Lavastoviglie vuota: versa la soluzione sul fondo della vasca, mai nel contenitore del sale.`],
-use:`Avvia il ciclo più caldo, a vuoto, <b>solo quando compare la patina bianca</b>: con sale e addolcitore in ordine di solito non serve (Altroconsumo). Bosch indica un anticalcare a vuoto una volta l'anno. Il filtro va pulito molto più spesso: vedi <a href="#lavastoviglie-filtro">filtro e bracci</a>.`,
-yes:[`vasca e cestelli in acciaio e plastica`],no:[`contenitore del sale`,`stoviglie in argento o alluminio dentro durante il ciclo`],
-keep:`Si prepara al momento.`,
-safe:[`Non insieme a pastiglie con cloro.`],
-cost:[[`Un ciclo`,`≈ 1–1,50 €`,`anticalcare per lavastoviglie: ≈ 2–4 € a ciclo`]],
-src:[`ac_citrico`,`bosch_dw_it`,`which_vin`]},
+steps:[`Pesa l'acido citrico e mettilo nel flacone con un imbuto.`,`Aggiungi acqua tiepida fino a metà, chiudi e agita finché è limpida.`,`Completa con acqua fino al volume, agita ancora, scrivi sul flacone "Acido citrico 20%, soluzione madre" e la data.`],
+use:`Scegli sopra gli usi che ti servono: per ognuno trovi quanta soluzione madre usare, quanta acqua aggiungere, il tempo e la frequenza. Dopo ogni uso <b>risciacqua bene</b> con acqua.`,
+yes:[`acciaio inox (rubinetti, lavelli)`,`vetro e box doccia`,`ceramica e sanitari, piastrelle smaltate`,`bollitori e macchine del caffè il cui manuale non lo vieta`],
+no:[`marmo, travertino, pietre calcaree (anche lucidate o sigillate)`,`fughe cementizie, se usato spesso`,`alluminio, anche bollitori o caldaie in alluminio`,`rame, argento, oro, vasche smaltate, legno verniciato (sconsigliati da Altroconsumo)`,`lavatrici Bosch e superautomatiche che chiedono il decalcificante della marca`,`contenitore del sale della lavastoviglie`],
+keep:`Le fonti non danno una durata: con acqua demineralizzata e flacone pulito dura alcune settimane; se diventa torbida o compaiono filamenti, buttala.`,
+safe:[`Irrita gli occhi: spruzza dal basso e non verso il viso. Guanti e occhiali quando prepari e usi la soluzione al 20% (lo indica Altroconsumo).`,`<b>Mai con la candeggina</b> o pastiglie al cloro, nemmeno in successione senza risciacquo: libera cloro.`,`Non mescolarlo con decalcificanti commerciali.`],
+cost:[[`1 litro di soluzione madre`,`≈ 3 € (2,97 € nel test)`,`≈ 3,9 €/l (Smac, prezzo del test)`],[`Un ciclo della macchina del caffè (150 ml)`,`≈ 0,45 €`,`decalcificante di marca: diversi euro`],[`Un ciclo della lavatrice (500 ml)`,`≈ 1,50 €`,`anticalcare per lavatrice: ≈ 1–3 €`]],
+costNote:`Altroconsumo ha calcolato 2,97 €/l per la sua soluzione al 20%; con acido citrico in sacchi da 1–5 kg si spende meno.`,
+src:[`ac_test`,`ac_citrico`,`ac_calcare`,`ac_limone`,`ac_decalc`,`ac_lavatrice`,`which_kettle`,`delonghi`,`bosch_caffe`,`nespresso`,`jura`,`bosch_cit`,`bosch_ace`,`bosch_dw_it`,`which_vin`,`vavrusova`,`pka`,`hc_citric`,`nsi`,`hg_fughe`,`seri`]},
 
 {id:`sgrassatore`,t:`Sgrassatore per cucina`,s:`Soda e detersivo per piatti: provato in laboratorio`,rooms:[`cucina`],ev:`alto`,
 v:`Funziona sul grasso come uno sgrassatore medio, non sul bruciato.`,
@@ -743,6 +775,8 @@ const TABLES=[
 [`Acqua ossigenata`,`Aceto (nello stesso flacone)`,`Acido peracetico: corrosivo per pelle, occhi, polmoni`,L('njdoh')],
 [`Percarbonato sciolto`,`Bottiglia chiusa`,`Pressione da ossigeno: il contenitore può scoppiare`,L('hera_perc','HERA')],
 [`Anticalcare acido`,`Sgrassatore alcalino`,`Nessun pericolo, ma si neutralizzano: lavoro sprecato`,L('acsh','ACSH')]
+,
+[`Candeggina`,`Oli essenziali (limonene, agrumi, pino)`,`Composti e particelle clorurate`,L('wang2019','Wang 2019')]
 ],`stack danger`],
 [`t-dpi`,[`Prodotto`,`Guanti`,`Occhiali`,`Aerare`,`Perché`],[
 [`Acido citrico 20%`,`uso lungo`,`se spruzzi in alto`,`—`,`irritante per gli occhi, più è concentrato più irrita`],
@@ -763,6 +797,8 @@ const TABLES=[
 [`Il bicarbonato sgrassa`,`Ha un'azione lieve: è un abrasivo dolce, non uno sgrassatore.`,L('ac_sgr','Altroconsumo')],
 [`L'acido citrico è un ammorbidente naturale`,`Nel test i risultati sulla morbidezza sono stati molto scarsi.`,L('ac_citrico','Altroconsumo')],
 [`Le ecoball lavano senza detersivo`,`Lavare con le ecoball o con sola acqua dà lo stesso risultato.`,L('ac_ecoball','Altroconsumo')]
+,
+[`Gli oli essenziali disinfettano`,`Alle dosi domestiche (circa 0,1%) no: il tea tree agisce da 0,5–8%, e l'EPA vieta ai prodotti a base di oli di dichiarare che disinfettano.`,L('carson2006','Carson 2006')+', '+L('epa25b','EPA')]
 ],`stack`],
 [`t-scartate`,[`Ricetta`,`Perché è scartata`,`Cosa fare invece`,`Fonti`],[
 [`Ammorbidente con acido citrico o aceto`,`Test: morbidezza molto scarsa, nessun risparmio. L'aceto ripetuto stressa le guarnizioni.`,`Dosare bene il detersivo; se serve, ammorbidente commerciale`,L('ac_citrico','Altroconsumo')+', '+L('bosch_ace','Bosch')],
@@ -803,7 +839,7 @@ const TABLES=[
 
 /* dati rapidi: dose, posa, durata, costo */
 const Q={
-anticalcare:[`200 g di acido citrico per litro`,`5–10 min, poi risciacqua`,`settimane (stima)`,`≈ 3 €/l`],
+anticalcare:[`soluzione madre 200 g/l, diluita per uso`,`da 5 minuti a un ciclo`,`settimane (stima)`,`≈ 3 €/l`],
 bollitore:[`30 g per litro d'acqua appena bollita`,`15–20 min`,`si fa al momento`,`≈ 0,20 €`],
 caffe:[`60 g per litro (5–7%)`,`programma della macchina`,`si fa al momento`,`≈ 0,40 € a ciclo`],
 lavatrice:[`100 g in 500 ml, a vuoto a 60 °C`,`un ciclo`,`si fa al momento`,`≈ 0,80 € a ciclo`],
@@ -1223,8 +1259,73 @@ MNT.push(
 {id:`m-cappa-carbone`,t:`Cappa: filtro al carbone (cambio)`,d:120,link:`cappa`}
 );
 
-</script>
-<script>
+
+R.push({id:`profumo`,t:`Profumare con gli oli essenziali`,s:`Solo per il profumo, con poche gocce e qualche limite`,rooms:[`casa`],ev:`basso`,
+v:`Si può, ma solo per il profumo: non pulisce né disinfetta, e ha dei rischi.`,
+why:`Alle dosi domestiche (poche gocce in mezzo litro, circa 0,1%) gli oli essenziali non disinfettano: il tea tree, il più studiato, agisce solo da concentrazioni dello 0,5–8%, e l'EPA vieta ai prodotti a base di oli di dichiarare che disinfettano. I rischi invece sono documentati. Molti componenti (limonene, linalolo, geraniolo) sono allergeni da contatto, e ossidandosi all'aria lo diventano di più; il comitato scientifico europeo non ha potuto fissare una soglia sicura per gli estratti naturali e l'UE obbliga a indicarli in etichetta sopra lo 0,01%. I terpeni reagiscono con l'ozono dell'aria e formano formaldeide e particelle fini. Per i gatti, privi di un enzima per smaltirli, e per uccelli e piccoli animali molti oli sono tossici; per i bambini bastano pochi millilitri ingeriti. Nessuna fonte indica una dose sicura in gocce: per questo il livello di prova è basso.`,
+ing:[[`Olio essenziale (es. lavanda, agrumi)`,`3–5 gocce`,`5–10 gocce`],[`Detergente già pronto (multiuso, pavimenti)`,`500 ml`,`1 l`]],
+steps:[`Aggiungi le gocce al detergente finito, non all'olio puro sulle superfici.`,`Chiudi e agita; scrivi sull'etichetta quale olio hai aggiunto.`],
+use:`Usa il detergente come sempre, con la finestra aperta, e risciacqua le superfici dove si appoggia il cibo. Meglio una stanza arieggiata che un profumo forte.`,
+yes:[`detergenti senza cloro: multiuso, pavimenti, acqua del secchio`],
+no:[`detergenti con candeggina o cloro (il limonene reagisce e forma composti clorurati)`,`case con gatti, uccelli, conigli o roditori`,`chi ha asma, pelle sensibile o allergia ai profumi`,`flaconi o oggetti in polistirene (il limonene lo scioglie)`,`oli di menta pulegio, wintergreen, betulla, canfora, tea tree`],
+keep:`Olio essenziale al buio e ben chiuso; buttalo se è vecchio, perché ossidandosi diventa più allergizzante. La miscela, poche settimane.`,
+safe:[`<b>Fuori dalla portata dei bambini</b>, in flacone con tappo di sicurezza: nei bambini piccoli bastano 2–3 ml di alcuni oli per un'intossicazione seria.`,`Se viene ingerito, non far vomitare (rischio che l'olio vada nei polmoni): chiama il centro antiveleni.`,`Mai olio puro sulla pelle o sulle superfici; è infiammabile.`],
+src:[`carson2006`,`epa25b`,`sccs2012`,`skold2002`,`brared2016`,`reg648`,`singer2006`,`destaillats2006`,`carb`,`ufsp`,`merckvet`,`aspca_oil`,`mja2020`,`rch`,`wang2019`,`pc_limonene`]});
+Q.profumo=[`5–10 gocce per litro di detergente pronto`,`nessuna`,`poche settimane`,`pochi centesimi`];
+
+/* ---------- testi dell'interfaccia (italiano) ---------- */
+const LOCALE='it-IT';
+const ROOMS={cucina:'Cucina',bagno:'Bagno',bucato:'Bucato',elettro:'Elettrodomestici',casa:'Tutta la casa'};
+const EV={alto:'Prove solide',medio:'Prove parziali',basso:'Prove deboli'};
+const EVD={alto:'Lo dicono enti sanitari o un test indipendente su questa ricetta.',medio:'Chimica nota e indicazioni dei produttori sui loro materiali o di associazioni di consumatori, ma nessun test indipendente su queste dosi.',basso:'Solo indicazioni di chi vende il prodotto, o un meccanismo plausibile: nessun test.'};
+const GROUPS=[[`calcare`,`Calcare`,[`anticalcare`]],[`pulizia`,`Sgrassare e pulire`,[`sgrassatore`,`multiuso`,`vetri`,`bicarbonato`]],[`cucina`,`Cucina ed elettrodomestici`,[`induzione`,`microonde`,`frigorifero`,`lavastoviglie-filtro`,`cappa`,`pentole`,`taglieri`,`spugne`]],[`pavimenti`,`Pavimenti e superfici`,[`gres`,`parquet`,`cotto`,`marmo`]],[`disinfezione`,`Disinfettare`,[`quando-disinfettare`,`alcol70`,`perossido`,`candeggina`]],[`bucato`,`Bucato e lavatrice`,[`percarbonato`,`marsiglia`,`soda`,`guarnizione`]],[`problemi`,`Problemi specifici`,[`muffa`,`fughe`,`scarichi`,`profumo`]],[`oggetti`,`Gioielli e oggetti`,[`gioielli`,`argento`,`occhiali`,`schermi`]]];
+const VERD={si:'Sì',cauto:'Con cautela',no:'No'};
+const PRE=[
+ [`Candeggina 0,1%`,`liq`,5,0.1,1000],
+ [`Candeggina 0,5%`,`liq`,5,0.5,1000],
+ [`Alcol 70% da 90°`,`liq`,90,70,1000],
+ [`Alcol 70% da 95°`,`liq`,95,70,1000],
+ [`Acido citrico 20%`,`pol`,0,20,1000],
+ [`Acido citrico 6% (caffè)`,`pol`,0,6,500]
+];
+const DUR={dolce:`Con acqua dolce i lavori contro il calcare si possono fare più di rado.`,media:`Se non conosci la durezza: la trovi sul sito del tuo gestore dell'acquedotto o in bolletta, in gradi francesi (°f).`,dura:`Con acqua dura il calcare si forma prima: intervalli più brevi.`};
+const HARD={dura:'dura',media:'media',dolce:'dolce'};
+const T={
+ dose:'Dose',posa:'Posa',keeps:'Si conserva',cost:'Costo',levels:'Livelli di prova',why:'Cosa dicono le prove',
+ ingredients:'Ingredienti',ingredient:'Ingrediente',litre:'1 litro',prep:'Preparazione',howto:'Come si usa',
+ useOn:'Sì su',notOn:'No su',safety:'Sicurezza',storage:'Conservazione',item:'Voce',diy:'Fai da te',commercial:'Commerciale',
+ sources:'Fonti',moreFor:'Altre ricette per:',close:'Chiudi scheda',recipes:'ricette',of:'di',
+ enterVals:'Inserisci concentrazioni e quantità.',targetLower:'La concentrazione voluta deve essere più bassa di quella del prodotto.',
+ liqOut:(p,vol,w)=>'<span class="big">'+p+' ml</span><span>di prodotto, poi acqua fino a <b>'+vol+' ml</b> (circa '+w+' ml d\'acqua)</span>',
+ polOut:(g,vol)=>'<span class="big">'+g+' g</span><span>di polvere, poi acqua fino a <b>'+vol+' ml</b></span>',
+ formulaLiq:'Formula: ml di prodotto = quantità × concentrazione voluta ÷ concentrazione del prodotto. Si porta a volume perché alcol e acqua mescolati si contraggono un po\'.',
+ formulaPol:'Percentuale peso su volume: 20% = 20 g ogni 100 ml. Un cucchiaio raso ≈ 15 g.',
+ never:'Mai segnato',
+ overdue:n=>'In ritardo di '+n+(n===1?' giorno':' giorni'),dueToday:'Da fare oggi',inDays:n=>'Tra '+n+(n===1?' giorno':' giorni'),
+ lastNext:(a,b)=>'Ultima volta '+a+', prossima '+b,
+ every:d=>'Ogni '+(d===7?'settimana':d===14?'2 settimane':d===30?'mese':d===365?'anno':d%30===0?d/30+' mesi':d+' giorni'),
+ withWater:h=>' con acqua '+HARD[h],howDo:'come si fa',done:'Fatto oggi',undo:'Annulla',undoFor:'Annulla la data per ',freqs:'Frequenze: ',
+ recipe:'Ricetta',note:'Nota',money:(c,unit)=>c.toLocaleString(LOCALE,{minimumFractionDigits:2,maximumFractionDigits:2})+' €'+unit,
+ madeOn:'Preparato il ____/____/________',printHint:'Per stampare, apri la pagina da un browser normale: qui la stampa non è disponibile.',
+ usesQ:'Per cosa ti serve? Spunta gli usi',stockPure:'soluzione madre così com\'è',
+ stockMix:(s,w)=>s+' ml di soluzione madre + '+w+' ml d\'acqua',powder:g=>'oppure '+g+' g di acido citrico in polvere',
+ freq:'Quando',conc:'Concentrazione',total:(ml,g)=>'Per gli usi scelti ti servono circa <b>'+ml+' ml</b> di soluzione madre ('+g+' g di acido citrico).',
+ noneUse:'Spunta almeno un uso per vedere le dosi.',showAll:'Mostra tutte'
+};
+
+/* usi della soluzione madre di acido citrico (20%): stock e acqua in ml */
+const CU=[
+{k:`superfici`,s:`Superfici`,n:`Superfici: rubinetti, box doccia, sanitari`,c:20,stock:500,water:0,how:`Spruzza la soluzione madre, lascia agire 5–10 minuti, strofina e risciacqua. Sulle incrostazioni spesse appoggia carta da cucina imbevuta e controlla ogni 15 minuti.`,freq:`quando serve`,ev:`alto`,src:[`ac_test`,`ac_citrico`]},
+{k:`box`,s:`Vetri`,n:`Vetri e specchi con calcare`,c:10,stock:250,water:250,how:`Spruzza, passa la spugna, risciacqua e asciuga con microfibra. Per impronte e grasso usa invece la ricetta <a href="#vetri">vetri</a>.`,freq:`quando serve`,ev:`medio`,src:[`ac_citrico`]},
+{k:`bollitore`,s:`Bollitore`,n:`Bollitore`,c:3,stock:75,water:425,how:`Porta a ebollizione l'acqua nel bollitore pieno a metà, spegni, aggiungi la soluzione madre (fa un po' di schiuma) e lascia agire 15–20 minuti. Svuota, risciacqua, fai bollire acqua pulita una volta e buttala.`,freq:`circa una volta al mese, più spesso con acqua dura`,ev:`medio`,src:[`which_kettle`,`ac_calcare`]},
+{k:`caffe`,s:`Macchina del caffè`,n:`Macchina del caffè, se il manuale lo permette`,c:6,stock:150,water:350,how:`Togli il filtro addolcitore, versa la soluzione nel serbatoio e avvia il programma di decalcificazione (o falla scorrere a tazze con qualche pausa). Poi almeno un serbatoio di acqua pulita. Niente aceto (De'Longhi, Bosch, Nespresso); Jura chiede solo le sue pastiglie.`,freq:`quella indicata dal manuale`,ev:`medio`,src:[`ac_citrico`,`ac_decalc`,`delonghi`,`nespresso`,`jura`]},
+{k:`lavatrice`,s:`Lavatrice`,n:`Lavatrice, se il produttore non lo vieta`,c:20,stock:500,water:0,how:`Versa nel cestello vuoto o nella vaschetta e fai un ciclo a vuoto a 60 °C. Non superare il 20–25%. Bosch sconsiglia acido citrico e aceto per le parti in gomma: controlla il manuale.`,freq:`ogni 3–6 mesi`,ev:`medio`,src:[`ac_citrico`,`ac_lavatrice`,`bosch_cit`]},
+{k:`lavastoviglie`,s:`Lavastoviglie`,n:`Lavastoviglie, solo se c'è patina bianca`,c:15,stock:750,water:250,how:`A lavastoviglie vuota versa sul fondo della vasca, mai nel contenitore del sale, e avvia il ciclo più caldo. Con sale e addolcitore in ordine di solito non serve (Altroconsumo); Bosch indica un anticalcare a vuoto una volta l'anno.`,freq:`solo se serve`,ev:`medio`,src:[`ac_citrico`,`bosch_dw_it`]}
+];
+/* vecchi indirizzi delle schede unite: aprono la scheda unica con l'uso già scelto */
+const ALIAS={bollitore:[`anticalcare`,`bollitore`],caffe:[`anticalcare`,`caffe`],lavatrice:[`anticalcare`,`lavatrice`],lavastoviglie:[`anticalcare`,`lavastoviglie`]};
+
+/* sos */
 document.getElementById('sos').innerHTML=`<div class="cols">
 <div class="warn" style="margin:0"><h4>Occhi</h4><ul><li>Sciacqua subito con acqua corrente tiepida per 15 minuti, palpebre aperte, togli le lenti a contatto.</li><li>Poi chiama un centro antiveleni o il 112, con l'etichetta in mano.</li></ul></div>
 <div class="warn" style="margin:0"><h4>Gas respirati o ingestione</h4><ul><li>Gas: esci all'aria aperta, apri le finestre, non tornare nella stanza.</li><li>Ingestione: <b>non far vomitare</b>, sciacqua la bocca, chiama subito.</li><li>Difficoltà a respirare o perdita di coscienza: <b>112</b>.</li></ul></div>
@@ -1234,31 +1335,19 @@ document.getElementById('sos').innerHTML=`<div class="cols">
 ${[[`Milano`,`Ospedale Niguarda`,`02 66101029`],[`Pavia`,`Centro Nazionale di Informazione Tossicologica`,`0382 24444`],[`Bergamo`,`Ospedale Papa Giovanni XXIII`,`800 883300`],[`Verona`,`Centro antiveleni Veneto`,`800 011858`],[`Firenze`,`Ospedale Careggi`,`055 7947819`],[`Roma`,`Policlinico Gemelli`,`06 3054343`],[`Roma`,`Policlinico Umberto I`,`06 49978000`],[`Roma`,`Ospedale Bambino Gesù`,`06 68593726`],[`Napoli`,`Ospedale Cardarelli`,`081 5453333`],[`Foggia`,`Azienda Ospedaliera Universitaria`,`800 183459`]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="tel:${r[2].replace(/ /g,'')}">${r[2]}</a></td></tr>`).join('')}
 </tbody></table></div>
 <p class="muted">Fonti: ${L('iss_cav','ISS, elenco dei centri antiveleni')}, ${L('msd','Manuale MSD, sostanze corrosive')}, ${L('mmwr','CDC MMWR 2020')}.</p>`;
+
 </script>
-<button id="up" class="up" type="button" aria-label="Torna su"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <script>
 {
+/* Codice comune alle due lingue: i testi arrivano da data.<lingua>.js (T, ROOMS, EV, GROUPS, R, S, …). */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ROOMS={cucina:'Cucina',bagno:'Bagno',bucato:'Bucato',elettro:'Elettrodomestici',casa:'Tutta la casa'};
-const EV={alto:'Prove solide',medio:'Prove parziali',basso:'Prove deboli'};
-const EVD={alto:'Lo dicono enti sanitari o un test indipendente su questa ricetta.',medio:'Chimica nota e indicazioni dei produttori sui loro materiali o di associazioni di consumatori, ma nessun test indipendente su queste dosi.',basso:'Solo indicazioni di chi vende il prodotto, o un meccanismo plausibile: nessun test.'};
-const GROUPS=[[`calcare`,`Calcare`,[`anticalcare`,`bollitore`,`caffe`,`lavatrice`,`lavastoviglie`]],[`pulizia`,`Sgrassare e pulire`,[`sgrassatore`,`multiuso`,`vetri`,`bicarbonato`]],[`cucina`,`Cucina ed elettrodomestici`,[`induzione`,`microonde`,`frigorifero`,`lavastoviglie-filtro`,`cappa`,`pentole`,`taglieri`,`spugne`]],[`pavimenti`,`Pavimenti e superfici`,[`gres`,`parquet`,`cotto`,`marmo`]],[`disinfezione`,`Disinfettare`,[`quando-disinfettare`,`alcol70`,`perossido`,`candeggina`]],[`bucato`,`Bucato e lavatrice`,[`percarbonato`,`marsiglia`,`soda`,`guarnizione`]],[`problemi`,`Problemi specifici`,[`muffa`,`fughe`,`scarichi`]],[`oggetti`,`Gioielli e oggetti`,[`gioielli`,`argento`,`occhiali`,`schermi`]]];
-const ico=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
-const chev='<span class="chev" aria-hidden="true">'+ico('<path d="m6 9 6 6 6-6"/>')+'</span>';
-const list=(a)=>a&&a.length?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
-const src=(keys)=>'<ol class="src">'+keys.map(k=>{const s=S[k];return s?'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+s.t+'</a></li>':''}).join('')+'</ol>';
-const table=(head,rows,cls='')=>'<div class="tbl"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th'+(h.startsWith('#')?' class="num"':'')+'>'+h.replace(/^#/,'')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(head[i].startsWith('#')?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-const more=(title,body)=>'<details class="more"><summary>'+title+chev+'</summary><div>'+body+'</div></details>';
-const facts=q=>q?'<dl class="facts">'+[[`Dose`,q[0]],[`Posa`,q[1]],[`Si conserva`,q[2]],[`Costo`,q[3]]].filter(([k,v])=>v&&v!=='—').map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>':'';
+const wide=()=>matchMedia('(min-width:1000px)').matches;
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 
-/* icone a tratto (24×24) */
+/* ---------- icone a tratto (24×24) ---------- */
 const IC={
 drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
-kettle:'<path d="M6 20h12l-1.5-9h-9L6 20Z"/><path d="M8.5 11V9a3.5 3.5 0 0 1 7 0v2M17 13.5l3-2.5M10 5.5h4"/>',
-cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16M8.5 3.5v2.5M12 3.5v2.5"/>',
-washer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7 6.5h.01M10 6.5h.01"/>',
-dish:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 5.5h.01M8 12.5h8M8 16h8"/>',
 pan:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5"/><path d="M8 4c0 1 1 1.5 1 2.5M11 3c0 1 1 1.5 1 2.5"/>',
 spray:'<path d="M9 9h6v11a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V9Z"/><path d="M10 9V6h4v3M14 6h2.5M19 4.5v.01M19 7.5v.01M21 6v.01"/>',
 window:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/>',
@@ -1266,6 +1355,8 @@ oven:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.0
 hob:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="3"/>',
 micro:'<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="6" y="8" width="9" height="8" rx="1"/><path d="M18 9v.01M18 12v.01"/>',
 fridge:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 10h14M8.5 6v2M8.5 13v3"/>',
+dish:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 5.5h.01M8 12.5h8M8 16h8"/>',
+washer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M7 6.5h.01M10 6.5h.01"/>',
 floor:'<path d="M3 15 12 9l9 6-9 6-9-6Z"/><path d="m7.5 12 9 6M16.5 12l-9 6"/>',
 wood:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M10 4v5.3M15 9.3v5.3M8 14.6V20"/>',
 brick:'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9.7h18M3 14.3h18M8 5v4.7M16 5v4.7M12 9.7v4.6M8 14.3V19M16 14.3V19"/>',
@@ -1285,44 +1376,69 @@ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
 board:'<rect x="3" y="6" width="15" height="13" rx="2"/><path d="M18 10.5h1.5a1.5 1.5 0 0 1 0 3H18"/>',
 sponge:'<rect x="3" y="8" width="18" height="10" rx="2.5"/><path d="M3 12h18M7 15h.01M11 15.5h.01M15 15h.01M18 15.5h.01"/>',
 pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6Z"/><path d="M2 10h2M20 10h2M9 6.5c0-1 1-1 1-2.5M14 6.5c0-1 1-1 1-2.5"/>',
-hood:'<path d="M9 3h6v6l6 5H3l6-5V3Z"/><path d="M7 18v.01M12 18v.01M17 18v.01"/>'
+hood:'<path d="M9 3h6v6l6 5H3l6-5V3Z"/><path d="M7 18v.01M12 18v.01M17 18v.01"/>',
+flask:'<path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 14h9"/>'
 };
-const CI={anticalcare:'drop',bollitore:'kettle',caffe:'cup',lavatrice:'washer',lavastoviglie:'dish',sgrassatore:'pan',multiuso:'spray',vetri:'window',bicarbonato:'oven',induzione:'hob',microonde:'micro',frigorifero:'fridge','lavastoviglie-filtro':'dish',gres:'floor',parquet:'wood',cotto:'brick',marmo:'stone','quando-disinfettare':'shield',alcol70:'bottle',perossido:'bottle',candeggina:'bottle',percarbonato:'shirt',marsiglia:'soap',soda:'bucket',guarnizione:'washer',muffa:'spots',fughe:'grid',scarichi:'drain',argento:'fork',gioielli:'ring',occhiali:'glasses',schermi:'phone',taglieri:'board',spugne:'sponge',pentole:'pot',cappa:'hood'};
+const CI={anticalcare:'drop',sgrassatore:'pan',multiuso:'spray',vetri:'window',bicarbonato:'oven',induzione:'hob',microonde:'micro',frigorifero:'fridge','lavastoviglie-filtro':'dish',gres:'floor',parquet:'wood',cotto:'brick',marmo:'stone','quando-disinfettare':'shield',alcol70:'bottle',perossido:'bottle',candeggina:'bottle',percarbonato:'shirt',marsiglia:'soap',soda:'bucket',guarnizione:'washer',muffa:'spots',fughe:'grid',scarichi:'drain',argento:'fork',gioielli:'ring',occhiali:'glasses',schermi:'phone',taglieri:'board',spugne:'sponge',pentole:'pot',cappa:'hood',profumo:'flask'};
 const GI={calcare:'drop',pulizia:'spray',cucina:'pan',pavimenti:'floor',disinfezione:'shield',bucato:'shirt',problemi:'spots',oggetti:'ring'};
+
+/* ---------- mattoni ---------- */
+const ico=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+const chev='<span class="chev" aria-hidden="true">'+ico('<path d="m6 9 6 6 6-6"/>')+'</span>';
+const list=a=>a&&a.length?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+const src=keys=>'<ol class="src">'+keys.map(k=>{const s=S[k];return s?'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+s.t+'</a></li>':''}).join('')+'</ol>';
+const table=(head,rows,cls='')=>'<div class="tbl"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th'+(h.startsWith('#')?' class="num"':'')+'>'+h.replace(/^#/,'')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(head[i].startsWith('#')?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const more=(title,body)=>'<details class="more"><summary>'+title+chev+'</summary><div>'+body+'</div></details>';
+const tag=ev=>'<span class="tag ev '+ev+'">'+EV[ev]+'</span>';
+const facts=q=>q?'<dl class="facts">'+[[T.dose,q[0]],[T.posa,q[1]],[T.keeps,q[2]],[T.cost,q[3]]].filter(([k,v])=>v&&v!=='—').map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>':'';
+const fmt=(x,d=0)=>x.toLocaleString(LOCALE,{maximumFractionDigits:d});
+
+/* ---------- scheda ---------- */
 function card(r){
  const q=Q[r.id];
  return '<details class="card" name="ricetta" id="'+r.id+'" data-rooms="'+r.rooms.join(' ')+'" data-ev="'+r.ev+'">'+
- '<summary><span class="cico" aria-hidden="true">'+ico(IC[CI[r.id]]||IC.spray)+'</span><span class="ttl">'+r.t+'</span>'+chev+'<span class="sub">'+(q?q[0]:r.s)+'</span><span class="tags"><span class="tag ev '+r.ev+'">'+EV[r.ev]+'</span>'+r.rooms.map(k=>'<span class="tag rm">'+ROOMS[k]+'</span>').join('')+'</span></summary>'+
+ '<summary><span class="cico" aria-hidden="true">'+ico(IC[CI[r.id]]||IC.spray)+'</span><span class="ttl">'+r.t+'</span>'+chev+
+ '<span class="sub">'+(q?q[0]:r.s)+'</span><span class="meta">'+tag(r.ev)+'<span class="rm">'+r.rooms.map(k=>ROOMS[k]).join(', ')+'</span></span></summary>'+
  '<div class="body">'+
- '<p class="verdict"><b>'+r.v+'</b></p>'+
- '<p class="evl"><span class="tag ev '+r.ev+'">'+EV[r.ev]+'</span> '+EVD[r.ev]+' <a href="#prove">Livelli di prova</a></p>'+
- (q?'<p class="muted cwhere">'+r.s+'</p>':'')+
+ '<p class="verdict">'+r.v+'</p>'+
+ '<p class="evl">'+tag(r.ev)+'<span>'+EVD[r.ev]+' <a href="#prove">'+T.levels+'</a></span></p>'+
  facts(q)+
- more('Perché funziona','<p>'+r.why+'</p>')+
- (r.ing?'<h3>Ingredienti</h3>'+table(['Ingrediente','500 ml','1 litro'],r.ing,'ing'):'')+
+ more(T.why,'<p>'+r.why+'</p>')+
  (r.extra||'')+
- (r.steps?'<h3>Preparazione</h3><ol class="steps">'+r.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')+
- '<h3>Come si usa</h3><p>'+r.use+'</p>'+
- '<div class="cols"><div class="yes"><h4>'+ico('<path d="m5 12 5 5 9-10"/>')+'Sì su</h4>'+list(r.yes)+'</div><div class="no"><h4>'+ico('<path d="M6 6l12 12M18 6 6 18"/>')+'No su</h4>'+list(r.no)+'</div></div>'+
- '<div class="warn"><h4>Sicurezza</h4>'+list(r.safe)+'</div>'+
- (r.keep&&r.keep!=='—'?'<h3>Conservazione</h3><p>'+r.keep+'</p>':'')+
- (r.cost?'<h3>Costo</h3>'+table(['Voce','#Fai da te','#Commerciale'],r.cost,'stack')+(r.costNote?'<p class="muted">'+r.costNote+'</p>':''):'')+
- more('Fonti ('+r.src.length+')',src(r.src))+
- '<div class="rooms"><span class="muted">Altre ricette per:</span>'+r.rooms.map(k=>'<button type="button" class="chip sm" data-goroom="'+k+'">'+ROOMS[k]+'</button>').join('')+'</div>'+
- '<button type="button" class="btn close">Chiudi scheda</button>'+
+ (r.ing?'<h3>'+T.ingredients+'</h3>'+table([T.ingredient,'500 ml',T.litre],r.ing,'ing'):'')+
+ (r.steps?'<h3>'+T.prep+'</h3><ol class="steps">'+r.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')+
+ '<h3>'+T.howto+'</h3><p>'+r.use+'</p>'+
+ '<div class="cols"><div class="yes"><h4>'+ico('<path d="m5 12 5 5 9-10"/>')+T.useOn+'</h4>'+list(r.yes)+'</div><div class="no"><h4>'+ico('<path d="M6 6l12 12M18 6 6 18"/>')+T.notOn+'</h4>'+list(r.no)+'</div></div>'+
+ '<div class="warn"><h4>'+T.safety+'</h4>'+list(r.safe)+'</div>'+
+ (r.keep&&r.keep!=='—'?'<h3>'+T.storage+'</h3><p>'+r.keep+'</p>':'')+
+ (r.cost?'<h3>'+T.cost+'</h3>'+table([T.item,'#'+T.diy,'#'+T.commercial],r.cost,'stack')+(r.costNote?'<p class="muted">'+r.costNote+'</p>':''):'')+
+ more(T.sources+' ('+r.src.length+')',src(r.src))+
+ '<div class="rooms"><span class="muted">'+T.moreFor+'</span>'+r.rooms.map(k=>'<button type="button" class="chip sm" data-goroom="'+k+'">'+ROOMS[k]+'</button>').join('')+'</div>'+
+ '<button type="button" class="btn close">'+T.close+'</button>'+
  '</div></details>';
 }
-
-/* elenco ricette per gruppi */
 const byId=Object.fromEntries(R.map(r=>[r.id,r]));
-$('#list').innerHTML=GROUPS.map(([g,label,ids])=>'<div class="grp" id="g-'+g+'" data-g="'+g+'"><h3 class="gh">'+ico(IC[GI[g]])+label+'</h3><div class="cards">'+ids.map(id=>card(byId[id])).join('')+'</div></div>').join('');
+$('#list').innerHTML=GROUPS.map(([g,label,ids])=>{const ok=ids.filter(id=>byId[id]);return ok.length?'<div class="grp" id="g-'+g+'" data-g="'+g+'"><h3 class="gh">'+ico(IC[GI[g]])+label+'</h3><div class="cards">'+ok.map(id=>card(byId[id])).join('')+'</div></div>':''}).join('');
 
-/* tabelle fisse */
+/* ---------- anticalcare: usi della soluzione madre, a spunte ---------- */
+let usi=['superfici'];try{const u=JSON.parse(localStorage.getItem('pfd-usi')||'null');if(Array.isArray(u))usi=u.filter(k=>CU.some(x=>x.k===k));}catch(e){}
+function renderUses(){
+ const box=document.querySelector('[data-uses]');if(!box)return;
+ const sel=CU.filter(u=>usi.includes(u.k));
+ const tot=sel.reduce((s,u)=>s+u.stock,0);
+ box.innerHTML='<div class="uses"><p class="uses-q">'+T.usesQ+'</p><div class="chips wrapc">'+CU.map(u=>'<button type="button" class="chip" data-use="'+u.k+'" aria-pressed="'+usi.includes(u.k)+'">'+u.s+'</button>').join('')+'</div>'+
+ (sel.length?'<p class="uses-tot">'+T.total(fmt(tot),fmt(tot*.2))+'</p><div class="use-list">'+sel.map(u=>'<div class="use" id="use-'+u.k+'"><div class="use-h"><b>'+u.n+'</b>'+tag(u.ev)+'</div>'+
+  '<p class="use-dose"><span class="pct">'+fmt(u.c)+'%</span><span>'+(u.water?T.stockMix(fmt(u.stock),fmt(u.water)):fmt(u.stock)+' ml, '+T.stockPure)+'<br><span class="muted">'+T.powder(fmt(u.c*(u.stock+u.water)/100))+'</span></span></p>'+
+  '<p>'+u.how+'</p><p class="muted"><b>'+T.freq+':</b> '+u.freq+'. '+T.sources+': '+u.src.map(k=>{const t=S[k].t.split(/[:(]/)[0].trim();return L(k,t.length>48?t.slice(0,46).trim()+'…':t)}).join('; ')+'</p></div>').join('')+'</div>':'<p class="muted">'+T.noneUse+'</p>')+'</div>';
+}
+renderUses();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;const k=b.dataset.use;usi=usi.includes(k)?usi.filter(x=>x!==k):[...usi,k];try{localStorage.setItem('pfd-usi',JSON.stringify(usi))}catch(x){}renderUses();});
+
+/* ---------- tabelle fisse e legenda ---------- */
 for(const [id,head,rows,cls] of TABLES){const el=$('#'+id);if(el)el.innerHTML=table(head,rows,cls);}
-/* legenda dei livelli: righe leggibili invece della tabella */
-{const t=TABLES.find(x=>x[0]==='t-prove');$('#t-prove').innerHTML='<ul class="mlist legend">'+t[2].map(r=>'<li class="mr">'+r[0]+'<span>'+r[1]+'</span></li>').join('')+'</ul>';}
+{const t=TABLES.find(x=>x[0]==='t-prove');if(t)$('#t-prove').innerHTML='<ul class="mlist legend">'+t[2].map(r=>'<li class="mr">'+r[0]+'<span>'+r[1]+'</span></li>').join('')+'</ul>';}
 
-/* filtri e ricerca */
+/* ---------- filtri e ricerca ---------- */
 const state={room:'all',ev:'all',q:''};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const cards=[...document.querySelectorAll('details.card')];
@@ -1334,7 +1450,7 @@ function apply(){
  for(const c of cards){const ok=match(c,state.room,state.ev,words);c.hidden=!ok;if(ok)n++;}
  for(const g of document.querySelectorAll('.grp'))g.hidden=!g.querySelector('details.card:not([hidden])');
  for(const b of document.querySelectorAll('.chip[data-room]'))b.querySelector('.n').textContent=cards.filter(c=>match(c,b.dataset.room,state.ev,words)).length;
- $('#count').textContent=n===cards.length?n+' ricette':n+' di '+cards.length;
+ $('#count').textContent=n===cards.length?n+' '+T.recipes:n+' '+T.of+' '+cards.length;
  $('#empty').style.display=n?'none':'block';
  $('.search').classList.toggle('has',!!state.q);
  try{localStorage.setItem('pfd-filtri',JSON.stringify({room:state.room,ev:state.ev}))}catch(e){}
@@ -1342,10 +1458,11 @@ function apply(){
 function press(group,val){for(const b of document.querySelectorAll('.chip[data-'+group+']'))b.setAttribute('aria-pressed',String(b.dataset[group]===val))}
 function resetAll(){state.room='all';state.ev='all';state.q='';$('#q').value='';press('room','all');press('ev','all');apply();}
 document.addEventListener('click',e=>{
- const b=e.target.closest('.chip');if(!b)return;
+ const b=e.target.closest('.chip[data-room],.chip[data-ev]');if(!b)return;
  if(b.dataset.room){state.room=b.dataset.room;press('room',state.room)}
  if(b.dataset.ev){state.ev=state.ev===b.dataset.ev?'all':b.dataset.ev;press('ev',state.ev)}
  apply();
+ if(wide())scrollTo({top:$('#ricette').getBoundingClientRect().top+scrollY-16,behavior:smooth()});
 });
 $('#q').addEventListener('input',e=>{state.q=e.target.value;apply();});
 $('#clear').addEventListener('click',()=>{$('#q').value='';state.q='';apply();$('#q').focus();});
@@ -1353,50 +1470,51 @@ $('#reset').addEventListener('click',resetAll);
 try{const f=JSON.parse(localStorage.getItem('pfd-filtri')||'{}');if(f.room&&(f.room==='all'||ROOMS[f.room]))state.room=f.room;if(f.ev&&(f.ev==='all'||EV[f.ev]))state.ev=f.ev;}catch(e){}
 press('room',state.room);press('ev',state.ev);apply();
 
-/* apertura: porta la scheda in cima, sotto la barra */
-const barH=()=>$('.bar').offsetHeight+8;
-function reveal(el){const y=el.getBoundingClientRect().top;if(y<barH()||y>innerHeight*.6)scrollTo({top:scrollY+y-barH(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+/* ---------- apertura delle schede ---------- */
+const topOff=()=>wide()?16:$('.side').offsetHeight+8;
+function reveal(el){const y=el.getBoundingClientRect().top;if(y<topOff()||y>innerHeight*.6)scrollTo({top:scrollY+y-topOff(),behavior:smooth()});}
 for(const c of cards)c.addEventListener('toggle',()=>{if(c.open)requestAnimationFrame(()=>reveal(c));});
 document.addEventListener('click',e=>{const b=e.target.closest('.close');if(!b)return;const c=b.closest('details.card');c.open=false;reveal(c);});
-
-/* link a una scheda: aprila anche se è filtrata */
-function openId(id){const el=id&&document.getElementById(id);if(!el||el.tagName!=='DETAILS')return false;if(el.hidden)resetAll();el.open=true;requestAnimationFrame(()=>reveal(el));return true;}
+function openId(id){
+ let use=null;if(ALIAS[id]){use=ALIAS[id][1];id=ALIAS[id][0];}
+ const el=id&&document.getElementById(id);if(!el||el.tagName!=='DETAILS')return false;
+ if(el.hidden)resetAll();
+ if(use&&!usi.includes(use)){usi=[...usi,use];renderUses();}
+ el.open=true;
+ requestAnimationFrame(()=>{const t=use&&document.getElementById('use-'+use);reveal(t||el);});
+ return true;
+}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(openId(a.getAttribute('href').slice(1)))e.preventDefault();});
 addEventListener('hashchange',()=>openId(location.hash.slice(1)));openId(location.hash.slice(1));
 
+/* stanze dentro la scheda: applicano il filtro */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goroom]');if(!b)return;state.room=b.dataset.goroom;state.ev='all';state.q='';$('#q').value='';press('room',state.room);press('ev','all');apply();const c=b.closest('details.card');if(c)c.open=false;scrollTo({top:$('#ricette').getBoundingClientRect().top+scrollY-topOff(),behavior:smooth()});});
+
 /* torna su */
 const up=$('#up');addEventListener('scroll',()=>up.classList.toggle('show',scrollY>900),{passive:true});
-up.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+up.addEventListener('click',()=>scrollTo({top:0,behavior:smooth()}));
+
+/* indice laterale: evidenzia la sezione in vista */
+{const links=[...document.querySelectorAll('.toc a')];const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of links)a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}},{rootMargin:'-20% 0px -70% 0px'});
+ secs.forEach(s=>io.observe(s));}
 
 /* ---------- calcolatore di diluizioni ---------- */
-const PRE=[
- [`Candeggina 0,1%`,`liq`,5,0.1,1000,`disinfezione delle superfici`],
- [`Candeggina 0,5%`,`liq`,5,0.5,1000,`dopo vomito, feci, sangue`],
- [`Alcol 70% da 90°`,`liq`,90,70,1000,`disinfettante`],
- [`Alcol 70% da 95°`,`liq`,95,70,1000,`disinfettante`],
- [`Anticalcare 20%`,`pol`,0,20,1000,`acido citrico, spray`],
- [`Vetri 10%`,`pol`,0,10,500,`acido citrico, solo calcare sui vetri`],
- [`Macchina del caffè 6%`,`pol`,0,6,500,`acido citrico`],
- [`Lavastoviglie 15%`,`pol`,0,15,1000,`acido citrico, ciclo a vuoto`]
-];
 const num=v=>parseFloat(String(v).replace(',','.'));
-const fmt=(x,d=0)=>x.toLocaleString('it-IT',{maximumFractionDigits:d});
-let mode=`liq`;
+let mode='liq';
 $('#presets').innerHTML=PRE.map((p,i)=>'<button type="button" class="chip" data-pre="'+i+'" aria-pressed="false">'+p[0]+'</button>').join('');
-function setMode(m){mode=m;for(const b of document.querySelectorAll('.segb'))b.setAttribute('aria-pressed',String(b.dataset.mode===m));$('#f-from').hidden=m==='pol';calc();}
+function setMode(m){mode=m;for(const b of document.querySelectorAll('.segb[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===m));$('#f-from').hidden=m==='pol';calc();}
 function calc(){
  const from=num($('#c-from').value),to=num($('#c-to').value),vol=num($('#c-vol').value);
  const out=$('#c-out'),note=$('#c-note');note.textContent='';
- if(!(to>0)||!(vol>0)||(mode==='liq'&&!(from>0))){out.innerHTML='<span class="muted">Inserisci concentrazioni e quantità.</span>';return;}
+ if(!(to>0)||!(vol>0)||(mode==='liq'&&!(from>0))){out.innerHTML='<span class="muted">'+T.enterVals+'</span>';return;}
  if(mode==='liq'){
-  if(to>=from){out.innerHTML='<b>La concentrazione voluta deve essere più bassa di quella del prodotto.</b>';return;}
+  if(to>=from){out.innerHTML='<b>'+T.targetLower+'</b>';return;}
   const p=vol*to/from;
-  out.innerHTML='<span class="big">'+fmt(p,p<10?1:0)+' ml</span><span>di prodotto, poi acqua fino a <b>'+fmt(vol)+' ml</b> (circa '+fmt(vol-p)+' ml d\'acqua)</span>';
-  note.textContent='Formula: ml di prodotto = quantità × concentrazione voluta ÷ concentrazione del prodotto. Si porta a volume perché alcol e acqua mescolati si contraggono un po\'.';
+  out.innerHTML=T.liqOut(fmt(p,p<10?1:0),fmt(vol),fmt(vol-p));note.textContent=T.formulaLiq;
  }else{
   const g=vol*to/100;
-  out.innerHTML='<span class="big">'+fmt(g,g<10?1:0)+' g</span><span>di polvere, poi acqua fino a <b>'+fmt(vol)+' ml</b></span>';
-  note.textContent='Percentuale peso su volume: 20% = 20 g ogni 100 ml. Un cucchiaio raso ≈ 15 g.';
+  out.innerHTML=T.polOut(fmt(g,g<10?1:0),fmt(vol));note.textContent=T.formulaPol;
  }
 }
 document.addEventListener('click',e=>{
@@ -1413,35 +1531,33 @@ const MK=Object.keys(MAT);
 let matSel=MK[0];
 try{const m=localStorage.getItem('pfd-mat');if(MAT[m])matSel=m;}catch(e){}
 $('#mat-sel').innerHTML=MK.map(k=>'<option value="'+k+'">'+MAT[k].n+'</option>').join('');
-const VERD={si:['Sì','ok'],cauto:['Con cautela','md'],no:['No','dg']};
 function showMat(k){
  matSel=k;try{localStorage.setItem('pfd-mat',k)}catch(e){}
  $('#mat-sel').value=k;
  const m=MAT[k];
- const rows=m.r.map(([prod,v,why])=>'<li class="mr '+v+'"><span class="mv">'+VERD[v][0]+'</span><span><b>'+prod+'</b><br><span class="muted">'+why+'</span></span></li>').join('');
- $('#mat-out').innerHTML='<div class="panel"><p class="mat-tip">'+m.tip+'</p><ul class="mlist">'+rows+'</ul>'+(m.src?'<p class="muted">Fonti: '+m.src.map(s=>L(s,S[s].t.split(',')[0])).join(' · ')+'</p>':'')+'</div>';
+ const rows=m.r.map(([prod,v,why])=>'<li class="mr '+v+'"><span class="mv">'+VERD[v]+'</span><span><b>'+prod+'</b><br><span class="muted">'+why+'</span></span></li>').join('');
+ $('#mat-out').innerHTML='<p class="mat-tip">'+m.tip+'</p><ul class="mlist two">'+rows+'</ul>'+(m.src?'<p class="muted">'+T.sources+': '+m.src.map(s=>L(s,S[s].t.split(',')[0])).join(', ')+'</p>':'');
 }
 $('#mat-sel').addEventListener('change',e=>showMat(e.target.value));
 showMat(matSel);
 
 /* ---------- manutenzione ---------- */
-const DUR={dolce:`Con acqua dolce i lavori contro il calcare si possono fare più di rado.`,media:`Se non conosci la durezza: la trovi sul sito del tuo gestore dell'acquedotto o in bolletta, in gradi francesi (°f).`,dura:`Con acqua dura il calcare si forma prima: intervalli più brevi.`};
 let done={};try{done=JSON.parse(localStorage.getItem('pfd-fatto')||'{}')}catch(e){}
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
-const dstr=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
-function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function parseIso(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+const dstr=d=>d.toLocaleDateString(LOCALE,{day:'numeric',month:'short',year:'numeric'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseIso=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 function renderMnt(){
  const h=$('#durezza').value;$('#durezza-nota').textContent=DUR[h];
- $('#mnt').innerHTML='<div class="cards">'+MNT.map(t=>{
+ $('#mnt').innerHTML='<div class="mgrid">'+MNT.map(t=>{
   const every=t.calc?t.d[h]:t.d;
   const last=done[t.id]?parseIso(done[t.id]):null;
-  let st='<span class="st new">Mai segnato</span>',next='';
+  let st='<span class="st new">'+T.never+'</span>',next='';
   if(last){const nx=new Date(last);nx.setDate(nx.getDate()+every);const left=Math.round((nx-today())/864e5);
-   st=left<0?'<span class="st late">In ritardo di '+(-left)+(left===-1?' giorno':' giorni')+'</span>':left<=7?'<span class="st soon">'+(left===0?'Da fare oggi':'Tra '+left+(left===1?' giorno':' giorni'))+'</span>':'<span class="st ok">Tra '+left+' giorni</span>';
-   next='Ultima volta '+dstr(last)+' · prossima '+dstr(nx);}
-  return '<div class="mrow"><div class="mi"><b>'+t.t+'</b><span class="muted">Ogni '+(every===7?'settimana':every===14?'2 settimane':every===30?'mese':every===365?'anno':every%30===0?every/30+' mesi':every+' giorni')+(t.calc?' con acqua '+h:'')+(t.link?' · <a href="#'+t.link+'">come si fa</a>':'')+'</span>'+(next?'<span class="muted">'+next+'</span>':'')+'</div><div class="ma">'+st+'<button type="button" class="btn sm" data-done="'+t.id+'">Fatto oggi</button>'+(last?'<button type="button" class="btn sm ghost" data-undo="'+t.id+'" aria-label="Annulla la data per '+t.t+'">Annulla</button>':'')+'</div></div>';
- }).join('')+'</div><p class="muted">Frequenze: '+MNTSRC+'</p>';
+   st=left<0?'<span class="st late">'+T.overdue(-left)+'</span>':left<=7?'<span class="st soon">'+(left===0?T.dueToday:T.inDays(left))+'</span>':'<span class="st ok">'+T.inDays(left)+'</span>';
+   next=T.lastNext(dstr(last),dstr(nx));}
+  return '<div class="mrow"><div class="mi"><b>'+t.t+'</b><span class="muted">'+T.every(every)+(t.calc?T.withWater(h):'')+(t.link?', <a href="#'+t.link+'">'+T.howDo+'</a>':'')+'</span>'+(next?'<span class="muted">'+next+'</span>':'')+'</div><div class="ma">'+st+'<button type="button" class="btn sm" data-done="'+t.id+'">'+T.done+'</button>'+(last?'<button type="button" class="btn sm ghost" data-undo="'+t.id+'" aria-label="'+T.undoFor+esc(t.t)+'">'+T.undo+'</button>':'')+'</div></div>';
+ }).join('')+'</div><p class="muted">'+T.freqs+MNTSRC+'</p>';
 }
 try{const h=localStorage.getItem('pfd-durezza');if(h)$('#durezza').value=h;}catch(e){}
 $('#durezza').addEventListener('change',()=>{try{localStorage.setItem('pfd-durezza',$('#durezza').value)}catch(e){}renderMnt();});
@@ -1457,34 +1573,33 @@ let price={};try{price=JSON.parse(localStorage.getItem('pfd-prezzi')||'{}')}catc
 const pv=k=>price[k]!=null&&!isNaN(price[k])?price[k]:ING[k][2];
 $('#prezzi').innerHTML=Object.entries(ING).map(([k,[n,u]])=>'<label class="field row"><span>'+n+'</span><span class="inp"><input id="p-'+k+'" data-nohot data-price="'+k+'" type="number" inputmode="decimal" min="0" step="0.01" value="'+pv(k)+'"><i>€/'+u+'</i></span></label>').join('');
 function renderCost(){
- const rows=COST.map(([id,label,unit,mix,comm,note])=>{const c=Object.entries(mix).reduce((s,[k,q])=>s+q*pv(k),0);return ['<a href="#'+id+'">'+label+'</a>',c.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'+unit,comm,note];});
- $('#t-costi').innerHTML=table(['Ricetta','#Fai da te','#Commerciale','Nota'],rows,'stack');
+ const rows=COST.map(([id,label,unit,mix,comm,note])=>{const c=Object.entries(mix).reduce((s,[k,q])=>s+q*pv(k),0);return ['<a href="#'+id+'">'+label+'</a>',T.money(c,unit),comm,note];});
+ $('#t-costi').innerHTML=table([T.recipe,'#'+T.diy,'#'+T.commercial,T.note],rows,'stack');
 }
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.price;if(!k)return;price[k]=num(e.target.value);try{localStorage.setItem('pfd-prezzi',JSON.stringify(price))}catch(x){}renderCost();});
 $('#prezzi-reset').addEventListener('click',()=>{price={};try{localStorage.removeItem('pfd-prezzi')}catch(x){}for(const [k,v] of Object.entries(ING))$('#p-'+k).value=v[2];renderCost();});
 renderCost();
 
 /* ---------- etichette ---------- */
-const labOk=r=>Q[r.id]&&r.ing&&LAB[r.id];
-$('#labels').innerHTML=R.filter(labOk).map(r=>'<label class="lab"><input type="checkbox" class="lab-ck" id="l-'+r.id+'" checked data-nohot><span class="lab-c"><b>'+LAB[r.id][0]+'</b><span>'+Q[r.id][0]+'</span><span class="lab-hz">'+LAB[r.id][1]+'</span><span class="lab-d">Preparato il ____/____/________</span></span></label>').join('');
+$('#labels').innerHTML=R.filter(r=>Q[r.id]&&r.ing&&LAB[r.id]).map(r=>'<label class="lab"><input type="checkbox" class="lab-ck" id="l-'+r.id+'" checked data-nohot><span class="lab-c"><b>'+LAB[r.id][0]+'</b><span>'+Q[r.id][0]+'</span><span class="lab-hz">'+LAB[r.id][1]+'</span><span class="lab-d">'+T.madeOn+'</span></span></label>').join('');
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
-if(framed){$('#lab-print').hidden=true;$('#lab-hint').textContent='Per stampare, apri il file index.html dal computer: qui la stampa non è disponibile.';}
+if(framed){$('#lab-print').hidden=true;$('#lab-hint').textContent=T.printHint;}
 $('#lab-print').addEventListener('click',()=>{document.body.classList.add('print-labels');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-labels'),500);});
 
-
-/* tema: auto, chiaro, scuro */
+/* ---------- tema: auto, chiaro, scuro ---------- */
 function setTheme(t){const r=document.documentElement;if(t==='auto')delete r.dataset.theme;else r.dataset.theme=t;for(const b of document.querySelectorAll('[data-theme-set]'))b.setAttribute('aria-pressed',String(b.dataset.themeSet===t));try{t==='auto'?localStorage.removeItem('pfd-tema'):localStorage.setItem('pfd-tema',t)}catch(e){}}
 setTheme(document.documentElement.dataset.theme||'auto');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet);});
 
-/* stanze dentro la scheda: applicano il filtro */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-goroom]');if(!b)return;state.room=b.dataset.goroom;state.ev='all';state.q='';$('#q').value='';press('room',state.room);press('ev','all');apply();const c=b.closest('details.card');if(c)c.open=false;scrollTo({top:$('#ricette').getBoundingClientRect().top+scrollY-barH(),behavior:'smooth'});});
-
-/* lista della spesa con spunte */
+/* ---------- lista della spesa con spunte ---------- */
 let got={};try{got=JSON.parse(localStorage.getItem('pfd-spesa')||'{}')}catch(e){}
 for(const i of document.querySelectorAll('.shop input[type=checkbox]')){i.checked=!!got[i.id];i.closest('tr').classList.toggle('got',i.checked);
  i.addEventListener('change',()=>{got[i.id]=i.checked;i.closest('tr').classList.toggle('got',i.checked);try{localStorage.setItem('pfd-spesa',JSON.stringify(got))}catch(e){}});}
+
+/* ---------- rotella del mouse sulle righe che scorrono di lato ---------- */
+for(const el of document.querySelectorAll('.scroll'))el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&el.scrollWidth>el.clientWidth){el.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});
 }
+
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-nohot]),textarea,select:not([data-nohot])').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
