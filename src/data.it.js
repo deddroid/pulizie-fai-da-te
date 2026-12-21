@@ -65,7 +65,7 @@ Object.assign(S,{
 sccs2012:{t:`SCCS (Commissione europea), parere sugli allergeni delle fragranze, 2012 (PDF): 82 allergeni, nessuna soglia sicura per gli estratti naturali`,u:`https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf`},
 skold2002:{t:`Sköld e coll., Contact Dermatitis 2002: il linalolo ossidato all'aria diventa sensibilizzante`,u:`https://pubmed.ncbi.nlm.nih.gov/12084079/`},
 brared2016:{t:`Bråred Christensson e coll., Contact Dermatitis 2016: limonene e linalolo ossidati, reazioni nel 5–7% dei pazienti`,u:`https://pubmed.ncbi.nlm.nih.gov/26918793/`},
-reg648:{t:`Reg. CE 648/2004 sui detergenti, allegato VII: allergeni in etichetta oltre lo 0,01%`,u:`https://www.legislation.gov.uk/eur/2004/648/annex/VII`},
+reg648:{t:`Reg. CE 648/2004 sui detergenti, allegato VII (testo nella versione britannica): allergeni in etichetta oltre lo 0,01%`,u:`https://www.legislation.gov.uk/eur/2004/648/annex/VII`},
 singer2006:{t:`Singer e coll., Indoor Air 2006: emissioni di terpeni da detergenti all'olio di pino`,u:`https://pubmed.ncbi.nlm.nih.gov/16683937/`},
 destaillats2006:{t:`Destaillats e coll., ES&T 2006: terpeni + ozono formano formaldeide e particelle`,u:`https://pubmed.ncbi.nlm.nih.gov/16903280/`},
 carb:{t:`California Air Resources Board, Cleaning products and indoor air quality`,u:`https://ww2.arb.ca.gov/resources/fact-sheets/cleaning-products-indoor-air-quality`},
@@ -74,9 +74,10 @@ merckvet:{t:`Merck Veterinary Manual, intossicazioni da oli essenziali negli ani
 aspca_oil:{t:`ASPCA, gli oli essenziali sono pericolosi per gli animali?`,u:`https://www.aspcapro.org/resource/are-essential-oils-dangerous-pets`},
 mja2020:{t:`Lee e coll., Med J Aust 2020: 4.412 esposizioni a oli essenziali, metà in bambini di 1–4 anni`,u:`https://www.mja.com.au/journal/2020/212/3/essential-oil-exposures-australia-analysis-cases-reported-nsw-poisons`},
 rch:{t:`Royal Children's Hospital Melbourne, linea guida sull'avvelenamento da oli essenziali`,u:`https://www.rch.org.au/clinicalguide/guideline_index/Essential_Oil_Poisoning/`},
-carson2006:{t:`Carson e coll., Clin Microbiol Rev 2006: il tea tree agisce da concentrazioni dello 0,5–8%`,u:`https://pmc.ncbi.nlm.nih.gov/articles/PMC1360273/`},
-epa25b:{t:`EPA, pesticidi "a rischio minimo": non possono dichiarare di disinfettare`,u:`https://www.epa.gov/minimum-risk-pesticides/conditions-minimum-risk-pesticides`},
-wang2019:{t:`Wang e coll., ES&T 2019: il limonene reagisce con la candeggina e forma particelle clorurate`,u:`https://pubmed.ncbi.nlm.nih.gov/31576741/`},
+carson2006:{t:`Carson e coll., Clin Microbiol Rev 2006: in laboratorio il tea tree inibisce la maggior parte dei batteri fino all'1%`,u:`https://pmc.ncbi.nlm.nih.gov/articles/PMC1360273/`},
+epa25b:{t:`EPA, pesticidi "a rischio minimo" non registrati: non possono dichiarare di disinfettare`,u:`https://www.epa.gov/minimum-risk-pesticides/conditions-minimum-risk-pesticides`},
+wang2019:{t:`Wang e coll., ES&T 2019: i vapori della candeggina reagiscono con il limonene e, alla luce, formano particelle con cloro`,u:`https://pubmed.ncbi.nlm.nih.gov/31576741/`},
+rch_camphor:{t:`Royal Children's Hospital Melbourne, linea guida sull'avvelenamento da canfora`,u:`https://www.rch.org.au/clinicalguide/guideline_index/Camphor_Poisoning/`},
 pc_limonene:{t:`PubChem, limonene: infiammabile, irritante, allergizzante (H226, H315, H317)`,u:`https://pubchem.ncbi.nlm.nih.gov/compound/440917`}
 });
 
@@ -283,7 +284,7 @@ const TABLES=[
 [`Percarbonato sciolto`,`Bottiglia chiusa`,`Pressione da ossigeno: il contenitore può scoppiare`,L('hera_perc','HERA')],
 [`Anticalcare acido`,`Sgrassatore alcalino`,`Nessun pericolo, ma si neutralizzano: lavoro sprecato`,L('acsh','ACSH')]
 ,
-[`Candeggina`,`Oli essenziali (limonene, agrumi, pino)`,`Composti e particelle clorurate`,L('wang2019','Wang 2019')]
+[`Candeggina`,`Oli essenziali (limonene, agrumi, pino)`,`Alla luce di casa, particelle fini che contengono cloro`,L('wang2019','Wang 2019')]
 ],`stack danger`],
 [`t-dpi`,[`Prodotto`,`Guanti`,`Occhiali`,`Aerare`,`Perché`],[
 [`Acido citrico 20%`,`uso lungo`,`se spruzzi in alto`,`—`,`irritante per gli occhi, più è concentrato più irrita`],
@@ -305,7 +306,7 @@ const TABLES=[
 [`L'acido citrico è un ammorbidente naturale`,`Nel test i risultati sulla morbidezza sono stati molto scarsi.`,L('ac_citrico','Altroconsumo')],
 [`Le ecoball lavano senza detersivo`,`Lavare con le ecoball o con sola acqua dà lo stesso risultato.`,L('ac_ecoball','Altroconsumo')]
 ,
-[`Gli oli essenziali disinfettano`,`Alle dosi domestiche (circa 0,1%) no: il tea tree agisce da 0,5–8%, e l'EPA vieta ai prodotti a base di oli di dichiarare che disinfettano.`,L('carson2006','Carson 2006')+', '+L('epa25b','EPA')]
+[`Gli oli essenziali disinfettano`,`Alle dosi di casa (circa 0,02–0,05%) no: il tea tree in laboratorio inibisce la maggior parte dei batteri fino all'1%, 20–50 volte di più; negli USA i prodotti a base di oli non registrati non possono dichiarare di disinfettare.`,L('carson2006','Carson 2006')+', '+L('epa25b','EPA')]
 ],`stack`],
 [`t-scartate`,[`Ricetta`,`Perché è scartata`,`Cosa fare invece`,`Fonti`],[
 [`Ammorbidente con acido citrico o aceto`,`Test: morbidezza molto scarsa, nessun risparmio. L'aceto ripetuto stressa le guarnizioni.`,`Dosare bene il detersivo; se serve, ammorbidente commerciale`,L('ac_citrico','Altroconsumo')+', '+L('bosch_ace','Bosch')],
@@ -769,16 +770,17 @@ MNT.push(
 
 R.push({id:`profumo`,t:`Profumare con gli oli essenziali`,s:`Solo per il profumo, con poche gocce e qualche limite`,rooms:[`casa`],ev:`basso`,
 v:`Si può, ma solo per il profumo: non pulisce né disinfetta, e ha dei rischi.`,
-why:`Alle dosi domestiche (poche gocce in mezzo litro, circa 0,1%) gli oli essenziali non disinfettano: il tea tree, il più studiato, agisce solo da concentrazioni dello 0,5–8%, e l'EPA vieta ai prodotti a base di oli di dichiarare che disinfettano. I rischi invece sono documentati. Molti componenti (limonene, linalolo, geraniolo) sono allergeni da contatto, e ossidandosi all'aria lo diventano di più; il comitato scientifico europeo non ha potuto fissare una soglia sicura per gli estratti naturali e l'UE obbliga a indicarli in etichetta sopra lo 0,01%. I terpeni reagiscono con l'ozono dell'aria e formano formaldeide e particelle fini. Per i gatti, privi di un enzima per smaltirli, e per uccelli e piccoli animali molti oli sono tossici; per i bambini bastano pochi millilitri ingeriti. Nessuna fonte indica una dose sicura in gocce: per questo il livello di prova è basso.`,
+why:`Alle dosi di casa (poche gocce in mezzo litro, circa 0,02–0,05%) gli oli essenziali non disinfettano. Il tea tree, il più studiato, in laboratorio inibisce la maggior parte dei batteri fino all'1% (alcuni solo oltre il 2%), cioè 20–50 volte di più, e sono test in provetta, non prove di disinfezione delle superfici. Negli USA i prodotti a base di oli venduti senza registrazione, come "pesticidi a rischio minimo", non possono dichiarare di disinfettare.<br><br>I rischi invece sono documentati. Molti componenti (limonene, linalolo, geraniolo) sono allergeni da contatto e, ossidandosi all'aria, lo diventano di più; il comitato scientifico europeo non ha potuto fissare una soglia sicura per gli estratti naturali, e nei detergenti in commercio l'UE obbliga a indicare in etichetta questi allergeni sopra lo 0,01%. I terpeni reagiscono con l'ozono dell'aria e formano formaldeide e particelle fini, soprattutto quando l'ozono è alto (estate, ozonizzatori). I gatti sono carenti di un enzima che smaltisce alcuni componenti degli oli (fenoli), e molti oli sono tossici anche per uccelli e piccoli animali; nei bambini 2–3 ml di alcuni oli ingeriti hanno causato intossicazioni (per il wintergreen anche 1–2 ml).<br><br>Il livello di prova "deboli" riguarda la dose: nessuna fonte ne indica una sicura in gocce. I rischi, invece, sono sostenuti da fonti autorevoli.`,
 ing:[[`Olio essenziale (es. lavanda, agrumi)`,`3–5 gocce`,`5–10 gocce`],[`Detergente già pronto (multiuso, pavimenti)`,`500 ml`,`1 l`]],
-steps:[`Aggiungi le gocce al detergente finito, non all'olio puro sulle superfici.`,`Chiudi e agita; scrivi sull'etichetta quale olio hai aggiunto.`],
+extra:`<p class="muted">Le dosi in gocce sono una nostra scelta prudente: nessuna fonte ne indica una sicura. Una goccia vale circa 0,03–0,05 ml.</p>`,
+steps:[`Aggiungi le gocce al detergente finito, mai olio puro sulle superfici.`,`Chiudi e agita; scrivi sull'etichetta quale olio hai aggiunto.`],
 use:`Usa il detergente come sempre, con la finestra aperta, e risciacqua le superfici dove si appoggia il cibo. Meglio una stanza arieggiata che un profumo forte.`,
 yes:[`detergenti senza cloro: multiuso, pavimenti, acqua del secchio`],
-no:[`detergenti con candeggina o cloro (il limonene reagisce e forma composti clorurati)`,`case con gatti, uccelli, conigli o roditori`,`chi ha asma, pelle sensibile o allergia ai profumi`,`flaconi o oggetti in polistirene (il limonene lo scioglie)`,`oli di menta pulegio, wintergreen, betulla, canfora, tea tree`],
-keep:`Olio essenziale al buio e ben chiuso; buttalo se è vecchio, perché ossidandosi diventa più allergizzante. La miscela, poche settimane.`,
-safe:[`<b>Fuori dalla portata dei bambini</b>, in flacone con tappo di sicurezza: nei bambini piccoli bastano 2–3 ml di alcuni oli per un'intossicazione seria.`,`Se viene ingerito, non far vomitare (rischio che l'olio vada nei polmoni): chiama il centro antiveleni.`,`Mai olio puro sulla pelle o sulle superfici; è infiammabile.`],
-src:[`carson2006`,`epa25b`,`sccs2012`,`skold2002`,`brared2016`,`reg648`,`singer2006`,`destaillats2006`,`carb`,`ufsp`,`merckvet`,`aspca_oil`,`mja2020`,`rch`,`wang2019`,`pc_limonene`]});
-Q.profumo=[`5–10 gocce per litro di detergente pronto`,`nessuna`,`poche settimane`,`pochi centesimi`];
+no:[`detergenti con candeggina o cloro: i suoi vapori reagiscono con il limonene e, alla luce, formano particelle fini con cloro`,`case con gatti, uccelli, conigli o roditori`,`chi ha asma, pelle sensibile o allergia ai profumi`,`oli di menta pulegio, wintergreen, betulla, canfora, tea tree`],
+keep:`Tieni l'olio essenziale ben chiuso, al buio e al riparo dall'aria; se è aperto da molto tempo, sostituiscilo, perché ossidandosi diventa più allergizzante. Per la miscela le fonti non danno una durata.`,
+safe:[`<b>Fuori dalla portata dei bambini</b>, in un flacone con tappo di sicurezza.`,`Se viene ingerito, non far vomitare: l'olio può finire nei polmoni (il limonene è classificato H304). Chiama il centro antiveleni.`,`Mai olio puro sulla pelle o sulle superfici; è infiammabile.`],
+src:[`carson2006`,`epa25b`,`sccs2012`,`skold2002`,`brared2016`,`reg648`,`singer2006`,`destaillats2006`,`carb`,`ufsp`,`merckvet`,`aspca_oil`,`mja2020`,`rch`,`rch_camphor`,`wang2019`,`pc_limonene`]});
+Q.profumo=[`5–10 gocce per litro di detergente pronto`,`nessuna`,`—`,`pochi centesimi`];
 
 /* ---------- testi dell'interfaccia (italiano) ---------- */
 const LOCALE='it-IT';

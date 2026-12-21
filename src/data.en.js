@@ -65,7 +65,7 @@ Object.assign(S,{
 sccs2012:{t:`SCCS (European Commission), opinion on fragrance allergens, 2012 (PDF): 82 allergens, no safe threshold for natural extracts`,u:`https://health.ec.europa.eu/system/files/2016-11/sccs_o_102_0.pdf`},
 skold2002:{t:`Sköld et al., Contact Dermatitis 2002: air-oxidised linalool becomes sensitising`,u:`https://pubmed.ncbi.nlm.nih.gov/12084079/`},
 brared2016:{t:`Bråred Christensson et al., Contact Dermatitis 2016: oxidised limonene and linalool, reactions in 5–7% of patients`,u:`https://pubmed.ncbi.nlm.nih.gov/26918793/`},
-reg648:{t:`Regulation (EC) 648/2004 on detergents, annex VII: allergens on the label above 0.01%`,u:`https://www.legislation.gov.uk/eur/2004/648/annex/VII`},
+reg648:{t:`Regulation (EC) 648/2004 on detergents, annex VII (UK copy of the text): allergens on the label above 0.01%`,u:`https://www.legislation.gov.uk/eur/2004/648/annex/VII`},
 singer2006:{t:`Singer et al., Indoor Air 2006: terpene emissions from pine-oil cleaners`,u:`https://pubmed.ncbi.nlm.nih.gov/16683937/`},
 destaillats2006:{t:`Destaillats et al., ES&T 2006: terpenes + ozone form formaldehyde and particles`,u:`https://pubmed.ncbi.nlm.nih.gov/16903280/`},
 carb:{t:`California Air Resources Board, Cleaning products and indoor air quality`,u:`https://ww2.arb.ca.gov/resources/fact-sheets/cleaning-products-indoor-air-quality`},
@@ -74,9 +74,10 @@ merckvet:{t:`Merck Veterinary Manual, essential oil toxicoses in animals, 2025`,
 aspca_oil:{t:`ASPCA, Are essential oils dangerous to pets?`,u:`https://www.aspcapro.org/resource/are-essential-oils-dangerous-pets`},
 mja2020:{t:`Lee et al., Med J Aust 2020: 4,412 essential oil exposures, half in children aged 1–4`,u:`https://www.mja.com.au/journal/2020/212/3/essential-oil-exposures-australia-analysis-cases-reported-nsw-poisons`},
 rch:{t:`Royal Children's Hospital Melbourne, essential oil poisoning guideline`,u:`https://www.rch.org.au/clinicalguide/guideline_index/Essential_Oil_Poisoning/`},
-carson2006:{t:`Carson et al., Clin Microbiol Rev 2006: tea tree works from 0.5–8% concentrations`,u:`https://pmc.ncbi.nlm.nih.gov/articles/PMC1360273/`},
-epa25b:{t:`EPA, minimum risk pesticides: they may not claim to disinfect`,u:`https://www.epa.gov/minimum-risk-pesticides/conditions-minimum-risk-pesticides`},
-wang2019:{t:`Wang et al., ES&T 2019: limonene reacts with bleach and forms chlorinated particles`,u:`https://pubmed.ncbi.nlm.nih.gov/31576741/`},
+carson2006:{t:`Carson et al., Clin Microbiol Rev 2006: in the lab tea tree inhibits most bacteria at up to 1%`,u:`https://pmc.ncbi.nlm.nih.gov/articles/PMC1360273/`},
+epa25b:{t:`EPA, unregistered minimum risk pesticides: they may not claim to disinfect`,u:`https://www.epa.gov/minimum-risk-pesticides/conditions-minimum-risk-pesticides`},
+wang2019:{t:`Wang et al., ES&T 2019: bleach vapours react with limonene and, in light, form particles containing chlorine`,u:`https://pubmed.ncbi.nlm.nih.gov/31576741/`},
+rch_camphor:{t:`Royal Children's Hospital Melbourne, camphor poisoning guideline`,u:`https://www.rch.org.au/clinicalguide/guideline_index/Camphor_Poisoning/`},
 pc_limonene:{t:`PubChem, limonene: flammable, irritant, sensitiser (H226, H315, H317)`,u:`https://pubchem.ncbi.nlm.nih.gov/compound/440917`}
 });
 
@@ -283,7 +284,7 @@ const TABLES=[
 [`Dissolved percarbonate`,`Closed bottle`,`Pressure from oxygen: the container can burst`,L('hera_perc','HERA')],
 [`Acidic descaler`,`Alkaline degreaser`,`No hazard, but they neutralise each other: wasted effort`,L('acsh','ACSH')]
 ,
-[`Bleach`,`Essential oils (limonene, citrus, pine)`,`Chlorinated compounds and particles`,L('wang2019','Wang 2019')]
+[`Bleach`,`Essential oils (limonene, citrus, pine)`,`In indoor light, fine particles containing chlorine`,L('wang2019','Wang 2019')]
 ],`stack danger`],
 [`t-dpi`,[`Product`,`Gloves`,`Goggles`,`Ventilate`,`Why`],[
 [`Citric acid 20%`,`prolonged use`,`if you spray up high`,`—`,`irritating to the eyes; the more concentrated, the more it irritates`],
@@ -305,7 +306,7 @@ const TABLES=[
 [`Citric acid is a natural fabric softener`,`In the test the results on softness were very poor.`,L('ac_citrico','Altroconsumo')],
 [`Eco balls wash without detergent`,`Washing with eco balls or with water alone gives the same result.`,L('ac_ecoball','Altroconsumo')]
 ,
-[`Essential oils disinfect`,`Not at household doses (about 0.1%): tea tree works from 0.5–8%, and the EPA forbids oil-based products from claiming to disinfect.`,L('carson2006','Carson 2006')+', '+L('epa25b','EPA')]
+[`Essential oils disinfect`,`Not at household doses (about 0.02–0.05%): in the lab tea tree inhibits most bacteria at up to 1%, 20–50 times more; in the US unregistered oil-based products may not claim to disinfect.`,L('carson2006','Carson 2006')+', '+L('epa25b','EPA')]
 ],`stack`],
 [`t-scartate`,[`Recipe`,`Why it is rejected`,`What to do instead`,`Sources`],[
 [`Fabric softener with citric acid or vinegar`,`Test: very poor softness, no saving. Repeated vinegar stresses the seals.`,`Dose the detergent correctly; if needed, commercial fabric softener`,L('ac_citrico','Altroconsumo')+', '+L('bosch_ace','Bosch')],
@@ -769,16 +770,17 @@ MNT.push(
 
 R.push({id:`profumo`,t:`Scenting with essential oils`,s:`For scent only, with a few drops and some limits`,rooms:[`casa`],ev:`basso`,
 v:`You can, but only for the scent: it neither cleans nor disinfects, and it has risks.`,
-why:`At household doses (a few drops in half a litre, about 0.1%) essential oils do not disinfect: tea tree, the best studied, only works from 0.5–8%, and the EPA forbids oil-based products from claiming to disinfect. The risks, on the other hand, are documented. Many components (limonene, linalool, geraniol) are contact allergens, and they become more so as they oxidise in the air; the European scientific committee could not set a safe threshold for natural extracts, and the EU requires them on the label above 0.01%. Terpenes react with ozone in the air and form formaldehyde and fine particles. For cats, which lack an enzyme to clear them, and for birds and small pets many oils are toxic; for children a few millilitres swallowed are enough. No source gives a safe dose in drops: that is why the evidence level is weak.`,
+why:`At household doses (a few drops in half a litre, about 0.02–0.05%) essential oils do not disinfect. Tea tree, the best studied, inhibits most bacteria in the lab at up to 1% (some only above 2%), that is 20–50 times more, and these are test-tube results, not tests of disinfecting surfaces. In the US, oil-based products sold without registration, as "minimum risk pesticides", may not claim to disinfect.<br><br>The risks, on the other hand, are documented. Many components (limonene, linalool, geraniol) are contact allergens and become more so as they oxidise in the air; the European scientific committee could not set a safe threshold for natural extracts, and for detergents on sale the EU requires these allergens on the label above 0.01%. Terpenes react with ozone in the air and form formaldehyde and fine particles, especially when ozone is high (summer, ozone generators). Cats lack enough of an enzyme that clears some oil components (phenols), and many oils are toxic to birds and small pets too; in children 2–3 ml of some oils swallowed have caused poisoning (1–2 ml for wintergreen).<br><br>The "weak evidence" level refers to the dose: no source gives a safe one in drops. The risks, instead, are backed by authoritative sources.`,
 ing:[[`Essential oil (e.g. lavender, citrus)`,`3–5 drops`,`5–10 drops`],[`Ready-made cleaner (all-purpose, floors)`,`500 ml`,`1 l`]],
+extra:`<p class="muted">The doses in drops are our own cautious choice: no source gives a safe one. One drop is about 0.03–0.05 ml.</p>`,
 steps:[`Add the drops to the finished cleaner, never neat oil on surfaces.`,`Close and shake; write on the label which oil you added.`],
 use:`Use the cleaner as usual, with the window open, and rinse surfaces where food goes. A well-aired room beats a strong scent.`,
 yes:[`chlorine-free cleaners: all-purpose, floors, bucket water`],
-no:[`cleaners with bleach or chlorine (limonene reacts and forms chlorinated compounds)`,`homes with cats, birds, rabbits or rodents`,`people with asthma, sensitive skin or fragrance allergy`,`polystyrene bottles or objects (limonene dissolves it)`,`pennyroyal, wintergreen, birch, camphor, tea tree oils`],
-keep:`Essential oil in the dark and tightly closed; throw it away when old, because it becomes more allergenic as it oxidises. The mixture, a few weeks.`,
-safe:[`<b>Out of children's reach</b>, in a bottle with a child-resistant cap: in young children 2–3 ml of some oils can cause serious poisoning.`,`If swallowed, do not induce vomiting (the oil may reach the lungs): call a poison centre.`,`Never neat oil on skin or surfaces; it is flammable.`],
-src:[`carson2006`,`epa25b`,`sccs2012`,`skold2002`,`brared2016`,`reg648`,`singer2006`,`destaillats2006`,`carb`,`ufsp`,`merckvet`,`aspca_oil`,`mja2020`,`rch`,`wang2019`,`pc_limonene`]});
-Q.profumo=[`5–10 drops per litre of ready-made cleaner`,`none`,`a few weeks`,`a few cents`];
+no:[`cleaners with bleach or chlorine: its vapours react with limonene and, in indoor light, form fine particles containing chlorine`,`homes with cats, birds, rabbits or rodents`,`people with asthma, sensitive skin or fragrance allergy`,`pennyroyal, wintergreen, birch, camphor, tea tree oils`],
+keep:`Keep the essential oil tightly closed, in the dark and away from air; if it has been open for a long time, replace it, because it becomes more allergenic as it oxidises. The sources give no shelf life for the mixture.`,
+safe:[`<b>Out of children's reach</b>, in a bottle with a child-resistant cap.`,`If swallowed, do not induce vomiting: the oil can reach the lungs (limonene is classified H304). Call a poison centre.`,`Never neat oil on skin or surfaces; it is flammable.`],
+src:[`carson2006`,`epa25b`,`sccs2012`,`skold2002`,`brared2016`,`reg648`,`singer2006`,`destaillats2006`,`carb`,`ufsp`,`merckvet`,`aspca_oil`,`mja2020`,`rch`,`rch_camphor`,`wang2019`,`pc_limonene`]});
+Q.profumo=[`5–10 drops per litre of ready-made cleaner`,`none`,`—`,`a few cents`];
 
 /* ---------- interface strings (English) ---------- */
 const LOCALE='en-GB';
