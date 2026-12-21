@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulizie fai da te con le prove</title>
+<meta name="claude:search" content="Ricettario di detergenti per la casa da preparare in casa, ognuno con dosi, uso, superfici adatte, sicurezza, livello di prova scientifica e fonti. Si sceglie il problema da una griglia di icone, si cerca e si filtra; ci sono un calcolatore di diluizioni, una guida per materiale, un calendario di manutenzione degli elettrodomestici, costi con prezzi modificabili ed etichette stampabili per i flaconi. Pagina sobria, chiara o scura, pensata per il telefono.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f7,#242424);--sf:light-dark(#ffffff,#363636);--sf2:light-dark(#ececf0,#2d2d2d);
+--ink:light-dark(#1d1d1f,#ffffff);--ink2:light-dark(#6e6e73,#a8a8a8);--ink3:light-dark(#8e8e93,#8a8a8a);
+--ac:light-dark(#0a6fd6,#5a9cf0);--ac-bg:light-dark(#0a84ff1a,#3584e433);--tr:light-dark(#d1d1d6,#555555);
+--line:light-dark(#1d1d1f14,#ffffff17);
+--dg:light-dark(#b3261e,#ff8a80);--dg-bg:light-dark(#fdecea,#4a2624);--dg-line:light-dark(#b3261e40,#ff8a8055);
+--ok:light-dark(#1b7f3b,#7ad492);--md:light-dark(#9a6700,#e6b450);--lo:light-dark(#8e3b46,#f0a0aa);
+--ease:cubic-bezier(.23,1,.32,1);
+--f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--fh:"Fraunces","Iowan Old Style","Charter","Georgia",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+a{color:var(--ac);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+h1,h2,h3{font-family:var(--fh);font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,8vw,48px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,5.5vw,32px);margin:40px 0 6px}
+h3{font-size:18px;margin:20px 0 6px;font-family:var(--f);font-weight:650}
+p{margin:6px 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.lead{color:var(--ink2);max-width:62ch}
+.muted{color:var(--ink2);font-size:14px}
+header.top{padding:28px 0 12px}
+.scroll{overflow-x:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+nav.sec{display:flex;gap:8px;padding:4px 0 12px;white-space:nowrap}
+nav.sec a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+nav.sec a.dg{color:var(--dg);box-shadow:inset 0 0 0 1px var(--dg-line)}
+
+/* barra di ricerca */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 0 6px;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--ink2);pointer-events:none}
+.search input{width:100%;height:48px;border:0;border-radius:999px;padding:0 44px 0 44px;font:inherit;font-size:16px;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.search input::placeholder{color:var(--ink3)}
+.search button{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:20px;cursor:pointer;display:none}
+.search.has button{display:block}
+.chips{display:flex;gap:8px;padding:8px 0 4px;white-space:nowrap}
+.chip{flex:none;height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--sf);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease),color .15s var(--ease)}
+.chip[aria-pressed=true]{background:var(--ac);color:#fff;box-shadow:none}
+.sep{flex:none;width:1px;margin:6px 2px;background:var(--tr)}
+.chip .n{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.count{font-size:13px;color:var(--ink2);padding:2px 2px 0;font-variant-numeric:tabular-nums}
+
+/* sicurezza in breve */
+.alert{margin:16px 0 0;background:var(--dg-bg);border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px var(--dg-line)}
+.alert h2{font-family:var(--f);font-weight:700;font-size:17px;color:var(--dg);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.alert ul{margin:0;padding-left:20px}
+.alert li{margin:4px 0}
+.alert b{color:var(--dg)}
+
+/* schede */
+#list{display:grid;gap:10px;margin-top:12px}
+details.card{background:var(--sf);border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+details.card>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;border-radius:16px;transition:background .15s var(--ease)}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:hover{background:var(--sf2)}
+.ttl{font-weight:650;font-size:17px;line-height:1.3}
+.sub{grid-column:1;color:var(--ink2);font-size:14px;line-height:1.4}
+.chev{grid-row:1/3;grid-column:2;align-self:center;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--sf2);color:var(--ink2);transition:transform .2s var(--ease)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;background:var(--sf2);color:var(--ink2)}
+.ev{font-weight:650}
+.ev.alto{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.ev.medio{color:var(--md);background:color-mix(in srgb,var(--md) 16%,transparent)}
+.ev.basso{color:var(--lo);background:color-mix(in srgb,var(--lo) 16%,transparent)}
+.body{padding:0 16px 16px}
+.verdict{background:var(--sf2);border-radius:12px;padding:12px 14px;margin-top:2px}
+.verdict b{display:block;margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.yes,.no{border-radius:12px;padding:10px 14px;background:var(--sf2)}
+.yes h4,.no h4{margin:0 0 4px;font-size:14px}
+.yes h4{color:var(--ok)}.no h4{color:var(--dg)}
+.yes ul,.no ul{margin:0;padding-left:18px;font-size:15px}
+.warn{margin-top:12px;border-radius:12px;padding:10px 14px;background:var(--dg-bg);box-shadow:inset 0 0 0 1px var(--dg-line)}
+.warn h4{margin:0 0 4px;font-size:14px;color:var(--dg)}
+.warn ul{margin:0;padding-left:18px;font-size:15px}
+ol.steps{padding-left:22px;margin:6px 0}
+ol.steps li{margin:4px 0}
+ol.src{padding-left:22px;margin:6px 0;font-size:14px;color:var(--ink2)}
+ol.src li{margin:4px 0;overflow-wrap:anywhere}
+.empty{display:none;padding:24px;text-align:center;color:var(--ink2);background:var(--sf);border-radius:16px}
+
+/* tabelle */
+.tbl{overflow-x:auto;margin:8px 0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:var(--sf)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--ink2);background:var(--sf2)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.body .tbl{background:transparent}
+.danger td:first-child{font-weight:600}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin:-10px 0;cursor:pointer;font-weight:600}
+.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ac)}
+.shop tr.got .ck span{text-decoration:line-through;color:var(--ink2)}
+.ing td:not(:first-child),.ing th:not(:first-child){width:24%}
+details.card[open]>summary .sub{display:none}
+footer{margin:48px 0 32px;color:var(--ink2);font-size:14px}
+section,.grp{scroll-margin-top:128px}
+
+/* scelta rapida */
+.pick{margin:8px 0 0}
+.pick h2{font-size:20px;margin:0 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:16px;background:var(--sf);color:var(--ink);text-decoration:none;font-size:13px;font-weight:550;letter-spacing:-.01em;text-align:center;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s var(--ease),transform .15s var(--ease)}
+.tile:hover{background:var(--sf2)}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.tile:active{transform:scale(.97)}
+.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--ac-bg);color:var(--ac)}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{width:24px;height:24px}
+.alert .mix{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px}
+.alert .mix li{display:grid;margin:0}
+.alert .mix span{color:var(--ink2);font-size:14px}
+.alert p{margin:0;font-size:14px}
+nav.sec{padding:16px 0 12px}
+.lh{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.cnt{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.gh{font-size:13px;font-weight:600;color:var(--ink2);margin:20px 4px 8px}
+.grp:first-child .gh{margin-top:8px}
+.cards{display:grid;gap:8px}
+.where{flex:1;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.card .tags{flex-wrap:nowrap;align-items:center}
+.tag{flex:none}
+p.verdict{font-size:17px;margin:0 0 12px;background:none;padding:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0 0 12px}
+.facts div{background:var(--sf2);border-radius:12px;padding:10px 12px}
+.facts dt{font-size:12px;color:var(--ink2)}
+.facts dd{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.35}
+details.more{margin:8px 0;border-radius:12px;background:var(--sf2)}
+details.more>summary{list-style:none;cursor:pointer;min-height:44px;padding:0 8px 0 14px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;border-radius:12px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>div{padding:0 14px 12px}
+details.more .chev{width:28px;height:28px;background:transparent}
+details.more[open]>summary .chev{transform:rotate(180deg)}
+.chev svg{width:16px;height:16px;stroke-width:2.4}
+.yes h4,.no h4{display:flex;align-items:center;gap:6px}
+.yes h4 svg,.no h4 svg{width:16px;height:16px;stroke-width:2.6}
+.cols{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sf2);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s var(--ease)}
+.btn:hover{background:var(--tr)}
+.body .close{margin-top:16px;width:100%}
+.empty .btn{margin-top:8px;background:var(--ac);color:#fff}
+.up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border:0;border-radius:999px;background:var(--sf);color:var(--ink);box-shadow:0 2px 12px #0002,inset 0 0 0 1px var(--line);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.up.show{opacity:1;pointer-events:auto;transform:none}
+.up svg{width:22px;height:22px;stroke-width:2.4}
+/* strumenti */
+.chips.wrapc{flex-wrap:wrap;white-space:normal}
+.panel{background:var(--sf);border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px var(--line);margin-top:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--sf2);margin-bottom:14px}
+.segb{min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
+.segb[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px #0002}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.field{display:grid;gap:4px;font-size:14px;color:var(--ink2)}
+.field.row{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;color:var(--ink);font-size:15px;padding:4px 0}
+.inp{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:0 12px;box-shadow:inset 0 0 0 1px var(--line)}
+.inp:focus-within{box-shadow:inset 0 0 0 2px var(--ac)}
+.inp input{flex:1;width:100%;min-width:0;height:44px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.field.row .inp{width:9.5em}
+.inp i{font-style:normal;color:var(--ink2);font-size:14px}
+select{height:44px;border:0;border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;box-shadow:inset 0 0 0 1px var(--line);max-width:100%}
+.result{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ac-bg)}
+.result .big{font-family:var(--fh);font-size:34px;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums}
+#c-note{margin-top:8px}
+.mat-tip{margin:0 0 10px;font-weight:600}
+.mlist{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--sf2)}
+.mv{min-width:6.6em;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;text-align:center}
+.mr.si .mv{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.mr.cauto .mv{color:var(--md);background:color-mix(in srgb,var(--md) 16%,transparent)}
+.mr.no .mv{color:var(--dg);background:color-mix(in srgb,var(--dg) 14%,transparent)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--sf);border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+.mi{display:grid;gap:2px;flex:1 1 240px}
+.mi .muted{font-size:13px}
+.ma{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sf2);color:var(--ink2);font-variant-numeric:tabular-nums}
+.st.late{color:var(--dg);background:color-mix(in srgb,var(--dg) 14%,transparent)}
+.st.soon{color:var(--md);background:color-mix(in srgb,var(--md) 16%,transparent)}
+.st.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink2)}
+.btn.pri{background:var(--ac);color:#fff}
+.btn.pri:hover{background:color-mix(in srgb,var(--ac) 88%,#000)}
+.prices{display:grid;gap:4px;margin-bottom:12px}
+#prezzi-box>div{padding-top:4px}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 12px}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.lab{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.lab-ck{flex:none;width:22px;height:22px;margin:12px 0 0;accent-color:var(--ac)}
+.lab-c{flex:1;display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:#fff;color:#1d1d1f;border:1.5px dashed #8e8e93;font-size:13px;line-height:1.35}
+.lab-c b{font-family:var(--fh);font-weight:500;font-size:18px}
+.lab-hz{color:#b3261e;font-weight:600}
+.lab-d{color:#6e6e73;padding-top:4px}
+.lab:has(.lab-ck:not(:checked)) .lab-c{opacity:.45}
+@media print{
+ body.print-labels *{visibility:hidden}
+ body.print-labels #labels,body.print-labels #labels *{visibility:visible}
+ body.print-labels #labels{position:absolute;left:0;top:0;width:100%;grid-template-columns:repeat(2,1fr)}
+ body.print-labels .lab-ck{display:none}
+ body.print-labels .lab:has(.lab-ck:not(:checked)){display:none}
+ body.print-labels .lab-c{break-inside:avoid;opacity:1}
+ .up{display:none}
+}
+@media(max-width:600px){
+ table{font-size:14px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+ .stack tr:last-child{border-bottom:0}
+ .stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2);font-size:13px}
+ .stack td:empty{display:none}
+ .stack td.num{text-align:start;white-space:normal}
+ .shop.stack td:first-child{padding-inline-start:12px}
+ .shop.stack td:first-child::before{content:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.bar,nav.sec{display:none}details.card{break-inside:avoid}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <h1>Pulizie fai da te, con le prove</h1>
+ <p class="lead">Ricette da preparare in casa che funzionano davvero: dosi, uso, sicurezza e fonti. Dove la prova manca, è scritto.</p>
+</header>
+
+<section class="pick" aria-labelledby="pick-t">
+ <h2 id="pick-t">Cosa devi pulire?</h2>
+ <div class="tiles">
+  <a class="tile" href="#anticalcare"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>Calcare</a>
+  <a class="tile" href="#sgrassatore"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="13" r="6"/><path d="M16 13h5"/><path d="M8 4c0 1 1 1.5 1 2.5M11 3c0 1 1 1.5 1 2.5"/></svg></span>Grasso</a>
+  <a class="tile" href="#vetri"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></span>Vetri</a>
+  <a class="tile" href="#quando-disinfettare"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="M12 9v6M9 12h6"/></svg></span>Disinfettare</a>
+  <a class="tile" href="#g-pavimenti"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 15 12 9l9 6-9 6-9-6Z"/><path d="m7.5 12 9 6M16.5 12l-9 6"/></svg></span>Pavimenti</a>
+  <a class="tile" href="#bicarbonato"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><rect x="7" y="12" width="10" height="5" rx="1"/></svg></span>Forno</a>
+  <a class="tile" href="#induzione"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="3"/></svg></span>Piano cottura</a>
+  <a class="tile" href="#microonde"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="6" y="8" width="9" height="8" rx="1"/><path d="M18 9v.01M18 12v.01"/></svg></span>Microonde</a>
+  <a class="tile" href="#percarbonato"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></span>Bucato</a>
+  <a class="tile" href="#muffa"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="7.5" r="2"/><circle cx="14.5" cy="16" r="3.5"/><circle cx="6" cy="17.5" r="1.5"/></svg></span>Muffa</a>
+  <a class="tile" href="#scarichi"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 10h8M7.5 14h9"/></svg></span>Scarichi</a>
+  <a class="tile" href="#argento"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v6a2 2 0 0 0 4 0V3M9 11v10M16 3c-1.7 0-3 2-3 5s1.3 4 3 4v9"/></svg></span>Argento</a>
+ </div>
+</section>
+
+<aside class="alert" aria-labelledby="alert-t">
+ <h2 id="alert-t"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Mai mescolare</h2>
+ <ul class="mix">
+  <li><b>Candeggina + acidi</b><span>aceto, acido citrico, anticalcare: libera cloro</span></li>
+  <li><b>Candeggina + ammoniaca o alcol</b><span>clorammine, cloroformio</span></li>
+  <li><b>Acqua ossigenata + aceto</b><span>acido peracetico, corrosivo</span></li>
+ </ul>
+ <p>Un prodotto alla volta, risciacqua tra uno e l'altro, finestra aperta. <a href="#sicurezza">Tutte le regole e i centri antiveleni</a></p>
+</aside>
+
+<nav class="sec scroll" aria-label="Sezioni">
+ <a href="#ricette">Ricette</a><a href="#calcolo">Calcolatore</a><a href="#materiali">Superfici</a><a href="#manutenzione">Manutenzione</a><a href="#sicurezza">Sicurezza</a><a href="#miti">Miti smontati</a><a href="#spesa">Da comprare</a><a href="#costi">Costi</a><a href="#etichette">Etichette</a><a href="#scartate">Scartate</a><a href="#prove">Livelli di prova</a>
+</nav>
+</div>
+
+<div class="bar">
+ <div class="wrap">
+  <div class="search">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Cerca: calcare, forno, muffa, vetri…" aria-label="Cerca nelle ricette" autocomplete="off">
+   <button id="clear" type="button" aria-label="Cancella ricerca">×</button>
+  </div>
+  <div class="chips scroll" role="group" aria-label="Filtra per stanza o uso e per livello di prova">
+   <button class="chip" data-room="all" aria-pressed="true">Tutte<span class="n"></span></button>
+   <button class="chip" data-room="cucina" aria-pressed="false">Cucina<span class="n"></span></button>
+   <button class="chip" data-room="bagno" aria-pressed="false">Bagno<span class="n"></span></button>
+   <button class="chip" data-room="bucato" aria-pressed="false">Bucato<span class="n"></span></button>
+   <button class="chip" data-room="elettro" aria-pressed="false">Elettrodomestici<span class="n"></span></button>
+   <button class="chip" data-room="casa" aria-pressed="false">Tutta la casa<span class="n"></span></button>
+   <span class="sep" aria-hidden="true"></span>
+   <button class="chip" data-ev="alto" aria-pressed="false" aria-label="Solo prova alta">Prova alta</button>
+   <button class="chip" data-ev="medio" aria-pressed="false" aria-label="Solo prova media">Prova media</button>
+   <button class="chip" data-ev="basso" aria-pressed="false" aria-label="Solo prova bassa">Prova bassa</button>
+  </div>
+ </div>
+</div>
+
+<main class="wrap">
+<section id="ricette">
+ <div class="lh"><h2>Ricette</h2><span class="cnt" id="count" aria-live="polite"></span></div>
+ <p class="muted">1 cucchiaio raso di polvere ≈ 15 g, 1 cucchiaino ≈ 5 g. Meglio pesare con la bilancia da cucina.</p>
+ <div id="list"></div>
+ <div class="empty" id="empty"><p>Nessuna ricetta con questi filtri.</p><button type="button" class="btn" id="reset">Mostra tutte</button></div>
+</section>
+
+<section id="calcolo">
+ <h2>Calcolatore di diluizioni</h2>
+ <p class="muted">Scegli una preparazione, poi correggi la concentrazione se l'etichetta del tuo prodotto dice altro.</p>
+ <div class="chips wrapc" role="group" aria-label="Preparazioni pronte" id="presets"></div>
+ <div class="panel calc">
+  <div class="seg" role="group" aria-label="Tipo di preparazione">
+   <button type="button" class="segb" data-mode="liq" aria-pressed="true">Liquido da diluire</button>
+   <button type="button" class="segb" data-mode="pol" aria-pressed="false">Polvere da sciogliere</button>
+  </div>
+  <div class="fields">
+   <label class="field" id="f-from"><span>Concentrazione del prodotto</span><span class="inp"><input id="c-from" type="number" inputmode="decimal" min="0" step="any" value="5"><i>%</i></span></label>
+   <label class="field"><span>Concentrazione voluta</span><span class="inp"><input id="c-to" type="number" inputmode="decimal" min="0" step="any" value="0.1"><i>%</i></span></label>
+   <label class="field"><span>Quantità da preparare</span><span class="inp"><input id="c-vol" type="number" inputmode="numeric" min="0" step="any" value="1000"><i>ml</i></span></label>
+  </div>
+  <output id="c-out" class="result" for="c-from c-to c-vol" aria-live="polite"></output>
+  <p class="muted" id="c-note"></p>
+ </div>
+</section>
+
+<section id="materiali">
+ <h2>Su quale superficie?</h2>
+ <p class="muted">Scegli il materiale: vedi cosa puoi usare, con cautela o mai.</p>
+ <div class="panel"><label class="field"><span>Materiale</span><select id="mat-sel" data-nohot></select></label></div>
+ <div id="mat-out"></div>
+</section>
+
+<section id="manutenzione">
+ <h2>Manutenzione periodica</h2>
+ <p class="muted">Segna quando fai un lavoro: la pagina calcola la prossima volta. Le date restano su questo dispositivo.</p>
+ <div class="panel">
+  <label class="field"><span>Durezza della tua acqua</span>
+   <select id="durezza" data-nohot>
+    <option value="media">Media, 15–30 °f (o non so)</option>
+    <option value="dolce">Dolce, sotto 15 °f</option>
+    <option value="dura">Dura, sopra 30 °f</option>
+   </select>
+  </label>
+  <p class="muted" id="durezza-nota"></p>
+ </div>
+ <div id="mnt"></div>
+</section>
+
+<section id="sicurezza">
+ <h2>Sicurezza e incompatibilità</h2>
+ <p class="lead">Le miscele pericolose nascono quasi sempre da due prodotti usati insieme o in successione senza risciacquo, spesso nel WC o in un secchio.</p>
+ <h3>Coppie da non fare mai</h3>
+ <div id="t-danger"></div>
+ <h3>Protezioni</h3>
+ <div id="t-dpi"></div>
+ <h3>Se succede qualcosa</h3>
+ <div id="sos"></div>
+</section>
+
+<section id="miti">
+ <h2>Miti smontati</h2>
+ <div id="t-miti"></div>
+</section>
+
+<section id="spesa">
+ <h2>Ingredienti da comprare</h2>
+ <p class="muted">Spunta quello che hai già: la spunta resta su questo telefono. Prezzi indicativi rilevati online a dicembre 2026, variano per marca e formato.</p>
+ <div id="t-spesa"></div>
+</section>
+
+<section id="costi">
+ <h2>Quanto si risparmia</h2>
+ <p class="muted">Costo della dose pronta, solo ingredienti, contro un prodotto commerciale dello stesso tipo (prezzo medio indicativo). Metti i prezzi del tuo negozio e i conti si aggiornano.</p>
+ <details class="more" id="prezzi-box"><summary>I tuoi prezzi<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></summary><div><div class="prices" id="prezzi"></div><button type="button" class="btn sm" id="prezzi-reset">Ripristina i prezzi indicativi</button></div></details>
+ <div id="t-costi"></div>
+</section>
+
+<section id="etichette">
+ <h2>Etichette per i flaconi</h2>
+ <p class="muted">Ogni flacone va etichettato con contenuto e data, così nessuno lo scambia con altro o lo mescola. Togli la spunta a quelle che non ti servono e stampa su carta adesiva.</p>
+ <div class="row-actions"><button type="button" class="btn pri" id="lab-print">Stampa le etichette scelte</button><span class="muted" id="lab-hint"></span></div>
+ <div class="labels" id="labels"></div>
+</section>
+
+<section id="scartate">
+ <h2>Ricette scartate o sconsigliate</h2>
+ <div id="t-scartate"></div>
+</section>
+
+<section id="prove">
+ <h2>Come leggere il livello di prova</h2>
+ <div id="t-prove"></div>
+</section>
+
+<footer>
+ <p>Raccolta fatta a dicembre 2026 su fonti di enti sanitari (ISS, CDC, EPA, OMS, ECHA), studi pubblicati, schede di sicurezza e manuali dei produttori. Non sostituisce le istruzioni dell'elettrodomestico né l'etichetta dei prodotti: dove differiscono, vale il produttore.</p>
+</footer>
+</main>
+
+<script>
+/* FONTI: tutte aperte e controllate a dicembre 2026 */
+const S={
+ac_test:{t:`Altroconsumo, test anticalcare spray, 23/11/2026: acido citrico al 20% primo con 78/100`,u:`https://www.altroconsumo.it/casa-energia/pulizie/news/test-anticalcare`},
+ac_citrico:{t:`Altroconsumo, Acido citrico: che cos'è e come usarlo, 2025 (dosi; test su ammorbidente e brillantante)`,u:`https://www.altroconsumo.it/casa-energia/pulizie/consigli/acido-citrico`},
+ac_calcare:{t:`Altroconsumo, Come eliminare il calcare (bollitore 30 g/l, macchina del caffè)`,u:`https://www.altroconsumo.it/casa-energia/pulizie/consigli/eliminare-il-calcare`},
+ac_decalc:{t:`Altroconsumo, Decalcificanti per la macchina del caffè, 2025`,u:`https://www.altroconsumo.it/elettrodomestici/macchina-caffe/news/decalcificanti`},
+ac_limone:{t:`Altroconsumo, Limone e aceto: aceto meno efficace dell'acido citrico; con il bicarbonato si annullano`,u:`https://www.altroconsumo.it/casa-energia/pulizie/consigli/limone-e-aceto`},
+ac_lavatrice:{t:`Altroconsumo, Come pulire la lavatrice, 2024`,u:`https://www.altroconsumo.it/elettrodomestici/lavatrici/consigli/come-pulire-la-lavatrice`},
+ac_sgr:{t:`Altroconsumo, Sgrassatori naturali e fai da te, 2024 (ricette provate in laboratorio)`,u:`https://www.altroconsumo.it/casa-energia/pulizie/consigli/sgrassatori-naturali-e-fai-da-te`},
+ac_fdt:{t:`Altroconsumo, Detersivi fai da te, 2023`,u:`https://www.altroconsumo.it/casa-energia/pulizie/speciali/detersivi-fai-da-te`},
+ac_vetri:{t:`Altroconsumo, Come scegliere i detergenti per vetri`,u:`https://www.altroconsumo.it/casa-energia/detergenti-vetri/ceme-scegliere`},
+ac_forno:{t:`Altroconsumo, Come pulire il forno, 2025`,u:`https://www.altroconsumo.it/elettrodomestici/forni/consigli/come-pulire-il-forno`},
+ac_smacch:{t:`Altroconsumo, test di 19 smacchiatori in polvere, 2022`,u:`https://www.altroconsumo.it/elettrodomestici/lavatrici/news/smacchiatori`},
+ac_marsiglia:{t:`Altroconsumo, Sapone di Marsiglia: usi e limiti, 2022`,u:`https://www.altroconsumo.it/casa-energia/pulizie/consigli/sapone-di-marsiglia-usi-e-benefici`},
+ac_ecoball:{t:`Altroconsumo, test ecoball e palline per asciugatrice, 2021`,u:`https://www.altroconsumo.it/casa-energia/pulizie/news/ecoball-e-palline-asciugatrice`},
+which_kettle:{t:`Which?, How to descale a kettle, 2026`,u:`https://www.which.co.uk/reviews/kettles/article/how-to-remove-limescale-from-your-kettle-aId356v6KWda`},
+which_vin:{t:`Which?, Things you shouldn't clean with vinegar, 2026`,u:`https://www.which.co.uk/news/article/things-you-shouldnt-clean-with-vinegar-aRVIF6y5FVry`},
+which_bic:{t:`Which?, Things you should never clean with bicarbonate of soda, 2026 (anche scarichi e forno)`,u:`https://www.which.co.uk/news/article/things-you-should-never-clean-with-bicarbonate-of-soda-adGPU7V84G81`},
+hc_citric:{t:`Health Canada, Hazardous substance assessment: citric acid, 2025 (pH, irritazione oculare per concentrazione)`,u:`https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/hazardous-substance-assessments/citric-acid.html`},
+pka:{t:`LibreTexts, costanti di dissociazione acida a 25 °C (dati CRC Handbook): acido citrico pKa 3,13 / 4,76 / 6,40; acetico 4,76`,u:`https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Equilibrium_Constants/E1:_Acid_Dissociation_Constants_at_25C`},
+vavrusova:{t:`Vavrusova e Skibsted, Int. Dairy J. 2016: il citrato di calcio è meno solubile a caldo`,u:`https://doi.org/10.1016/j.idairyj.2016.02.033`},
+delonghi:{t:`De'Longhi, Come decalcificare la macchina del caffè (aceto sconsigliato)`,u:`https://www.delonghi.com/it-it/e/r/decalcificare-macchina-caffe`},
+nespresso:{t:`Nespresso, manuale di decalcificazione (PDF): non usare aceto`,u:`https://www.nespresso.com/ecom/medias/sys_master/public/9957582897182/nespresso_manuale_decalcificazione_macchina.pdf`},
+jura:{t:`Jura, manuale X8 p. 39: solo pastiglie originali`,u:`https://www.manualslib.com/manual/1911255/Jura-X8.html?page=39`},
+bosch_cit:{t:`Bosch Italia, Decalcificazione della lavatrice con acido citrico ("Evita l'acido citrico")`,u:`https://www.bosch-home.com/it/assistenza/servizio-assistenza/decalcificazione-della-lavatrice-con-acido-citrico`},
+bosch_ace:{t:`Bosch Italia, Decalcificare la lavatrice con aceto (attacca le parti in gomma)`,u:`https://www.bosch-home.com/it/assistenza/servizio-assistenza/decalcificare-la-lavatrice-con-aceto`},
+bosch_caffe:{t:`Bosch Italia, Pulizia della macchina del caffè con aceto (sconsigliata)`,u:`https://www.bosch-home.com/it/assistenza/servizio-assistenza/pulizia-della-macchina-del-caffe-con-aceto`},
+nsi:{t:`Natural Stone Institute, Care: limone e aceto opacizzano e corrodono le pietre calcaree`,u:`https://www.naturalstoneinstitute.org/consumers/care/`},
+laticrete:{t:`Laticrete, Stone cleaning tips: gli acidi incidono marmo e travertino anche se sigillati`,u:`https://ph.laticrete.com/our-products/tile-stone-and-surface-care/resources/care-and-maintenance/stone-cleaning-tips`},
+hg_fughe:{t:`HG, Can vinegar damage grout? Fughe cementizie sensibili agli acidi`,u:`https://hg.eu/uk/advice/bathroom/grout/can-vinegar-damage-grout`},
+seri:{t:`Seri e Sakai, J. Jpn. Inst. Light Met. 2004: acido citrico e cloruri corrodono l'alluminio`,u:`https://www.jstage.jst.go.jp/article/jilm/54/1/54_1_19/_article/-char/en`},
+acsh:{t:`Bloom, ACSH 2024: aceto e bicarbonato, ecologici ma non puliscono`,u:`https://www.acsh.org/news/2024/10/27/washing-stuff-vinegar-and-baking-soda-green-not-clean-49083`},
+kilah:{t:`Kilah (Univ. Tasmania), The Conversation 2024, ripubblicato da SBS: dopo l'effervescenza resta oltre il 99% del bicarbonato`,u:`https://www.sbs.com.au/news/article/cleaning-with-vinegar-and-baking-soda-is-it-a-hack-or-just-a-bunch-of-fizz/hsg1iqq0g`},
+cdc_chem:{t:`CDC, Guideline for Disinfection and Sterilization 2008: disinfettanti chimici (alcol, perossido, ipoclorito)`,u:`https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html`},
+cdc_bleach:{t:`CDC, Cleaning and disinfecting with bleach, 2024`,u:`https://www.cdc.gov/hygiene/about/cleaning-and-disinfecting-with-bleach.html`},
+cdc_when:{t:`CDC, When and how to clean and disinfect your home, 2025`,u:`https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html`},
+who_surf:{t:`OMS, Cleaning and disinfection of environmental surfaces, 2020 (dosi e tempi di contatto)`,u:`https://www.who.int/publications/i/item/cleaning-and-disinfection-of-environmental-surfaces-inthe-context-of-covid-19`},
+iss_12:{t:`ISS, Rapporto COVID-19 n. 12/2021, tabella 1: ipoclorito 0,1% o etanolo 70% dopo detergente (PDF)`,u:`https://www.iss.it/documents/20126/0/Rapporto+ISS+COVID-19+12_2021.pdf/4eeb2ce8-648d-b045-4a8c-5dfe1fc7b56a?t=1622470558049`},
+iss_dis:{t:`ISS, I principali tipi di disinfettanti, 2024`,u:`https://www.iss.it/sostanze-chimiche-tutela-salute/-/asset_publisher/LDhvJczHbcsw/content/i-principali-tipi-di-disinfettanti`},
+ifh:{t:`International Scientific Forum on Home Hygiene, What is home hygiene (igiene mirata)`,u:`https://ifh-homehygiene.org/what-home-hygiene`},
+rutala:{t:`Rutala e coll., Infect Control Hosp Epidemiol 2000: aceto meno di 3 log contro oltre 5,6 di candeggina e alcol`,u:`https://pubmed.ncbi.nlm.nih.gov/10656352/`},
+greatorex:{t:`Greatorex e coll., PLoS One 2010: influenza inattivata anche da detersivo per piatti diluito`,u:`https://pubmed.ncbi.nlm.nih.gov/20126543/`},
+cortesia:{t:`Cortesia e coll., mBio 2014: acido acetico 6% contro micobatteri solo dopo 30 minuti`,u:`https://pubmed.ncbi.nlm.nih.gov/24570366/`},
+epa_house:{t:`EPA: non valuta l'efficacia di aceto e simili come disinfettanti`,u:`https://www.epa.gov/coronavirus-and-disinfectants/can-i-use-common-household-substances-kill-novel-coronavirus`},
+epa_mold:{t:`EPA, A brief guide to mold, moisture and your home, 2026`,u:`https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home`},
+epa_moldc:{t:`EPA, Mold cleanup in your home`,u:`https://www.epa.gov/mold/mold-cleanup-your-home`},
+rogaw:{t:`Rogawansamy e coll., IJERPH 2015: aceto inibisce solo alcune muffe, alcol 70% nessuna`,u:`https://pubmed.ncbi.nlm.nih.gov/26042369/`},
+wadoh:{t:`Washington State Department of Health, Dangers of mixing bleach with cleaners`,u:`https://doh.wa.gov/community-and-environment/contaminants/bleach-mixing-dangers`},
+njdoh:{t:`New Jersey Department of Health, Hazard alert: mixing cleaners (PDF): cloroformio, acido peracetico`,u:`https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf`},
+mmwr:{t:`Chang e coll., MMWR 2020: +20% di chiamate ai centri antiveleni per detergenti e disinfettanti`,u:`https://www.cdc.gov/mmwr/volumes/69/wr/mm6916e1.htm`},
+iss_cav:{t:`ISS, Centri antiveleni e intossicazioni da sostanze chimiche (elenco e numeri)`,u:`https://www.iss.it/en/sostanze-chimiche-tutela-salute/-/asset_publisher/LDhvJczHbcsw/content/centri-antiveleni-e-intossicazioni-da-sostanze-chimiche`},
+msd:{t:`Manuale MSD (versione per i pazienti), Avvelenamento da sostanze corrosive, 2025`,u:`https://www.msdmanuals.com/it/casa/lesioni-e-avvelenamento/avvelenamento/avvelenamento-da-sostanze-chimiche-corrosive`},
+pc_bic:{t:`PubChem, bicarbonato di sodio: pH 8,3 (0,1 M)`,u:`https://pubchem.ncbi.nlm.nih.gov/compound/516892`},
+pc_carb:{t:`PubChem, carbonato di sodio: pH 11,4 all'1%; CLP Eye Irrit. 2, H319`,u:`https://pubchem.ncbi.nlm.nih.gov/compound/10340`},
+pc_perc:{t:`PubChem, percarbonato di sodio: notifiche CLP H302, H318, H272`,u:`https://pubchem.ncbi.nlm.nih.gov/compound/159762`},
+hera_carb:{t:`HERA, Risk assessment sodium carbonate (PDF): addolcisce l'acqua nei detersivi`,u:`https://www.heraproject.com/wp-content/uploads/2025/08/10-F-05_HERA_sodium_carbonate_revised_version2-.pdf`},
+hera_perc:{t:`HERA, Risk assessment sodium percarbonate, 2002 (PDF): in acqua libera perossido di idrogeno`,u:`https://www.heraproject.com/wp-content/uploads/2025/08/6-F-04-HERA-percarbonate-full-web-wd.pdf`},
+solvay:{t:`Solvay, Soda Solvay: dosi d'uso e superfici da evitare`,u:`https://www.solvay.com/it/italy/soda-solvay`},
+li2022:{t:`Li e coll., Materials 2022: con percarbonato e TAED la temperatura è il fattore principale dello sbiancamento`,u:`https://pubmed.ncbi.nlm.nih.gov/36079230/`},
+usgs:{t:`USGS Water Science School: perché il sapone fa residui con l'acqua dura`,u:`https://www.usgs.gov/water-science-school/science/water-qa-why-cant-i-rinse-soap-my-hands-0`},
+easyoff:{t:`Scheda di sicurezza Easy-Off Heavy Duty, 2021 (PDF): idrossido di sodio, corrosivo`,u:`https://rbnainfo.com/MSDS/US/HDOvenCleanerEN1202021.pdf`}
+};
+
+/* RICETTE */
+const R=[
+{id:`anticalcare`,t:`Anticalcare spray all'acido citrico`,s:`Rubinetti, box doccia, lavelli, sanitari`,rooms:[`bagno`,`cucina`],ev:`alto`,
+v:`Funziona, ed è il migliore del test.`,
+why:`L'acido citrico (pKa 3,1) trasforma il carbonato di calcio del calcare in sali solubili e anidride carbonica, e lega il calcio (chelazione), così non si rideposita. Nel test Altroconsumo del 2026 la soluzione al 20% ha preso 78/100, più di tutti gli spray in commercio; l'aceto è risultato meno efficace.`,
+ing:[[`Acido citrico anidro`,`100 g`,`200 g`],[`Acqua demineralizzata (o del rubinetto)`,`fino a 500 ml`,`fino a 1 l`]],
+steps:[`Pesa l'acido citrico e mettilo nel flacone con un imbuto.`,`Aggiungi acqua tiepida fino a metà, chiudi e agita finché è limpida.`,`Completa con acqua fino al volume, agita ancora, scrivi sul flacone "Acido citrico 20%" e la data.`],
+use:`Spruzza sul calcare, lascia agire <b>5–10 minuti</b>, passa la spugna e <b>risciacqua bene</b> con acqua, poi asciuga. Su incrostazioni spesse appoggia carta da cucina imbevuta per 30–60 minuti. Per i vetri basta il 10% (metà dose).`,
+yes:[`acciaio inox (rubinetti, lavelli)`,`vetro e box doccia`,`ceramica e sanitari`,`piastrelle smaltate`],
+no:[`marmo, travertino, pietre calcaree (anche lucidate o sigillate)`,`fughe cementizie, se usato spesso`,`alluminio`,`rame, argento, oro; vasche smaltate e legno verniciato da provare prima`],
+keep:`Flacone chiuso, al riparo dalla luce. Con acqua demineralizzata e flacone pulito dura 1–2 mesi; se diventa torbida o compaiono filamenti, buttala.`,
+safe:[`Irrita gli occhi: spruzza dal basso e non verso il viso; occhiali se pulisci in alto (doccia).`,`Guanti per uso prolungato.`,`<b>Mai con la candeggina</b>, nemmeno in successione senza risciacquo: libera cloro.`],
+cost:[[`1 litro`,`≈ 1,5–3 €`,`≈ 3,9 €/l (Smac, prezzo del test)`]],costNote:`Altroconsumo ha calcolato 2,97 €/l per la sua soluzione al 20%; con acido citrico in sacchi da 1–5 kg si scende sotto i 2 €/l.`,
+src:[`ac_test`,`ac_citrico`,`ac_limone`,`pka`,`hc_citric`,`nsi`,`hg_fughe`,`seri`]},
+
+{id:`bollitore`,t:`Bollitore senza calcare`,s:`Acido citrico in acqua appena bollita`,rooms:[`elettro`,`cucina`],ev:`alto`,
+v:`Funziona: stesso risultato dell'aceto, senza odore.`,
+why:`Stessa chimica dell'anticalcare spray. Which? l'ha trovato efficace quanto l'aceto; Altroconsumo indica 30 g per litro.`,
+ing:[[`Acido citrico anidro`,`15 g (1 cucchiaio)`,`30 g (2 cucchiai)`],[`Acqua`,`500 ml`,`1 l`]],
+steps:[`Riempi il bollitore d'acqua fino a metà o al livello indicato in tabella e portala a ebollizione.`,`Spegni, aggiungi l'acido citrico (fa un po' di schiuma).`,`Lascia agire 15–20 minuti.`],
+use:`Svuota, risciacqua, fai bollire una volta acqua pulita e buttala. Ogni 1–3 mesi secondo la durezza dell'acqua.`,
+yes:[`bollitori in acciaio inox, vetro, plastica`],no:[`bollitori in alluminio`],
+keep:`Si prepara al momento.`,
+safe:[`Attenzione al vapore e alla schiuma quando versi l'acido nell'acqua calda.`],
+cost:[[`Una pulizia`,`≈ 0,10–0,30 €`,`decalcificante specifico: alcuni euro`]],
+src:[`which_kettle`,`ac_calcare`,`ac_citrico`]},
+
+{id:`caffe`,t:`Decalcificante per macchina del caffè`,s:`Solo dove il manuale lo permette`,rooms:[`elettro`,`cucina`],ev:`medio`,
+v:`Funziona, ma prima leggi il manuale.`,
+why:`Altroconsumo indica una soluzione al 5–7% e la considera più efficace dell'aceto. De'Longhi, Bosch e Nespresso sconsigliano l'aceto (odori, danni alle parti interne). Jura e le superautomatiche chiedono il loro decalcificante: usarne un altro può far perdere la garanzia. A caldo il citrato di calcio è meno solubile: per questo si usa la soluzione diluita e si risciacqua bene.`,
+ing:[[`Acido citrico anidro`,`30 g`,`60 g`],[`Acqua`,`fino a 500 ml`,`fino a 1 l`]],
+steps:[`Sciogli l'acido citrico nell'acqua in una caraffa, non versare la polvere nella macchina.`,`Togli il filtro addolcitore se c'è.`,`Versa la soluzione nel serbatoio.`],
+use:`Avvia il programma di decalcificazione della macchina, o fai scorrere la soluzione a tazze dall'erogatore e dal vapore con pause di 10 minuti. Poi <b>2 serbatoi di acqua pulita</b> per risciacquare. Frequenza: quella del manuale.`,
+yes:[`macchine a cialde, capsule e moka elettriche il cui manuale non vieta l'acido citrico`],no:[`superautomatiche che richiedono il decalcificante della marca`,`macchine con parti in alluminio a contatto (es. caldaia in alluminio)`],
+keep:`Si prepara al momento.`,
+safe:[`Non mescolare con decalcificanti commerciali.`],
+cost:[[`Un ciclo`,`≈ 0,25–0,50 €`,`decalcificante di marca: diversi euro a ciclo`]],
+src:[`ac_citrico`,`ac_decalc`,`ac_calcare`,`delonghi`,`bosch_caffe`,`nespresso`,`jura`,`vavrusova`]},
+
+{id:`lavatrice`,t:`Anticalcare per lavatrice`,s:`Ciclo a vuoto ogni 3 mesi, se il produttore non lo vieta`,rooms:[`elettro`,`bucato`],ev:`medio`,
+v:`Scioglie il calcare, ma Bosch lo sconsiglia.`,
+why:`Altroconsumo indica 100 g di acido citrico (soluzione al 18–20%) a 60 °C ogni circa 3 mesi, più efficace ed economico di un litro d'aceto. Bosch invece scrive di evitare l'acido citrico e l'aceto per non danneggiare le parti in gomma. Con detersivo in polvere, che contiene già addolcenti, spesso non serve.`,
+ing:[[`Acido citrico anidro`,`100 g`,`—`],[`Acqua`,`fino a 500 ml`,`—`]],
+steps:[`Sciogli l'acido citrico nell'acqua.`,`Versa la soluzione nel cestello vuoto o nella vaschetta del detersivo.`],
+use:`Ciclo a vuoto a <b>60 °C</b>. Non superare il 20–25% di concentrazione. Una volta ogni 3–6 mesi, secondo la durezza dell'acqua.`,
+yes:[`lavatrici il cui manuale non vieta prodotti acidi`],no:[`lavatrici Bosch e marche che vietano anticalcari acidi fai da te`,`ogni lavaggio (l'acido ripetuto stressa le guarnizioni)`],
+keep:`Si prepara al momento.`,
+safe:[`Mai insieme a candeggina o a prodotti al cloro nello stesso ciclo.`],
+cost:[[`Un ciclo`,`≈ 0,60–1 €`,`anticalcare per lavatrice: ≈ 1–3 € a ciclo`]],
+src:[`ac_citrico`,`ac_lavatrice`,`bosch_cit`,`bosch_ace`,`which_vin`,`hera_carb`]},
+
+{id:`lavastoviglie`,t:`Anticalcare per lavastoviglie`,s:`Ciclo a vuoto caldo con acido citrico`,rooms:[`elettro`,`cucina`],ev:`medio`,
+v:`Utile se vedi patina bianca; non sostituisce sale e brillantante.`,
+why:`Altroconsumo indica 1 litro di soluzione al 15% sul fondo e un ciclo a vuoto caldo. È la stessa chimica dell'anticalcare: scioglie i depositi di calcio. Il sale rigenera l'addolcitore e il brillantante serve all'asciugatura: sono altre funzioni.`,
+ing:[[`Acido citrico anidro`,`75 g`,`150 g`],[`Acqua`,`fino a 500 ml`,`fino a 1 l`]],
+steps:[`Sciogli l'acido citrico nell'acqua.`,`Lavastoviglie vuota: versa la soluzione sul fondo della vasca, mai nel contenitore del sale.`],
+use:`Avvia il ciclo più caldo, a vuoto. Ogni 2–3 mesi con acqua dura o quando compare la patina bianca; Bosch indica una volta l'anno con acqua normale. Il filtro va pulito molto più spesso: vedi <a href="#lavastoviglie-filtro">filtro e bracci</a>.`,
+yes:[`vasca e cestelli in acciaio e plastica`],no:[`contenitore del sale`,`stoviglie in argento o alluminio dentro durante il ciclo`],
+keep:`Si prepara al momento.`,
+safe:[`Non insieme a pastiglie con cloro.`],
+cost:[[`Un ciclo`,`≈ 1–1,50 €`,`anticalcare per lavastoviglie: ≈ 2–4 € a ciclo`]],
+src:[`ac_citrico`,`which_vin`]},
+
+{id:`sgrassatore`,t:`Sgrassatore per cucina`,s:`Soda e detersivo per piatti: provato in laboratorio`,rooms:[`cucina`],ev:`alto`,
+v:`Funziona sul grasso come uno sgrassatore medio, non sul bruciato.`,
+why:`Il carbonato di sodio porta il pH sopra 11: a quel pH i grassi si emulsionano e in parte si saponificano, e il calcio dell'acqua viene sequestrato. I tensioattivi del detersivo per piatti staccano e tengono in sospensione lo sporco. Altroconsumo ha provato questa ricetta: efficacia pari a uno sgrassatore commerciale medio, insufficiente sullo sporco carbonizzato. Aceto e bicarbonato da soli sgrassano poco.`,
+ing:[[`Carbonato di sodio (soda Solvay)`,`100 g`,`200 g`],[`Detersivo per piatti`,`50 ml`,`100 ml`],[`Acqua calda`,`fino a 500 ml`,`fino a 1 l`]],
+steps:[`Sciogli la soda nell'acqua calda in una caraffa (scalda leggermente).`,`Lascia intiepidire, aggiungi il detersivo e mescola piano per non fare schiuma.`,`Versa nel flacone con un imbuto ed etichetta "Sgrassatore alcalino".`],
+use:`Spruzza a getto (non nebulizzato), lascia agire 2–5 minuti, passa la spugna e <b>risciacqua</b>: la soda lascia un velo bianco se resta. Sotto i 15–18 °C una parte della soda può cristallizzare sul fondo: agita o tieni il flacone in acqua tiepida. Versione leggera per tutti i giorni: 25 g di soda per litro d'acqua calda.`,
+yes:[`piano cottura in acciaio e vetroceramica`,`cappa (esterno), piastrelle`,`lavello in acciaio, ceramica`],no:[`alluminio (si annerisce)`,`legno, mobili laccati o verniciati`,`cotto, vetroresina`,`marmo lucidato: prova prima`],
+keep:`Flacone chiuso, 2–3 mesi. Lontano dai bambini: il pH è alto.`,
+safe:[`<b>Guanti</b> e niente spruzzi verso il viso: la soda è irritante per gli occhi (H319).`,`Non mescolare con acidi (anticalcare): si neutralizzano e schiumano.`],
+cost:[[`1 litro`,`≈ 0,80 €`,`≈ 4,5 €/l (Chanteclair 600 ml)`]],
+src:[`ac_sgr`,`pc_carb`,`solvay`,`hera_carb`]},
+
+{id:`multiuso`,t:`Multiuso con detersivo per piatti`,s:`Acqua e tensioattivo: la base di ogni pulizia`,rooms:[`casa`,`cucina`,`bagno`],ev:`alto`,
+v:`Funziona per lo sporco di tutti i giorni.`,
+why:`CDC e ISS indicano di pulire con acqua e detergente prima di tutto: i tensioattivi staccano lo sporco e gran parte dei microbi, che poi si risciacquano via. Il detersivo per piatti diluito allo 0,01% inattiva anche il virus dell'influenza in laboratorio. Altroconsumo trova il detersivo per piatti diluito la migliore soluzione fai da te anche per i vetri.`,
+ing:[[`Detersivo per piatti`,`5 ml (1 cucchiaino)`,`10 ml`],[`Acqua tiepida`,`fino a 500 ml`,`fino a 1 l`]],
+steps:[`Versa prima l'acqua, poi il detersivo, così non fa schiuma.`,`Capovolgi piano il flacone per mescolare.`],
+use:`Spruzza, passa un panno in microfibra, risciacqua il panno spesso. Sulle superfici a contatto con il cibo passa poi un panno bagnato solo d'acqua.`,
+yes:[`piani di lavoro, tavoli, maniglie, interruttori (sul panno)`,`plastica, vetro, acciaio, ceramica`,`pavimenti (dose doppia in un secchio)`],no:[`legno non trattato e parquet a olio: poca acqua`,`elettronica: spruzza sul panno, mai sull'apparecchio`],
+keep:`Una o due settimane: senza conservanti può formare biofilm nel flacone. Meglio preparare poco e spesso.`,
+safe:[`Nessun pericolo particolare alle dosi indicate.`],
+cost:[[`1 litro`,`≈ 0,02–0,05 €`,`multiuso spray: ≈ 2–4 €/l`]],
+src:[`cdc_when`,`iss_12`,`greatorex`,`ac_vetri`,`ac_sgr`]},
+
+{id:`vetri`,t:`Detergente vetri`,s:`Acqua demineralizzata, alcol e una goccia di detersivo`,rooms:[`casa`],ev:`medio`,
+v:`Funziona; l'aceto da solo no.`,
+why:`I detergenti vetri commerciali sono acqua, un po' di alcol e meno del 5% di tensioattivi. Il tensioattivo toglie il grasso (impronte, fumo), l'alcol fa evaporare in fretta e riduce gli aloni, l'acqua demineralizzata non lascia macchie di calcare. Altroconsumo: l'aceto ha prestazioni insufficienti sui vetri perché non toglie il grasso; quelli senza tensioattivi sono sconsigliati.`,
+ing:[[`Acqua demineralizzata`,`400 ml`,`800 ml`],[`Alcol etilico denaturato`,`100 ml`,`200 ml`],[`Detersivo per piatti`,`2–3 gocce`,`5 gocce (≈ 0,5 ml)`]],
+steps:[`Versa l'acqua e l'alcol nel flacone.`,`Aggiungi le gocce di detersivo: di più lascia aloni.`,`Etichetta "Vetri, contiene alcol".`],
+use:`Spruzza poco, passa una microfibra umida e poi una asciutta. Non pulire con il sole diretto sul vetro: asciuga troppo in fretta e lascia aloni.`,
+yes:[`vetri, specchi, finestre`,`acciaio lucido`],no:[`schermi di TV e computer (usa le istruzioni del produttore)`,`plexiglass e policarbonato: l'alcol li può crepare`],
+keep:`Flacone chiuso, 2–3 mesi.`,
+safe:[`Infiammabile: lontano da fiamme e fornelli accesi.`,`<b>Mai con candeggina</b> (alcol + cloro formano composti clorurati).`],
+cost:[[`1 litro`,`≈ 0,80–1,20 €`,`≈ 2,5–4 €/l`]],
+src:[`ac_vetri`,`ac_fdt`,`njdoh`]},
+
+{id:`quando-disinfettare`,t:`Quando disinfettare davvero`,s:`Prima pulisci; il disinfettante serve in pochi casi`,rooms:[`casa`,`cucina`,`bagno`],ev:`alto`,
+v:`Quasi sempre basta il detergente.`,
+why:`Secondo i CDC disinfettare in casa di solito non serve, salvo che ci siano persone malate o fragili. L'IFH parla di igiene mirata: si interviene nei momenti in cui i microbi si trasmettono, non su tutta la casa. Il disinfettante va sempre dopo la pulizia, perché lo sporco lo inattiva, e la superficie deve restare bagnata per tutto il tempo di contatto.`,
+extra:`<h3>Quando sì</h3><div class="tbl"><table class="stack"><thead><tr><th>Situazione</th><th>Cosa usare</th></tr></thead><tbody>
+<tr><td>Tagliere, piano e lavello dopo carne, pesce o uova crudi</td><td>lavaggio con detersivo, poi <a href="#candeggina">ipoclorito 0,1%</a> o <a href="#perossido">acqua ossigenata 3%</a>, risciacquo</td></tr>
+<tr><td>Malato in casa (vomito, diarrea, influenza)</td><td><a href="#candeggina">ipoclorito 0,1%</a> su WC, maniglie, rubinetti; 0,5% su vomito e feci dopo averli rimossi</td></tr>
+<tr><td>Persona immunodepressa in casa</td><td>come sopra, sulle superfici toccate spesso</td></tr>
+<tr><td>Superfici dove non si può risciacquare (maniglie, telecomandi, interruttori)</td><td><a href="#alcol70">alcol 70%</a> sul panno</td></tr>
+<tr><td>Pavimenti, mobili, vetri, giorni normali</td><td>non serve: <a href="#multiuso">acqua e detergente</a></td></tr>
+</tbody></table></div>`,
+use:`Ordine sempre uguale: togli lo sporco, lava con detergente, applica il disinfettante, lascia agire il tempo indicato, risciacqua dove si appoggia il cibo.`,
+yes:[`superfici dure e non porose`],no:[`mescolare due disinfettanti per "rinforzarli"`],
+safe:[`Un solo disinfettante alla volta, finestra aperta.`],
+src:[`cdc_when`,`ifh`,`iss_12`,`who_surf`]},
+
+{id:`alcol70`,t:`Disinfettante con alcol al 70%`,s:`Per maniglie, interruttori, telecomandi`,rooms:[`casa`,`cucina`,`bagno`],ev:`alto`,
+v:`Funziona su batteri e virus con involucro; non sulle spore.`,
+why:`L'etanolo denatura le proteine dei microbi, e lo fa più in fretta in presenza di acqua: per questo si usa tra il 60 e il 90% e non puro, che evapora prima di agire. ISS e OMS indicano l'etanolo al 70% sulle superfici dopo il detergente, con almeno 1 minuto di contatto.`,
+ing:[[`Alcol etilico denaturato 90°`,`390 ml`,`780 ml`],[`oppure alcol a 95°`,`370 ml`,`740 ml`],[`Acqua`,`fino a 500 ml`,`fino a 1 l`]],
+extra:`<p class="muted">Formula per qualsiasi gradazione: ml di alcol per litro = 70 ÷ gradi × 1000. Si porta a volume ("fino a 1 l") perché mescolando alcol e acqua il volume cala un po'.</p>`,
+steps:[`Leggi i gradi sull'etichetta (il denaturato rosa è di solito a 90°).`,`Misura l'alcol con un misurino e versalo nel flacone.`,`Aggiungi acqua fino al volume, chiudi, capovolgi. Etichetta "Alcol 70% — infiammabile".`],
+use:`Prima pulisci. Poi spruzza <b>sul panno</b> e passa in modo che la superficie resti bagnata per almeno <b>1 minuto</b>. Lascia asciugare all'aria. Sui piani dove si appoggia il cibo, risciacqua dopo: il denaturato contiene sostanze amaricanti e colorante.`,
+yes:[`acciaio, vetro, ceramica, pietra, metallo`,`plastica dura (uso occasionale)`,`legno con finitura resistente: prova in un punto nascosto`],no:[`plexiglass e acrilico`,`gomma, uso ripetuto (si indurisce e gonfia)`,`legno laccato o verniciato delicato`,`schermi con rivestimento antiriflesso`],
+keep:`Flacone ben chiuso (evapora), lontano da fonti di calore. Mesi.`,
+safe:[`<b>Infiammabile</b>: mai vicino a fiamme, fornelli caldi, sigarette; non spruzzare su superfici calde.`,`Aerare: i vapori irritano.`,`<b>Mai con candeggina</b>.`],
+cost:[[`1 litro`,`≈ 2,5–3,5 €`,`≈ 9,7 €/l (Amuchina spray 750 ml)`]],
+src:[`cdc_chem`,`iss_12`,`who_surf`,`iss_dis`]},
+
+{id:`perossido`,t:`Disinfettante con acqua ossigenata 3%`,s:`Pronta all'uso: 10 volumi, non diluire`,rooms:[`casa`,`cucina`,`bagno`],ev:`alto`,
+v:`Funziona, ma serve qualche minuto.`,
+why:`Il perossido di idrogeno ossida le membrane e le proteine dei microbi. I CDC lo definiscono stabile ed efficace sulle superfici al 3%; OMS indica concentrazioni sopra lo 0,5% con almeno 1 minuto di contatto. Alcuni virus (rinovirus) richiedono 6–8 minuti. È meno potente dell'ipoclorito, ma non lascia cloro e si scompone in acqua e ossigeno.`,
+ing:[[`Acqua ossigenata 10 volumi (3%)`,`500 ml, così com'è`,`1 l, così com'è`]],
+steps:[`Avvita uno spruzzino direttamente sul flacone originale opaco, oppure travasa in uno spruzzino scuro.`,`Non diluire: 10 volumi è già 3%.`],
+use:`Dopo la pulizia, spruzza fino a bagnare e lascia agire <b>almeno 1 minuto, meglio 5</b>. Poi risciacqua o asciuga. Buona per taglieri in plastica e lavelli.`,
+yes:[`ceramica, vetro, acciaio inox`,`plastica dura, taglieri in plastica`,`sanitari`],no:[`tessuti e superfici colorate (può schiarire)`,`rame e ottone (si ossidano)`,`pietre naturali: prova prima`],
+keep:`Solo in flacone scuro, al fresco: la luce la decompone. Chiuso e al buio perde meno del 2% l'anno; quella in uno spruzzino trasparente perde efficacia in poche settimane.`,
+safe:[`<b>Mai nello stesso flacone con l'aceto</b>: forma acido peracetico, corrosivo.`,`Mai insieme alla candeggina: si annullano liberando ossigeno.`,`Occhiali se spruzzi in alto.`],
+cost:[[`1 litro`,`≈ 2–5 €`,`≈ 9,7 €/l (Amuchina spray)`]],
+src:[`cdc_chem`,`who_surf`,`iss_dis`,`njdoh`]},
+
+{id:`candeggina`,t:`Disinfettante con candeggina diluita (0,1%)`,s:`Il più efficace, da usare solo quando serve`,rooms:[`casa`,`cucina`,`bagno`],ev:`alto`,
+v:`Il disinfettante più efficace ed economico, ma solo nei casi giusti.`,
+why:`L'ipoclorito di sodio ossida rapidamente batteri, virus e funghi. OMS e ISS indicano lo 0,1% (1000 ppm) per le superfici, con almeno 1 minuto di contatto; lo 0,5% per sangue, vomito o feci dopo averli rimossi. Diluito perde efficacia in circa 24 ore: si prepara ogni volta.`,
+ing:[[`Candeggina al 5% (leggi l'etichetta)`,`10 ml`,`20 ml`],[`Acqua a temperatura ambiente`,`fino a 500 ml`,`fino a 1 l`]],
+extra:`<h3>Quanta candeggina per 1 litro allo 0,1%</h3><div class="tbl"><table><thead><tr><th>Cloro in etichetta</th><th class="num">ml/l per 0,1%</th><th class="num">ml/l per 0,5%</th></tr></thead><tbody>
+<tr><td>3%</td><td class="num">33</td><td class="num">167</td></tr><tr><td>4%</td><td class="num">25</td><td class="num">125</td></tr><tr><td>5%</td><td class="num">20</td><td class="num">100</td></tr></tbody></table></div><p class="muted">Formula: ml per litro = 1000 × % voluta ÷ % della candeggina. In Italia la candeggina classica è di solito sotto il 5%.</p>`,
+steps:[`Guanti. Versa prima l'acqua nel flacone, poi la candeggina.`,`Etichetta "Candeggina 0,1% — data". Prepara solo la quantità del giorno.`],
+use:`Dopo la pulizia, bagna la superficie e lasciala bagnata per almeno <b>1 minuto</b>. Risciacqua le superfici a contatto con il cibo e i metalli.`,
+yes:[`WC, lavabo, piastrelle, ceramica`,`lavello e piani in acciaio inox (con risciacquo)`,`plastica dura, taglieri in plastica`],no:[`alluminio, ferro, metalli non inox (corrode)`,`tessuti colorati, legno, superfici porose`,`marmo lucidato: prova prima`],
+keep:`<b>Solo 24 ore</b>: buttala e rifalla. La candeggina pura nel flacone originale chiuso, al buio.`,
+safe:[`<b>Mai con acidi</b> (aceto, acido citrico, anticalcare, gel WC acidi): cloro gassoso.`,`<b>Mai con ammoniaca</b> (clorammine) <b>né con alcol</b>.`,`Acqua a temperatura ambiente, finestra aperta, guanti e occhiali.`],
+cost:[[`1 litro`,`≈ 0,02 €`,`≈ 9,7 €/l (Amuchina spray)`]],
+src:[`who_surf`,`iss_12`,`cdc_bleach`,`cdc_chem`,`wadoh`,`njdoh`]},
+
+{id:`bicarbonato`,t:`Pasta di bicarbonato per forno e lavelli`,s:`Abrasivo dolce per lo sporco unto`,rooms:[`cucina`,`bagno`],ev:`medio`,
+v:`Funziona sull'unto, non sul carbonizzato.`,
+why:`Il bicarbonato è appena alcalino (pH 8,3) e soprattutto un abrasivo morbido: i cristalli staccano lo sporco senza graffiare le superfici smaltate. Altroconsumo: la pasta funziona sullo sporco unto del forno e in bagno, ma come sgrassatore è debole e sul bruciato è insufficiente; lì nessuno sgrassatore, nemmeno commerciale, ha tolto il carbonizzato. Gli spray forno a base di soda caustica funzionano di più ma sono corrosivi.`,
+ing:[[`Bicarbonato di sodio`,`100 g (pasta per lavelli)`,`200 g (pasta per forno)`],[`Acqua`,`50–100 ml`,`100–200 ml`]],
+steps:[`In una ciotola aggiungi l'acqua al bicarbonato poco alla volta, fino a una pasta spalmabile.`],
+use:`<b>Forno</b> freddo: togli griglie, spalma la pasta sulle pareti (non sulla resistenza), lascia agire qualche ora o una notte, togli con spatola di plastica e spugna umida, poi passa un panno con acqua. <b>Lavelli e sanitari</b>: strofina con spugna morbida, risciacqua.`,
+yes:[`smalto del forno, vetro del forno`,`ceramica, lavelli, piastrelle`,`pentole in acciaio (non lucidate a specchio)`],no:[`acciaio lucidato a specchio e cromature (micrograffi)`,`antiaderente`,`argento`,`forni con pareti autopulenti catalitiche (rovina il rivestimento)`],
+keep:`La polvere dura anni, all'asciutto. La pasta si fa al momento.`,
+safe:[`Sicuro: non classificato come pericoloso.`,`Non mescolarlo con l'aceto: si annullano.`],
+cost:[[`Una pulizia del forno`,`≈ 0,60 €`,`spray forno: ≈ 2–4 € a pulizia`]],
+src:[`ac_forno`,`ac_sgr`,`ac_fdt`,`which_bic`,`pc_bic`,`easyoff`]},
+
+{id:`percarbonato`,t:`Sbiancante per bucato al percarbonato`,s:`Ossigeno attivo per bianchi e macchie`,rooms:[`bucato`],ev:`medio`,
+v:`Funziona, meglio a 40–60 °C.`,
+why:`In acqua il percarbonato si scioglie in carbonato di sodio e perossido di idrogeno, che ossida le macchie colorate (vino, tè, frutta). È il principio attivo degli smacchiatori "ossigeno attivo", e nel test Altroconsumo gli smacchiatori economici sono andati meglio delle grandi marche. L'azione dipende soprattutto dalla temperatura: a freddo è lenta.`,
+ing:[[`Percarbonato di sodio`,`15–30 g (1–2 cucchiai) per lavaggio`,`ammollo: 30 g in 2 l d'acqua calda`]],
+steps:[`Lavatrice: metti il percarbonato direttamente nel cestello o nella vaschetta insieme al detersivo.`,`Ammollo: scioglilo in acqua calda (almeno 40 °C) in una bacinella, non in un contenitore chiuso.`],
+use:`Lavaggio a <b>40–60 °C</b>. Ammollo dei capi bianchi 1–2 ore, poi lavaggio normale. Sui colorati, prova prima in un punto nascosto. La dose esatta è quella sull'etichetta del prodotto che compri.`,
+yes:[`cotone e lino bianchi`,`sintetici bianchi`,`colorati resistenti, dopo una prova`],no:[`lana e seta`,`capi delicati, pelle, capi con parti metalliche`],
+keep:`Barattolo ben chiuso, all'asciutto: l'umidità lo fa decomporre. Lontano da fonti di calore e da materiali infiammabili (è comburente).`,
+safe:[`<b>Occhiali e guanti</b> quando lo maneggi: la polvere può causare gravi lesioni oculari (H318), è nocivo se ingerito (H302).`,`<b>Mai in una bottiglia chiusa</b> una volta sciolto: libera ossigeno e può far scoppiare il contenitore.`,`Non insieme a candeggina.`],
+cost:[[`Un lavaggio (30 g)`,`≈ 0,15–0,25 €`,`smacchiatore di marca: ≈ 0,25–0,40 €`]],
+src:[`hera_perc`,`ac_smacch`,`li2022`,`pc_perc`,`wadoh`]},
+
+{id:`fughe`,t:`Fughe annerite con percarbonato`,s:`Pasta sbiancante per fughe cementizie`,rooms:[`bagno`,`cucina`],ev:`basso`,
+v:`Plausibile, ma senza test indipendenti.`,
+why:`Il perossido di idrogeno liberato ossida le macchie e il carbonato è alcalino, compatibile con le fughe cementizie (che invece gli acidi corrodono). Non ci sono test indipendenti su questa ricetta: le dosi vengono dalle indicazioni dei venditori. Se il nero è muffa, prima va tolta la causa (umidità), vedi <a href="#muffa">muffa</a>.`,
+ing:[[`Percarbonato di sodio`,`30 g (2 cucchiai)`,`—`],[`Acqua calda`,`20–30 ml (quanto basta per una pasta)`,`—`]],
+steps:[`In una ciotolina aggiungi l'acqua calda al percarbonato fino a una pasta.`,`Usala subito: dopo mezz'ora ha perso gran parte dell'effetto.`],
+use:`Stendi sulle fughe con uno spazzolino, lascia agire 15–30 minuti, strofina, risciacqua bene.`,
+yes:[`fughe cementizie e piastrelle in ceramica`],no:[`fughe colorate (può schiarirle): prova prima`,`marmo e pietre naturali`,`silicone annerito (la macchia è dentro il materiale: va sostituito)`],
+keep:`Si prepara al momento.`,
+safe:[`<b>Guanti e occhiali</b>: pasta concentrata, irritante per la pelle e pericolosa per gli occhi.`,`Mai insieme a candeggina o anticalcare.`],
+cost:[[`Un intervento`,`≈ 0,20 €`,`smacchiatore per fughe: ≈ 3–6 € a flacone`]],
+src:[`hera_perc`,`pc_perc`,`hg_fughe`]},
+
+{id:`soda`,t:`Soda per pavimenti molto unti e bucato con acqua dura`,s:`Carbonato di sodio in acqua calda`,rooms:[`casa`,`bucato`],ev:`basso`,
+v:`Chimica solida, prove solo dal produttore.`,
+why:`Il carbonato di sodio addolcisce l'acqua (fa precipitare il calcio) ed è il "builder" che c'è già nei detersivi; ad alto pH aiuta a sciogliere i grassi. Le dosi vengono da Solvay, che produce la soda: con acqua medio-dura o dura dichiara che 25 g di soda sostituiscono circa metà del detersivo. Non ci sono test indipendenti.`,
+ing:[[`Carbonato di sodio`,`pavimenti: 75 g in 5 l d'acqua calda`,`bucato: 25 g per lavaggio`]],
+steps:[`Pavimenti: sciogli la soda in un secchio d'acqua calda.`,`Bucato: mettila nella vaschetta insieme a metà della dose di detersivo.`],
+use:`Pavimenti: lava e poi passa acqua pulita, altrimenti resta un velo opaco. Bucato: solo con acqua dura (chiedi la durezza al gestore dell'acquedotto).`,
+yes:[`gres e ceramica molto unti (garage, cucina)`,`cotone e sintetici resistenti`],no:[`lana e delicati`,`alluminio, legno, parquet, cotto, mobili laccati, vetroresina`],
+keep:`Barattolo chiuso, all'asciutto. Anni.`,
+safe:[`<b>Guanti</b> per i pavimenti: la soluzione è molto alcalina e irrita.`,`Irritante per gli occhi (H319).`],
+cost:[[`Un secchio o un lavaggio`,`≈ 0,08–0,25 €`,`—`]],
+src:[`solvay`,`hera_carb`,`pc_carb`]},
+
+{id:`marsiglia`,t:`Pretrattante macchie con sapone di Marsiglia`,s:`Panetto strofinato sulla macchia, non in lavatrice`,rooms:[`bucato`],ev:`medio`,
+v:`Funziona come pretrattante; in lavatrice no.`,
+why:`Il sapone è un tensioattivo anionico e stacca bene sporco grasso e colletti. Con l'acqua dura, però, reagisce con il calcio e forma residui insolubili: per questo Altroconsumo lo sconsiglia in lavatrice e boccia i detersivi da bucato fatti in casa con sapone grattugiato.`,
+ing:[[`Sapone di Marsiglia in panetto`,`—`,`—`]],
+steps:[`Bagna la macchia con acqua tiepida.`],
+use:`Strofina il panetto sulla macchia, massaggia il tessuto, lascia agire 10–15 minuti, poi lava normalmente con il tuo detersivo.`,
+yes:[`colletti e polsini`,`macchie di grasso, terra, trucco`],no:[`lavatrice (residui con acqua dura)`,`lana e seta, se non per lavaggio a mano delicato`],
+keep:`Il panetto dura anni, all'asciutto.`,
+safe:[`Nessun pericolo particolare.`],
+cost:[[`Un pretrattamento`,`pochi centesimi`,`spray pretrattante: ≈ 0,10–0,20 €`]],
+src:[`ac_marsiglia`,`usgs`,`ac_fdt`]},
+
+{id:`muffa`,t:`Muffa su pareti e piastrelle`,s:`Detergente, asciugatura e meno umidità`,rooms:[`bagno`,`casa`],ev:`alto`,
+v:`Si toglie con acqua e detergente; poi va tolta la causa.`,
+why:`EPA: sulle superfici dure la muffa si toglie con acqua e detergente e si asciuga subito; la candeggina non è raccomandata di routine. La muffa morta resta allergenica, quindi va rimossa, non solo "uccisa". In uno studio l'aceto ha inibito solo alcune muffe e l'alcol al 70% nessuna. Senza ridurre l'umidità sotto il 60% (meglio 30–50%) torna.`,
+ing:[[`Detersivo per piatti`,`5 ml`,`10 ml`],[`Acqua tiepida`,`fino a 500 ml`,`fino a 1 l`]],
+steps:[`Prepara come il <a href="#multiuso">multiuso</a>.`],
+use:`Con guanti e finestra aperta, strofina con spugna o spazzolino, risciacqua e <b>asciuga bene</b>. Poi aera ogni giorno, usa l'aspiratore in bagno, asciuga le pareti della doccia. Se la muffa copre più di circa 1 m², o è nel muro o nel cartongesso, serve un professionista.`,
+yes:[`piastrelle, ceramica, vetro, plastica`,`pareti lavabili`],no:[`cartongesso, moquette, pannelli porosi ammuffiti: vanno sostituiti`,`silicone annerito in profondità: va rifatto`],
+keep:`Come il multiuso.`,
+safe:[`Guanti e, per superfici ampie, mascherina FFP2: le spore sono allergeniche.`,`Se usi candeggina per schiarire una macchia residua: mai con acidi o ammoniaca.`],
+cost:[[`Un intervento`,`pochi centesimi`,`antimuffa spray: ≈ 4–8 € a flacone`]],
+src:[`epa_mold`,`epa_moldc`,`rogaw`]},
+
+{id:`scarichi`,t:`Scarichi lenti o intasati`,s:`Meccanica prima della chimica`,rooms:[`cucina`,`bagno`],ev:`medio`,
+v:`Sturalavandino a ventosa o molla; bicarbonato e aceto non sturano.`,
+why:`Which? ha provato bicarbonato, sale e aceto: poco più di una reazione effervescente, lo scarico è rimasto chiuso. Consiglia la ventosa o un prodotto specifico. I disgorganti commerciali contengono soda caustica o acido solforico e causano ustioni gravi, soprattutto nei bambini.`,
+ing:[[`Sturalavandino a ventosa`,`—`,`—`],[`Molla flessibile (spirale)`,`—`,`—`]],
+steps:[`Togli e pulisci il tappo o il filtro della piletta: spesso il blocco è lì (capelli, residui).`,`Riempi un po' il lavandino d'acqua, chiudi il troppopieno con un panno bagnato.`],
+use:`Appoggia la ventosa sullo scarico e pompa con forza 10–15 volte. Se non basta, svita il sifone (metti sotto una bacinella) e puliscilo, o usa la molla. Per prevenire: filtro sullo scarico, niente olio nel lavandino. Contro gli odori Solvay indica 100 g di soda in 1 l d'acqua calda (non su tubi in vetroresina).`,
+yes:[`lavandini, docce, vasche`],no:[`WC: usa una ventosa apposita a soffietto`,`soda caustica fai da te`],
+safe:[`Se hai già versato un disgorgante chimico, non usare la ventosa (schizzi corrosivi) e non aggiungere un altro prodotto.`,`Disgorganti sempre chiusi e fuori dalla portata dei bambini.`],
+cost:[[`Attrezzi`,`ventosa ≈ 3–8 €, molla ≈ 5–15 €, durano anni`,`disgorgante: ≈ 3–6 € a flacone`]],
+src:[`which_bic`,`ac_fdt`,`kilah`,`msd`,`solvay`]}
+];
+
+/* TABELLE */
+const L=(k,txt)=>`<a href="${S[k].u}" target="_blank" rel="noopener">${txt||'fonte'}</a>`;
+const TABLES=[
+[`t-danger`,[`Non mescolare`,`Con`,`Cosa si forma`,`Fonte`],[
+[`Candeggina (ipoclorito)`,`Acidi: aceto, acido citrico, anticalcare, gel WC acidi, disgorganti acidi`,`Cloro gassoso: tosse, bruciore, difficoltà a respirare`,L('wadoh')+', '+L('njdoh','NJ DOH')],
+[`Candeggina`,`Ammoniaca: alcuni detergenti vetri e sgrassatori; urina`,`Clorammine: irritazione grave delle vie respiratorie`,L('wadoh')+', '+L('cdc_chem','CDC')],
+[`Candeggina`,`Alcol`,`Cloroformio e altri composti clorurati`,L('njdoh')],
+[`Candeggina`,`Acqua ossigenata o percarbonato`,`Ossigeno; entrambi perdono l'azione disinfettante`,L('iss_dis','ISS')+', '+L('wadoh','WA DOH')],
+[`Acqua ossigenata`,`Aceto (nello stesso flacone)`,`Acido peracetico: corrosivo per pelle, occhi, polmoni`,L('njdoh')],
+[`Percarbonato sciolto`,`Bottiglia chiusa`,`Pressione da ossigeno: il contenitore può scoppiare`,L('hera_perc','HERA')],
+[`Anticalcare acido`,`Sgrassatore alcalino`,`Nessun pericolo, ma si neutralizzano: lavoro sprecato`,L('acsh','ACSH')]
+],`stack danger`],
+[`t-dpi`,[`Prodotto`,`Guanti`,`Occhiali`,`Aerare`,`Perché`],[
+[`Acido citrico 20%`,`uso lungo`,`se spruzzi in alto`,`—`,`irritante per gli occhi, più è concentrato più irrita`],
+[`Carbonato di sodio`,`sì`,`consigliati`,`—`,`pH 11,4: irrita occhi e pelle (H319)`],
+[`Percarbonato di sodio`,`sì`,`sì`,`—`,`gravi lesioni oculari (H318), comburente`],
+[`Alcol 70%`,`consigliati`,`—`,`sì`,`infiammabile, vapori irritanti`],
+[`Candeggina`,`sì`,`sì`,`sì`,`corrosiva, libera gas con acidi e ammoniaca`],
+[`Spray forno e disgorganti commerciali`,`sì`,`sì`,`sì`,`soda caustica o acido solforico: corrosivi`]
+],`stack`],
+[`t-miti`,[`Si dice`,`Cosa dicono le prove`,`Fonti`],[
+[`Bicarbonato e aceto insieme puliscono di più`,`Reagiscono tra loro: acetato di sodio, acqua e anidride carbonica. La schiuma è solo gas e il miscuglio pulisce meno dei due presi da soli; sui pavimenti ha lasciato una patina opaca.`,L('acsh','ACSH')+', '+L('kilah','Kilah')+', '+L('ac_fdt','Altroconsumo')],
+[`L'aceto disinfetta`,`In laboratorio meno di 3 log di riduzione su S. aureus ed E. coli, contro oltre 5,6 di candeggina e alcol. Su alcuni microbi agisce solo dopo 30 minuti. L'EPA non lo valuta come disinfettante.`,L('rutala','Rutala 2000')+', '+L('cortesia','Cortesia 2014')+', '+L('epa_house','EPA')],
+[`L'aceto è naturale, va bene ovunque`,`Incide marmo, travertino e pietre calcaree anche sigillati, indebolisce le fughe cementizie, e i produttori lo sconsigliano per guarnizioni di lavatrici, lavastoviglie e macchine del caffè.`,L('nsi','NSI')+', '+L('hg_fughe','HG')+', '+L('bosch_ace','Bosch')+', '+L('which_vin','Which?')],
+[`L'aceto è l'anticalcare migliore`,`Funziona, ma meno dell'acido citrico, che nel test Altroconsumo ha superato anche gli spray in commercio.`,L('ac_test','Altroconsumo')],
+[`Più l'alcol è forte, più disinfetta`,`L'efficacia è massima tra il 60 e il 90%: l'acqua serve a denaturare le proteine e l'alcol puro evapora prima di agire.`,L('cdc_chem','CDC')],
+[`La candeggina è la cura per la muffa`,`EPA la sconsiglia come pratica di routine: si toglie con detergente, si asciuga e si riduce l'umidità.`,L('epa_mold','EPA')],
+[`In casa bisogna disinfettare tutto`,`Di solito basta pulire. Si disinfetta in momenti precisi: carne cruda, malati, persone fragili.`,L('cdc_when','CDC')+', '+L('ifh','IFH')],
+[`Il bicarbonato sgrassa`,`Ha un'azione lieve: è un abrasivo dolce, non uno sgrassatore.`,L('ac_sgr','Altroconsumo')],
+[`L'acido citrico è un ammorbidente naturale`,`Nel test i risultati sulla morbidezza sono stati molto scarsi.`,L('ac_citrico','Altroconsumo')],
+[`Le ecoball lavano senza detersivo`,`Lavare con le ecoball o con sola acqua dà lo stesso risultato.`,L('ac_ecoball','Altroconsumo')]
+],`stack`],
+[`t-scartate`,[`Ricetta`,`Perché è scartata`,`Cosa fare invece`,`Fonti`],[
+[`Ammorbidente con acido citrico o aceto`,`Test: morbidezza molto scarsa, nessun risparmio. L'aceto ripetuto stressa le guarnizioni.`,`Dosare bene il detersivo; se serve, ammorbidente commerciale`,L('ac_citrico','Altroconsumo')+', '+L('bosch_ace','Bosch')],
+[`Brillantante con acido citrico`,`Non forma la patina che fa scivolare l'acqua: non fa il lavoro del brillantante.`,`Brillantante commerciale; acido citrico solo per il ciclo anticalcare`,L('ac_citrico','Altroconsumo')],
+[`Detersivo per bucato con sapone grattugiato, bicarbonato e soda`,`Prestazioni poco convincenti; il sapone con l'acqua dura lascia residui.`,`Detersivo commerciale (anche di discount); Marsiglia solo come pretrattante`,L('ac_fdt','Altroconsumo')+', '+L('which_bic','Which?')+', '+L('ac_marsiglia','Altroconsumo')],
+[`Qualsiasi miscela bicarbonato + aceto`,`Si neutralizzano.`,`Usali separati: bicarbonato come abrasivo, acido citrico per il calcare`,L('kilah','Kilah')],
+[`Aceto come disinfettante`,`Efficacia bassa e lenta.`,`Alcol 70%, acqua ossigenata 3% o ipoclorito 0,1%`,L('rutala','Rutala 2000')],
+[`Aceto per vetri o sgrassatore`,`Non scioglie il grasso; sui vetri prestazioni insufficienti.`,`Ricette vetri e sgrassatore di questa pagina`,L('ac_vetri','Altroconsumo')+', '+L('ac_sgr','Altroconsumo')],
+[`Aceto in lavatrice, lavastoviglie, macchina del caffè`,`Sconsigliato dai produttori: danni a gomme e parti interne, odori.`,`Acido citrico dove permesso, o decalcificante della marca`,L('bosch_ace','Bosch')+', '+L('nespresso','Nespresso')+', '+L('which_vin','Which?')],
+[`Alcol o aceto contro la muffa`,`Alcol 70%: nessuna inibizione; aceto: solo su alcune specie.`,`Detergente, asciugatura, meno umidità`,L('rogaw','Rogawansamy 2015')+', '+L('epa_mold','EPA')],
+[`Bicarbonato e aceto per sturare`,`Solo effervescenza, lo scarico resta chiuso.`,`Ventosa, molla, pulizia del sifone`,L('which_bic','Which?')],
+[`Sturalavandini con soda caustica fatti in casa`,`Corrosivi, ustioni gravi, rischio per i bambini.`,`Mezzi meccanici; in caso serio, idraulico`,L('msd','MSD')],
+[`Ecoball e palline per asciugatrice`,`Uguale ad acqua sola; le palline non riducono i consumi.`,`—`,L('ac_ecoball','Altroconsumo')]
+],`stack`],
+[`t-spesa`,[`Ingrediente`,`Serve per`,`Dove si trova in Italia`,`#Prezzo indicativo`],[
+[`acido`,`Acido citrico anidro`,`anticalcare, bollitore, caffè, lavatrice, lavastoviglie`,`supermercati (reparto detersivi), Tigotà, Acqua & Sapone, negozi di sfuso, online; in farmacia costa molto di più`,`6–12 €/kg`],
+[`bicarb`,`Bicarbonato di sodio`,`pasta per forno e lavelli`,`ogni supermercato, anche al reparto alimentare; sacchi grandi online`,`2–4 €/kg`],
+[`soda`,`Carbonato di sodio (soda Solvay)`,`sgrassatore, pavimenti, bucato con acqua dura`,`supermercati (reparto bucato), drogherie, ferramenta`,`2–4 €/kg`],
+[`perc`,`Percarbonato di sodio`,`bucato bianco, fughe`,`supermercati, Tigotà, Action, negozi di sfuso, online`,`4–8 €/kg`],
+[`alcol`,`Alcol etilico denaturato 90°`,`disinfettante 70%, vetri`,`supermercati, drogherie, farmacie`,`2,5–4 €/l`],
+[`h2o2`,`Acqua ossigenata 10 volumi (3%)`,`disinfettante`,`farmacie, parafarmacie, supermercati`,`2–5 €/l`],
+[`cand`,`Candeggina (leggi la % di cloro)`,`disinfezione quando serve`,`supermercati`,`≈ 1 €/l`],
+[`piatti`,`Detersivo per piatti`,`multiuso, vetri, sgrassatore, muffa`,`supermercati`,`1,5–3 €/l`],
+[`marsiglia`,`Sapone di Marsiglia in panetto`,`pretrattante macchie`,`supermercati, drogherie`,`1–3 € il panetto`],
+[`demi`,`Acqua demineralizzata`,`anticalcare e vetri senza aloni`,`supermercati (reparto ferro da stiro)`,`0,3–0,6 €/l`],
+[`flaconi`,`Spruzzini vuoti (uno opaco), imbuto, etichette`,`un flacone per ricetta, sempre etichettato`,`ferramenta, Action, Tigotà, online`,`1–2 € l'uno`],
+[`dpi`,`Guanti in nitrile e occhiali protettivi`,`soda, percarbonato, candeggina`,`ferramenta, bricolage`,`5–10 € in tutto`],
+[`ventosa`,`Sturalavandino a ventosa`,`scarichi`,`ferramenta, supermercati`,`3–8 €`],
+[`raschietto`,`Raschietto per vetroceramica`,`piano a induzione`,`ferramenta, negozi di elettrodomestici, online`,`4–8 €`],
+[`carbone`,`Carbone attivo in granuli`,`odori del frigorifero`,`negozi di acquariofilia, online`,`5–10 €`]
+].map(r=>[`<label class="ck"><input type="checkbox" id="s-${r[0]}" data-nohot><span>${r[1]}</span></label>`,...r.slice(2)]),`stack shop`],
+[`t-prove`,[`Livello`,`Che cosa vuol dire`],[
+[`<span class="tag ev alto">Prova alta</span>`,`Indicazione di enti sanitari (CDC, OMS, ISS, EPA) o test di laboratorio indipendente sulla stessa ricetta, con una chimica ben nota.`],
+[`<span class="tag ev medio">Prova media</span>`,`Chimica solida e indicazioni di associazioni di consumatori o produttori, ma con limiti: dosi non testate in modo indipendente o pareri discordanti dei produttori.`],
+[`<span class="tag ev basso">Prova bassa</span>`,`Meccanismo plausibile, dosi solo da produttori o venditori, nessun test indipendente. Probabilmente funziona, ma non è dimostrato.`]
+],``]
+];
+
+/* dati rapidi: dose, posa, durata, costo */
+const Q={
+anticalcare:[`200 g di acido citrico per litro`,`5–10 min, poi risciacqua`,`1–2 mesi`,`≈ 2 €/l`],
+bollitore:[`30 g per litro d'acqua appena bollita`,`15–20 min`,`si fa al momento`,`≈ 0,20 €`],
+caffe:[`60 g per litro (5–7%)`,`programma della macchina`,`si fa al momento`,`≈ 0,40 € a ciclo`],
+lavatrice:[`100 g in 500 ml, a vuoto a 60 °C`,`un ciclo`,`si fa al momento`,`≈ 0,80 € a ciclo`],
+lavastoviglie:[`150 g in 1 l sul fondo, ciclo caldo`,`un ciclo`,`si fa al momento`,`≈ 1,20 € a ciclo`],
+sgrassatore:[`200 g di soda e 100 ml di detersivo per litro`,`2–5 min, poi risciacqua`,`2–3 mesi`,`≈ 0,80 €/l`],
+multiuso:[`10 ml di detersivo per piatti per litro`,`nessuna`,`1–2 settimane`,`≈ 0,05 €/l`],
+vetri:[`200 ml di alcol e 5 gocce di detersivo per litro`,`nessuna`,`2–3 mesi`,`≈ 1 €/l`],
+alcol70:[`780 ml di alcol 90° per litro`,`almeno 1 min`,`mesi, ben chiuso`,`≈ 3 €/l`],
+perossido:[`acqua ossigenata 10 volumi, pura`,`1–5 min`,`flacone scuro, mesi`,`≈ 3 €/l`],
+candeggina:[`20 ml di candeggina al 5% per litro`,`almeno 1 min`,`24 ore`,`≈ 0,02 €/l`],
+bicarbonato:[`2 parti di bicarbonato, 1 d'acqua`,`forno: qualche ora o una notte`,`si fa al momento`,`≈ 0,60 € a forno`],
+percarbonato:[`15–30 g per lavaggio, a 40–60 °C`,`ammollo 1–2 ore`,`polvere all'asciutto`,`≈ 0,20 € a lavaggio`],
+marsiglia:[`panetto sulla macchia bagnata`,`10–15 min`,`anni`,`pochi centesimi`],
+soda:[`75 g in 5 l (pavimenti), 25 g a lavaggio`,`nessuna`,`polvere: anni`,`≈ 0,10 €`],
+muffa:[`10 ml di detersivo per litro, poi asciuga`,`nessuna`,`1–2 settimane`,`pochi centesimi`],
+fughe:[`30 g con poca acqua calda, in pasta`,`15–30 min`,`si fa al momento`,`≈ 0,20 €`],
+scarichi:[`ventosa: 10–15 colpi decisi`,`nessuna`,`attrezzi per anni`,`3–8 € una volta`]
+};
+Object.assign(S,{
+cc_cer:{t:`Confindustria Ceramica, Ceramica Amica 2021 (PDF), p. 25: acqua calda e detergente neutro`,u:`https://www.ceramica.info/cerinfo-content/uploads/2018/02/ITA_Ceramica-Amica_2021.pdf`},
+panaria:{t:`Panaria Ceramica, Pulizia e manutenzione (PDF): neutro molto diluito, niente acidi e abrasivi`,u:`https://www.panaria.it/downloads/3887/156/PANARIA%20PULIZIA%20E%20MANUTENZIONE.pdf`},
+italgr:{t:`Italgraniti, Cura e manutenzione 2022 (PDF): tabella macchie, acido solo dopo la posa`,u:`https://www.italgranitigroup.com/images/cataloghi_generali/cleaning_and_maintenance.pdf`},
+marazzi:{t:`Marazzi, Come pulire il gres porcellanato`,u:`https://www.marazzi.it/blog/come-pulire-gres-porcellanato/`},
+listone:{t:`Listone Giordano, CM 01 Cleaning, use and maintenance (PDF, 2026)`,u:`https://www.listonegiordano.com/docs/datasheet/en/CM%2001%20-%20Cleaning%20use%20and%20maintenance%20Listone%20Giordano.pdf`},
+bona_daily:{t:`Bona, Daily clean: niente vapore né aceto sul legno`,u:`https://www.bona.com/en-us/homeowner/daily-clean`},
+bona_vin:{t:`Bona, Avoid water and vinegar: l'aceto rovina la vernice`,u:`https://www.bona.com/en-us/homeowner/how-to/avoid-water-and-vinegar-to-best-clean-wood-floors`},
+bona_faq:{t:`Bona, FAQ: niente candeggina, aceto, limone, ammoniaca`,u:`https://www.bona.com/en-us/homeowner/faq`},
+bona_how:{t:`Bona, How to clean hardwood floors: frequenze`,u:`https://www.bona.com/en-us/homeowner/how-to/how-to-clean-hardwood-floors`},
+junckers:{t:`Junckers, Cleaning and maintenance (pagina ufficiale)`,u:`https://www.junckers.com/wood-flooring/guidance/technical-advice/cleaning-and-maintenance`},
+fila_cl:{t:`FILA, scheda Cleaner Pro (PDF): detergente neutro anche per cotto, 1:200`,u:`https://download.filasolutions.com/public/copyfiles/cleanerpro-ita-TDSplus.pdf`},
+fila_matt:{t:`FILA, scheda Matt (PDF, 2025): cera per cotto da rinnovare ogni 2–3 mesi`,u:`https://download.filasolutions.com/public/copyfiles/matt-ita.pdf`},
+el_hob:{t:`Electrolux, How to clean your induction hob`,u:`https://support.electrolux.co.uk/support-articles/article/how-to-clean-your-electrolux-induction-hob`},
+miele_hob:{t:`Miele, manuale KM 6629 p. 51: zucchero e plastica da raschiare subito`,u:`https://www.manualslib.com/manual/1558639/Miele-Km-6629.html?page=51`},
+bosch_hob:{t:`Bosch UK, Cleaning a glass hob`,u:`https://www.bosch-home.co.uk/customer-service/get-support/hobs/cleaning-glass-hob`},
+bosch_scr:{t:`Bosch, Righe sul piano in vetroceramica: spugne ruvide e pagliette`,u:`https://www.bosch-home.com/kw/en/customer-service/get-support/ceramic-hob-scratch`},
+which_kit:{t:`Which?, How to deep clean your kitchen appliances, 2026`,u:`https://www.which.co.uk/news/article/how-to-deep-clean-your-kitchen-appliances-aHT1a2N3Z0M3`},
+samsung_mw:{t:`Samsung, pulizia del microonde con vapore`,u:`https://www.samsung.com/us/support/answer/ANS10004814/`},
+ka_mw:{t:`KitchenAid, Steam cleaning del microonde`,u:`https://producthelp.kitchenaid.com/Cooking/Microwaves/Countertop_Microwave/Cleaning/Interior/Steam_Cleaning_-_Microwave`},
+ac_mw:{t:`Altroconsumo, Come pulire il forno a microonde, 2024`,u:`https://www.altroconsumo.it/elettrodomestici/forni-a-microonde/consigli/come-pulire-il-forno-a-microonde`},
+fda_mw:{t:`FDA, Microwave ovens: rischio di acqua surriscaldata`,u:`https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens`}
+});
+
+R.push(
+{id:`gres`,t:`Pavimenti in gres e ceramica`,s:`Acqua calda e detergente neutro`,rooms:[`casa`],ev:`medio`,
+v:`Basta un detergente neutro molto diluito; gli acidi solo per il calcare.`,
+why:`Confindustria Ceramica e i produttori (Panaria, Italgraniti, Marazzi) indicano per la pulizia ordinaria acqua calda e detergente neutro senza cere. L'acido serve solo dopo la posa o contro calcare e ruggine; usato di routine opacizza il gres lappato e intacca le fughe cementizie. Per le macchie: alcalino su grasso, caffè, vino; acido su calcare e ruggine.`,
+ing:[[`Detersivo per piatti o detergente neutro`,`—`,`10 ml in 5 l d'acqua calda`]],
+steps:[`Togli prima la polvere con scopa o aspirapolvere: la sabbia riga.`,`Riempi il secchio con acqua calda e aggiungi poco detergente.`],
+use:`Lava con mop strizzato. Tutti i giorni basta acqua calda; il detergente ogni 1–3 settimane. Troppo detergente lascia aloni: in quel caso passa solo acqua. Su grasso ostinato (cucina, garage) usa la <a href="#soda">soda</a>, poi risciacqua.`,
+yes:[`gres porcellanato, monocottura, ceramica smaltata`],no:[`cere, saponi oleosi, brillantanti (aloni sul gres)`,`pagliette e polveri abrasive`,`acidi di routine sul gres lappato o levigato`],
+keep:`—`,safe:[`Nessun pericolo particolare con il detergente neutro.`],
+src:[`cc_cer`,`panaria`,`italgr`,`marazzi`]},
+
+{id:`parquet`,t:`Parquet e pavimenti in legno`,s:`Poca acqua, panno ben strizzato, niente aceto`,rooms:[`casa`],ev:`medio`,
+v:`Detergente neutro molto diluito e panno quasi asciutto.`,
+why:`Listone Giordano, Bona e Junckers concordano: il legno non è impermeabile, troppa acqua lo gonfia e lo macchia; aceto, candeggina e ammoniaca rovinano la finitura e lasciano aloni; alcol e solventi aggrediscono soprattutto l'oliato; il vapore porta calore e acqua e fa imbarcare le doghe.`,
+ing:[[`Detergente neutro per legno (o 1–2 gocce di detersivo per piatti)`,`—`,`50–100 ml del detergente in 5 l (dose del produttore)`],[`Acqua tiepida`,`—`,`5 l`]],
+steps:[`Togli la polvere: aspirapolvere con spazzola morbida o mop asciutto.`,`Prepara il secchio con il detergente alla dose dell'etichetta.`],
+use:`Panno strizzato bene, nel verso della venatura, senza risciacquo. Asciuga subito i liquidi versati. Polvere ogni giorno, lavaggio una volta a settimana o meno. Il parquet oliato va ravvivato con olio-cera circa ogni 6 mesi.`,
+yes:[`parquet verniciato`,`parquet oliato, con detergente per oliato`],no:[`aceto, limone, candeggina, ammoniaca`,`alcol e solventi`,`lavapavimenti a vapore`,`secchio bagnato o mop gocciolante`],
+keep:`—`,safe:[`Nessun pericolo particolare.`],
+src:[`listone`,`bona_vin`,`bona_daily`,`bona_faq`,`bona_how`,`junckers`]},
+
+{id:`cotto`,t:`Pavimenti in cotto`,s:`Detergente neutro, rispettando il trattamento`,rooms:[`casa`],ev:`basso`,
+v:`Neutro e diluito; prove solo da un produttore di trattamenti.`,
+why:`Il cotto è poroso e di solito protetto con impregnanti e cere. L'unica fonte tecnica trovata (FILA) indica un detergente neutro molto diluito che non aggredisce il trattamento; i detergenti alcalini forti servono a togliere la cera, quindi usati spesso la consumano. Solvay sconsiglia la soda sul cotto. Che gli acidi rovinino il cotto grezzo non è dimostrato, ma sul cotto trattato a cera è prudente evitarli.`,
+ing:[[`Detergente neutro`,`—`,`25 ml in 5 l d'acqua (1:200)`]],
+use:`Lava con mop strizzato, senza risciacquo. La cera va rinnovata ogni 2–3 mesi nelle zone di passaggio.`,
+yes:[`cotto trattato con impregnante o cera`],no:[`soda e sgrassatori alcalini di routine (tolgono la cera)`,`aceto e acido citrico sul cotto cerato`,`cotto grezzo non impermeabilizzato: va trattato prima`],
+keep:`—`,safe:[`Nessun pericolo particolare.`],
+src:[`fila_cl`,`fila_matt`,`solvay`]},
+
+{id:`marmo`,t:`Marmo e pietre calcaree`,s:`pH neutro, mai acidi né abrasivi`,rooms:[`casa`,`cucina`,`bagno`],ev:`medio`,
+v:`Detergente neutro o detersivo per piatti delicato, poi asciugare.`,
+why:`Il Natural Stone Institute indica detergenti neutri, sapone per pietra o detersivo per piatti delicato in acqua tiepida. Limone, aceto e altri acidi opacizzano e corrodono le pietre calcaree; le creme abrasive le graffiano; alcuni smacchiatori per ruggine e pulitori per WC contengono acido fluoridrico, che rovina ogni pietra, granito compreso. Il trattamento protettivo riduce le macchie ma non le rende impossibili.`,
+ing:[[`Detersivo per piatti`,`2–3 gocce`,`5 ml`],[`Acqua tiepida`,`500 ml`,`1 l`]],
+use:`Passa con panno morbido, risciacqua con acqua pulita e asciuga: troppo detergente lascia striature. Sulle macchie tampona, non strofinare. Togli spesso la polvere: la sabbia riga.`,
+yes:[`marmo, travertino, pietre calcaree`,`granito (lo stesso metodo va bene)`],no:[`aceto, limone, acido citrico, anticalcari`,`creme e polveri abrasive, pagliette`,`smacchiatori per ruggine e pulitori per WC`],
+keep:`Una o due settimane, come il multiuso.`,safe:[`Mai mescolare ammoniaca e candeggina, anche sulla pietra.`],
+src:[`nsi`,`laticrete`,`which_vin`]},
+
+{id:`induzione`,t:`Piano a induzione e vetroceramica`,s:`Raschietto e detergente non abrasivo`,rooms:[`cucina`],ev:`medio`,
+v:`Raschietto per lo sporco bruciato, poi detergente delicato.`,
+why:`Electrolux, AEG, Bosch e Miele concordano: si pulisce a piano freddo con raschietto e detergente non abrasivo; zucchero, plastica e alluminio fusi vanno tolti subito, perché possono rovinare il vetro; le righe vengono dal lato ruvido della spugna e dalle pagliette. Miele avverte che il detersivo per piatti può lasciare una pellicola che macchia il vetro se non si toglie bene.`,
+steps:[`Aspetta che il piano sia freddo, tranne per zucchero e plastica fusi (raschia subito, con guanti).`],
+use:`Raschietto a lama tenuto inclinato sullo sporco bruciato. Poi detergente per vetroceramica o qualche goccia di detersivo con spugna morbida; risciacqua e asciuga con microfibra, così non restano aloni.`,
+yes:[`vetroceramica e induzione`],no:[`creme abrasive, pagliette, lato ruvido della spugna`,`spugne gialle e verdi sul vetro opaco`,`detergente spruzzato sul piano caldo`],
+keep:`—`,safe:[`Raschietto con la lama coperta quando non lo usi.`],
+src:[`el_hob`,`bosch_hob`,`bosch_scr`,`miele_hob`,`which_kit`]},
+
+{id:`microonde`,t:`Microonde con il vapore`,s:`Una ciotola d'acqua ammorbidisce lo sporco`,rooms:[`cucina`,`elettro`],ev:`medio`,
+v:`Funziona: il vapore stacca lo sporco, poi basta un panno.`,
+why:`Samsung, KitchenAid, Which? e Altroconsumo indicano lo stesso metodo: una ciotola d'acqua portata a ebollizione riempie di vapore la camera e ammorbidisce gli schizzi. Limone o aceto sono facoltativi (il limone serve per gli odori). L'FDA avverte che l'acqua sola in un recipiente liscio può surriscaldarsi senza bollire e schizzare di colpo.`,
+ing:[[`Acqua`,`250 ml`,`—`],[`Aceto o succo di limone (facoltativo)`,`2–3 cucchiai`,`—`]],
+steps:[`Metti l'acqua in una ciotola adatta al microonde, larga.`,`Aggiungi aceto o limone se vuoi. Un cucchiaino di legno nella ciotola aiuta a far bollire in modo regolare.`],
+use:`Massima potenza per 3–5 minuti o finché bolle. Aspetta 2 minuti <b>a sportello chiuso</b>, poi togli la ciotola con un guanto da forno e passa un panno umido con un po' di detersivo. Piatto girevole a parte, nel lavello.`,
+yes:[`interno in acciaio o smaltato`,`piatto girevole`],no:[`pagliette e abrasivi`,`alcol, ammoniaca, candeggina all'interno`],
+keep:`Si fa al momento.`,safe:[`<b>Acqua surriscaldata</b>: non superare i tempi, aspetta prima di aprire, apri girando il viso.`,`Ciotola bollente: guanto da forno.`],
+src:[`ac_mw`,`samsung_mw`,`ka_mw`,`which_kit`,`fda_mw`]}
+);
+Object.assign(Q,{
+gres:[`10 ml di detergente neutro in 5 l`,`nessuna`,`—`,`pochi centesimi`],
+parquet:[`detergente neutro alla dose dell'etichetta, panno strizzato`,`nessuna`,`—`,`pochi centesimi`],
+cotto:[`25 ml di detergente neutro in 5 l`,`nessuna`,`—`,`pochi centesimi`],
+marmo:[`5 ml di detersivo per litro, poi asciugare`,`nessuna`,`1–2 settimane`,`pochi centesimi`],
+induzione:[`raschietto + detergente non abrasivo`,`nessuna`,`—`,`raschietto ≈ 5 €`],
+microonde:[`250 ml d'acqua, limone facoltativo`,`3–5 min + 2 a sportello chiuso`,`al momento`,`pochi centesimi`]
+});
+
+Object.assign(S,{
+fsis_fridge:{t:`USDA FSIS, Refrigeration & food safety: 4 °C, acqua calda e sapone, bicarbonato contro gli odori`,u:`https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/refrigeration`},
+fsis_emerg:{t:`USDA FSIS, Keep your food safe during emergencies: sanificare con candeggina 1 cucchiaio per gallone`,u:`https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies`},
+tamu:{t:`Texas A&M AgriLife Extension, Removing odors from refrigerators (PDF): bicarbonato, aceto, carbone attivo`,u:`https://agrilifeextension.tamu.edu/wp-content/uploads/2025/04/ER005-Removing-Odors-from-Ref.pdf`},
+atk:{t:`America's Test Kitchen, prova di un mese: il carbone attivo toglie gli odori meglio del bicarbonato`,u:`https://www.americastestkitchen.com/how-tos/8892-a-more-effective-fridge-deodorizer`},
+jhu:{t:`Johns Hopkins University (ScienceDaily 1998): argento pulito con alluminio e bicarbonato, ricetta NIST`,u:`https://www.sciencedaily.com/releases/1998/12/981208155359.htm`},
+ucd:{t:`UC Davis, LibreTexts: pulizia elettrochimica dell'argento`,u:`https://chem.libretexts.org/Courses/University_of_California_Davis/UCDemos/Cleaning_Silverware__Electrochemical_Reaction`},
+cci:{t:`Canadian Conservation Institute, CCI Notes 9/7: cura dell'argento e limiti dei metodi a immersione`,u:`https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/care-silver.html`},
+zare:{t:`Zareshahrabadi e coll., Sci Rep 2023: funghi nell'82% delle lavatrici, soprattutto nella guarnizione`,u:`https://pmc.ncbi.nlm.nih.gov/articles/PMC10695939/`},
+babic:{t:`Babič e coll., Fungal Biology 2015: funghi nel 79% delle lavatrici (cassetto e guarnizione)`,u:`https://doi.org/10.1016/j.funbio.2014.10.007`},
+el_wm:{t:`Electrolux, lavatrice che fa cattivo odore: lavaggio a vuoto mensile, sportello socchiuso`,u:`https://support.electrolux.co.uk/support-articles/article/washing-machine-emits-unpleasant-smell`},
+samsung_wm:{t:`Samsung UK, manutenzione della lavatrice: filtro 5–6 volte l'anno`,u:`https://www.samsung.com/uk/support/home-appliances/washing-machine-maintenance-tips-to-keep-your-machine-running-smoothly/`},
+lg_wm:{t:`LG Italia, come evitare i cattivi odori in lavatrice, 2026`,u:`https://www.lg.com/it/magazine/how-to-stop-a-washing-machine-from-smelling/`},
+bosch_odori:{t:`Bosch Italia, odori all'interno della lavatrice: lavare regolarmente a 60 °C`,u:`https://www.bosch-home.com/it/assistenza/servizio-assistenza/odori-all-interno-della-lavatrice`},
+which_wm:{t:`Which?, How to clean a smelly washing machine, 2026`,u:`https://www.which.co.uk/reviews/washing-machines/article/how-to-clean-a-smelly-washing-machine-aHXyh7Y8N8u4`},
+ac_odori:{t:`Altroconsumo, Come evitare i cattivi odori in lavatrice, 2025`,u:`https://www.altroconsumo.it/elettrodomestici/lavatrici/consigli/come-evitare-i-cattivi-odori-in-lavatrice`},
+bosch_dw:{t:`Bosch UK, Clean your dishwasher: filtro ogni 2 settimane, bracci ogni 6 mesi`,u:`https://www.bosch-home.co.uk/en/c/spotlight/bltdb88363c39b11bb1/customer-service/dishwasher-hub/clean-dishwasher`},
+bosch_dw_it:{t:`Bosch Italia, come curare la lavastoviglie: anticalcare a vuoto una volta l'anno`,u:`https://www.bosch-home.com/it/it/c/article/blt23a968a7a6179e9b/scopri-bosch/bosch-stories/come-curare-la-tua-lavastoviglie-per-farla-durare-piu-a-lungo`},
+miele_dw:{t:`Miele, manuale lavastoviglie G 7410–7427 (PDF): filtro, bracci, guarnizioni`,u:`https://media.miele.com/downloads/83/0a/00_96106053F2151EDCB5E92A13EC39830A.pdf`},
+lg_dw:{t:`LG Italia, guida alla manutenzione della lavastoviglie`,u:`https://www.lg.com/it/guida-alla-manutenzione-della-lavastoviglie/`},
+nespresso_faq:{t:`Nespresso, FAQ: decalcificare ogni 1–2 mesi con acqua dura, 3–6 con acqua dolce`,u:`https://www.contact.nespresso.com/faq/pl/en/detail/11600`},
+dlgs18:{t:`D.Lgs 18/2023 (Gazzetta Ufficiale, PDF): il gestore pubblica la durezza dell'acqua e la indica agli utenti`,u:`https://www.gazzettaufficiale.it/eli/gu/2023/03/06/55/sg/pdf`}
+});
+
+R.push(
+{id:`frigorifero`,t:`Frigorifero pulito e senza odori`,s:`Acqua calda e sapone; carbone attivo per gli odori`,rooms:[`cucina`,`elettro`],ev:`alto`,
+v:`Acqua calda e sapone; per gli odori il carbone attivo funziona meglio del bicarbonato.`,
+why:`Il servizio di sicurezza alimentare USA (FSIS) indica: asciugare subito ciò che si versa, lavare con acqua calda e sapone e risciacquare, evitare solventi e abrasivi che danno sapore al cibo; temperatura a 4 °C o meno; buttare i cibi scaduti ogni settimana. Per sanificare dopo perdite di carne o un guasto: candeggina molto diluita. Il bicarbonato aperto sul ripiano è consigliato, ma senza prove: in una prova di un mese il carbone attivo ha tolto gli odori molto meglio.`,
+ing:[[`Detersivo per piatti`,`2–3 gocce`,`5 ml`],[`Acqua calda`,`500 ml`,`1 l`],[`Per sanificare: candeggina al 5%`,`2 ml`,`4 ml (≈ 200 ppm)`]],
+steps:[`Togli il cibo e mettilo in una borsa frigo.`,`Estrai ripiani e cassetti e lavali nel lavello con acqua calda e detersivo (aspetta che il vetro freddo si scaldi un po', o si crepa).`],
+use:`Lava pareti, porta e <b>guarnizioni</b> con il panno, risciacqua con acqua pulita e asciuga. Se c'è stata una perdita di carne cruda, passa la soluzione di candeggina, lascia agire qualche minuto e risciacqua. Odori ostinati: acqua e aceto in parti uguali, poi lascia la porta aperta 15 minuti. Contro gli odori nei giorni seguenti: una ciotolina di carbone attivo.`,
+yes:[`ripiani in vetro e plastica, pareti, guarnizioni`],no:[`solventi, abrasivi, detergenti profumati (il cibo ne prende l'odore)`,`acqua bollente sui ripiani di vetro freddi`],
+keep:`—`,safe:[`Candeggina e aceto mai insieme né uno dopo l'altro senza risciacquo.`],
+src:[`fsis_fridge`,`fsis_emerg`,`tamu`,`atk`]},
+
+{id:`lavastoviglie-filtro`,t:`Filtro, bracci e guarnizioni della lavastoviglie`,s:`La manutenzione che evita odori e stoviglie sporche`,rooms:[`cucina`,`elettro`],ev:`medio`,
+v:`Filtro ogni 1–2 settimane: è la cosa che conta di più.`,
+why:`Bosch indica il filtro almeno ogni 2 settimane, LG ogni settimana, Miele lo segnala dopo 50 programmi. I bracci vanno controllati ogni 2–6 mesi. Miele avverte che guarnizioni e bordi dello sportello non sono raggiunti dall'acqua e fanno muffa, e consiglia un programma a 75 °C al mese se si usano spesso programmi freddi. LG avverte che l'aceto usato spesso rovina le guarnizioni.`,
+steps:[`Svita il filtro sul fondo della vasca (di solito un quarto di giro).`],
+use:`Sciacqua il filtro sotto l'acqua corrente con uno spazzolino e poco detersivo, rimettilo bene in sede: <b>mai lavare senza filtro</b>. Ogni 2–4 mesi sfila i bracci e libera i fori con uno stuzzicadenti. Passa un panno umido su guarnizioni e bordi dello sportello. Se usi spesso programmi eco o freddi, un ciclo caldo a vuoto al mese.`,
+yes:[`filtro, bracci, guarnizioni`],no:[`aceto di routine (guarnizioni)`,`detergenti al cloro o abrasivi sull'acciaio`],
+keep:`—`,safe:[`Lavastoviglie spenta e fredda prima di toccare il filtro.`],
+src:[`bosch_dw`,`miele_dw`,`lg_dw`,`bosch_dw_it`]},
+
+{id:`guarnizione`,t:`Lavatrice senza muffa e odori`,s:`Guarnizione, cassetto, filtro e lavaggio caldo a vuoto`,rooms:[`bucato`,`elettro`],ev:`medio`,
+v:`Sportello socchiuso, guarnizione asciutta e un lavaggio caldo al mese.`,
+why:`Due studi hanno trovato funghi nell'80% circa delle lavatrici, soprattutto nella guarnizione e nel cassetto. Electrolux, Samsung, LG e Which? consigliano un lavaggio a vuoto a 60–90 °C ogni mese, sportello e cassetto socchiusi dopo il lavaggio; Bosch avverte che i lavaggi frequenti a bassa temperatura causano odori. Il filtro della pompa va pulito da una volta al mese a 5–6 volte l'anno, il cassetto ogni 2 mesi. Which? e Altroconsumo sconsigliano la candeggina pura in lavatrice.`,
+ing:[[`Detersivo per piatti`,`2–3 gocce`,`5 ml`],[`Acqua tiepida`,`500 ml`,`1 l`]],
+steps:[`Dopo ogni lavaggio: asciuga la piega della guarnizione con un panno e lascia sportello e cassetto socchiusi.`],
+use:`<b>Ogni mese</b>: programma cotone a 60–90 °C a vuoto (o il programma "pulizia cestello"). <b>Ogni 2 mesi</b>: sfila il cassetto, lavalo con acqua calda e spazzolino. <b>Filtro della pompa</b>: a macchina spenta e fredda, con un panno e una bacinella sotto, ogni 1–2 mesi. Con muffa nera sulla guarnizione: soluzione di detersivo e spazzolino; se resta la macchia, il pigmento è dentro la gomma.`,
+yes:[`guarnizione, cassetto, filtro, oblò`],no:[`candeggina pura, aceto di routine (gomme)`,`aprire il filtro con acqua calda dentro`],
+keep:`Si fa al momento.`,safe:[`Filtro: esce acqua, a volte molta; fai attenzione alle prese elettriche.`],
+src:[`zare`,`babic`,`el_wm`,`samsung_wm`,`lg_wm`,`bosch_odori`,`which_wm`,`ac_odori`,`ac_lavatrice`]},
+
+{id:`argento`,t:`Argento annerito con alluminio e bicarbonato`,s:`Reazione elettrochimica: l'argento non si consuma`,rooms:[`cucina`,`casa`],ev:`medio`,
+v:`Funziona sulle posate e sull'argento massiccio; non su oggetti delicati o argentati.`,
+why:`L'annerimento è solfuro d'argento. A contatto con l'alluminio in una soluzione calda di bicarbonato, l'alluminio si ossida e cede elettroni: lo zolfo passa all'alluminio e torna argento metallico, senza asportarlo come fanno le paste abrasive. È una dimostrazione standard nei corsi di chimica (UC Davis) e una ricetta del NIST. Il Canadian Conservation Institute avverte: gli oggetti trattati possono annerire più in fretta, l'argentato può rovinarsi, e non vanno immersi oggetti cavi o con parti non metalliche.`,
+ing:[[`Bicarbonato di sodio`,`30–40 g (2–2½ cucchiai)`,`60–75 g (4–5 cucchiai)`],[`Acqua molto calda`,`500 ml`,`1 l`],[`Foglio di alluminio`,`un foglio sul fondo`,`un foglio sul fondo`]],
+steps:[`Fodera il fondo di una pentola in vetro, acciaio o smalto (non alluminio) con il foglio, lato lucido in alto.`,`Aggiungi l'acqua molto calda e sciogli il bicarbonato: fa schiuma.`],
+use:`Immergi l'argento <b>a contatto</b> con l'alluminio. Lascia 5–30 minuti (scaldando piano se l'annerimento è forte), girando i pezzi. Risciacqua, meglio con acqua demineralizzata, asciuga e lucida con un panno morbido: senza lucidatura resta opaco.`,
+yes:[`posate e oggetti in argento massiccio`],no:[`argentato sottile`,`oggetti con parti incollate, legno, osso, avorio, feltro`,`oggetti cavi sigillati (manici di coltelli)`,`pezzi antichi o con patina voluta nei rilievi`],
+keep:`Si prepara al momento.`,safe:[`Si sente odore di uova marce (solfuri): finestra aperta.`,`Acqua molto calda: attenzione agli schizzi.`],
+src:[`jhu`,`ucd`,`cci`]}
+);
+Object.assign(Q,{
+frigorifero:[`acqua calda e qualche goccia di detersivo`,`nessuna`,`—`,`pochi centesimi`],
+[`lavastoviglie-filtro`]:[`spazzolino e acqua corrente`,`nessuna`,`—`,`gratis`],
+guarnizione:[`ciclo a vuoto a 60–90 °C ogni mese`,`un ciclo`,`—`,`energia di un lavaggio`],
+argento:[`60–75 g di bicarbonato per litro + alluminio`,`5–30 min`,`al momento`,`≈ 0,30 €`]
+});
+
+/* manutenzione: d = giorni; calc = dipende dalla durezza */
+const MNT=[
+{id:`m-filtro-lvs`,t:`Lavastoviglie: pulire il filtro`,d:14,link:`lavastoviglie-filtro`},
+{id:`m-frigo`,t:`Frigorifero: togliere i cibi scaduti`,d:7,link:`frigorifero`},
+{id:`m-lav-caldo`,t:`Lavatrice: lavaggio caldo a vuoto`,d:30,link:`guarnizione`},
+{id:`m-lav-filtro`,t:`Lavatrice: filtro della pompa`,d:60,link:`guarnizione`},
+{id:`m-lav-cassetto`,t:`Lavatrice: lavare il cassetto`,d:60,link:`guarnizione`},
+{id:`m-caffe`,t:`Macchina del caffè: decalcificare`,calc:1,d:{dura:45,media:75,dolce:135},link:`caffe`},
+{id:`m-bollitore`,t:`Bollitore: togliere il calcare`,calc:1,d:{dura:30,media:60,dolce:90},link:`bollitore`},
+{id:`m-lav-calcare`,t:`Lavatrice: anticalcare`,calc:1,d:{dura:90,media:120,dolce:180},link:`lavatrice`},
+{id:`m-lvs-bracci`,t:`Lavastoviglie: bracci irroranti`,d:90,link:`lavastoviglie-filtro`},
+{id:`m-lvs-calcare`,t:`Lavastoviglie: anticalcare a vuoto`,calc:1,d:{dura:90,media:180,dolce:365},link:`lavastoviglie`},
+{id:`m-cotto`,t:`Cotto: rinnovare la cera`,d:75,link:`cotto`},
+{id:`m-parquet`,t:`Parquet oliato: olio-cera`,d:180,link:`parquet`}
+];
+const MNTSRC=[`nespresso_faq`,`bosch_dw`,`miele_dw`,`el_wm`,`samsung_wm`,`ac_lavatrice`,`bosch_dw_it`,`fsis_fridge`,`fila_matt`,`listone`].map(k=>L(k,S[k].t.split(/[,:]/)[0])).join(' · ')+`. Le frequenze legate alla durezza sono indicative: le classi dolce, media e dura non hanno una definizione ufficiale italiana. La durezza la pubblica il tuo gestore dell'acquedotto (`+L('dlgs18','D.Lgs 18/2023')+`).`;
+
+/* prezzi e costi modificabili: [nome, unità, prezzo indicativo] */
+const ING={citrico:[`Acido citrico`,`kg`,8],bic:[`Bicarbonato`,`kg`,3],soda:[`Carbonato di sodio`,`kg`,3],perc:[`Percarbonato`,`kg`,6],alcol:[`Alcol denaturato 90°`,`l`,3.5],h2o2:[`Acqua ossigenata 3%`,`l`,4],cand:[`Candeggina`,`l`,1],piatti:[`Detersivo per piatti`,`l`,2],demi:[`Acqua demineralizzata`,`l`,0.4]};
+const COST=[
+[`anticalcare`,`Anticalcare spray`,`/l`,{citrico:.2,demi:1},`3,9 €/l`,`il fai da te ha vinto il test`],
+[`sgrassatore`,`Sgrassatore`,`/l`,{soda:.2,piatti:.1},`4,5 €/l`,`pari a uno sgrassatore medio`],
+[`vetri`,`Vetri`,`/l`,{alcol:.2,demi:.8,piatti:.0005},`2,5–4 €/l`,``],
+[`multiuso`,`Multiuso`,`/l`,{piatti:.01},`2–4 €/l`,``],
+[`alcol70`,`Alcol 70%`,`/l`,{alcol:.78},`9,7 €/l`,`confronto con disinfettante spray`],
+[`perossido`,`Acqua ossigenata 3%`,`/l`,{h2o2:1},`9,7 €/l`,`si compra già pronta`],
+[`candeggina`,`Candeggina 0,1%`,`/l`,{cand:.02},`9,7 €/l`,`va rifatta ogni giorno`],
+[`caffe`,`Decalcificante caffè, un ciclo`,``,{citrico:.03},`diversi euro`,`solo se il manuale lo permette`],
+[`lavatrice`,`Anticalcare lavatrice, un ciclo`,``,{citrico:.1},`1–3 €`,`Bosch lo sconsiglia`],
+[`lavastoviglie`,`Anticalcare lavastoviglie, un ciclo`,``,{citrico:.15},`2–4 €`,``],
+[`percarbonato`,`Percarbonato, un lavaggio`,``,{perc:.03},`0,25–0,40 €`,`gli smacchiatori di discount vanno bene`],
+[`bicarbonato`,`Pasta di bicarbonato, un forno`,``,{bic:.2},`2–4 €`,`non toglie il carbonizzato`],
+[`argento`,`Argento, una pulizia`,``,{bic:.07},`pasta per argento: 5–10 € a tubetto`,``]
+];
+
+/* etichette: [titolo breve, avvertenza] */
+const LAB={
+anticalcare:[`Anticalcare 20%`,`Acido citrico. Irrita gli occhi. Mai con candeggina.`],
+sgrassatore:[`Sgrassatore`,`Alcalino: guanti, non negli occhi. Lontano dai bambini.`],
+multiuso:[`Multiuso`,`Detersivo diluito. Usare entro 2 settimane.`],
+vetri:[`Vetri`,`Contiene alcol: infiammabile. Mai con candeggina.`],
+alcol70:[`Alcol 70%`,`Infiammabile. Lontano da fiamme. Mai con candeggina.`],
+perossido:[`Acqua ossigenata 3%`,`Tenere al buio. Mai con aceto o candeggina.`],
+candeggina:[`Candeggina 0,1%`,`Buttare dopo 24 ore. Mai con acidi, ammoniaca, alcol.`],
+marmo:[`Pietra e marmo`,`Detergente neutro. Usare entro 2 settimane.`]
+};
+
+/* guida per materiale: [prodotto, si|cauto|no, perché] */
+const MAT={
+marmo:{n:`Marmo e travertino`,tip:`Solo detergenti a pH neutro: ogni acido incide la pietra, anche se trattata.`,r:[
+ [`Detergente neutro o detersivo per piatti`,`si`,`poche gocce in acqua tiepida, poi asciugare`],
+ [`Acido citrico, aceto, limone, anticalcari`,`no`,`sciolgono il carbonato di calcio: opacizzano e corrodono`],
+ [`Bicarbonato e creme abrasive`,`no`,`graffiano la lucidatura`],
+ [`Smacchiatori per ruggine, pulitori per WC`,`no`,`possono contenere acido fluoridrico`],
+ [`Candeggina, soda, alcol`,`cauto`,`non neutri: solo se serve, in un punto nascosto e con risciacquo`]],src:[`nsi`,`laticrete`]},
+granito:{n:`Granito`,tip:`Più resistente del marmo, ma la lucidatura e il trattamento temono acidi e abrasivi.`,r:[
+ [`Detergente neutro o detersivo per piatti`,`si`,`il metodo più sicuro`],
+ [`Aceto, limone, acido citrico`,`no`,`Which? e il Natural Stone Institute li sconsigliano`],
+ [`Pulitori con acido fluoridrico (antiruggine, WC)`,`no`,`rovinano ogni pietra`],
+ [`Alcol 70%`,`cauto`,`per disinfettare, poi risciacquo`]],src:[`which_vin`,`nsi`]},
+gres:{n:`Gres e ceramica`,tip:`Resistono quasi a tutto; le fughe cementizie sono il punto debole.`,r:[
+ [`Detergente neutro`,`si`,`pulizia di tutti i giorni, senza cere`],
+ [`Soda o sgrassatore alcalino`,`si`,`grasso, caffè, vino; poi risciacquo`],
+ [`Acido citrico`,`cauto`,`solo su calcare e ruggine; sul gres lappato diluito, non sulle fughe`],
+ [`Bicarbonato`,`si`,`abrasivo dolce sulla ceramica`],
+ [`Candeggina diluita, acqua ossigenata, alcol`,`si`,`quando serve disinfettare`],
+ [`Cere, brillantanti, saponi oleosi`,`no`,`lasciano aloni sul gres`]],src:[`cc_cer`,`italgr`,`marazzi`]},
+fughe:{n:`Fughe cementizie`,tip:`Il cemento è alcalino: gli acidi usati spesso lo sciolgono.`,r:[
+ [`Percarbonato in pasta`,`si`,`schiarisce, ed è alcalino come il cemento`],
+ [`Detergente neutro`,`si`,`pulizia normale`],
+ [`Acido citrico, aceto`,`cauto`,`uso occasionale; ripetuto indebolisce la fuga`],
+ [`Candeggina`,`cauto`,`schiarisce ma può scolorire le fughe colorate`]],src:[`hg_fughe`,`hera_perc`]},
+cotto:{n:`Cotto`,tip:`Poroso e di solito cerato: detergente neutro, poco alla volta.`,r:[
+ [`Detergente neutro diluito`,`si`,`non toglie il trattamento`],
+ [`Soda e sgrassatori alcalini`,`no`,`sciolgono la cera; Solvay sconsiglia la soda sul cotto`],
+ [`Aceto, acido citrico`,`cauto`,`da evitare sul cotto cerato; sul grezzo non ci sono prove`]],src:[`fila_cl`,`fila_matt`,`solvay`]},
+legno:{n:`Parquet e legno`,tip:`Poca acqua e pH neutro: il legno si gonfia e la finitura si rovina.`,r:[
+ [`Detergente neutro per legno`,`si`,`molto diluito, panno strizzato`],
+ [`Aceto, limone, candeggina, ammoniaca`,`no`,`rovinano la finitura e lasciano aloni`],
+ [`Alcol e solventi`,`no`,`aggressivi, soprattutto sull'oliato`],
+ [`Soda`,`no`,`Solvay la esclude sul legno`],
+ [`Vapore`,`no`,`calore e acqua fanno imbarcare le doghe`]],src:[`listone`,`bona_vin`,`bona_faq`,`solvay`]},
+inox:{n:`Acciaio inox`,tip:`Resistente: attenzione solo all'abrasione e al cloro lasciato a lungo.`,r:[
+ [`Acido citrico`,`si`,`toglie il calcare, più delicato dell'aceto`],
+ [`Detergente, alcol, acqua ossigenata`,`si`,`nessun problema`],
+ [`Soda e sgrassatore alcalino`,`si`,`sul grasso, poi risciacquo`],
+ [`Bicarbonato`,`cauto`,`micrograffi sull'acciaio lucidato a specchio`],
+ [`Candeggina`,`cauto`,`risciacquare: il cloro lasciato a lungo macchia`],
+ [`Pagliette metalliche`,`no`,`righe e punti di ruggine`]],src:[`ac_citrico`,`which_bic`]},
+alluminio:{n:`Alluminio`,tip:`Teme sia gli acidi sia gli alcalini forti.`,r:[
+ [`Detersivo per piatti`,`si`,`acqua calda e spugna morbida`],
+ [`Acido citrico, aceto`,`no`,`con i cloruri dell'acqua corrodono l'alluminio`],
+ [`Soda, sgrassatori alcalini`,`no`,`lo anneriscono`],
+ [`Candeggina`,`no`,`corrode`]],src:[`seri`,`solvay`]},
+rame:{n:`Rame, ottone, argento`,tip:`Metalli che si ossidano: niente ossidanti.`,r:[
+ [`Detersivo per piatti`,`si`,`pulizia normale`],
+ [`Acqua ossigenata, candeggina, percarbonato`,`no`,`li ossidano e li macchiano`],
+ [`Anticalcari acidi`,`no`,`Altroconsumo li sconsiglia su rame, argento e oro`]],src:[`ac_test`]},
+vetro:{n:`Vetro e specchi`,tip:`Quasi tutto va bene; il problema sono gli aloni.`,r:[
+ [`Acqua demineralizzata, alcol, una goccia di detersivo`,`si`,`la ricetta vetri`],
+ [`Acido citrico al 10%`,`si`,`solo per il calcare (box doccia)`],
+ [`Aceto da solo`,`cauto`,`toglie il calcare ma non il grasso: aloni`],
+ [`Abrasivi`,`cauto`,`no su vetri trattati o antiriflesso`]],src:[`ac_vetri`]},
+vetroceramica:{n:`Vetroceramica e induzione`,tip:`Raschietto e prodotti non abrasivi.`,r:[
+ [`Raschietto a lama`,`si`,`sullo sporco bruciato, a piano freddo`],
+ [`Detergente per vetroceramica o poco detersivo`,`si`,`poi risciacqua e asciuga`],
+ [`Creme abrasive, pagliette, spugna ruvida`,`no`,`righe permanenti`],
+ [`Zucchero o plastica fusi lasciati raffreddare`,`no`,`raschiali subito: possono rovinare il vetro`]],src:[`el_hob`,`bosch_scr`,`miele_hob`]},
+plastica:{n:`Plastica dura`,tip:`Resistente; gli abrasivi la opacizzano.`,r:[
+ [`Detergente, candeggina diluita, acqua ossigenata`,`si`,`nessun problema`],
+ [`Alcol 70%`,`cauto`,`occasionale: con l'uso ripetuto certe plastiche si induriscono`],
+ [`Bicarbonato`,`cauto`,`può rigare le plastiche lucide`]],src:[`cdc_chem`]},
+plexi:{n:`Plexiglass e acrilico`,tip:`Delicato: solo acqua e detergente.`,r:[
+ [`Acqua e detersivo, panno morbido`,`si`,`unico metodo sicuro`],
+ [`Alcol e solventi`,`no`,`fanno crepe sottili`],
+ [`Abrasivi`,`no`,`righe`]],src:[`cdc_chem`]},
+gomma:{n:`Gomma e guarnizioni`,tip:`Gli acidi e l'alcol ripetuti le induriscono o le gonfiano.`,r:[
+ [`Acqua e detersivo, poi asciugare`,`si`,`pulizia normale`],
+ [`Aceto`,`no`,`Bosch: attacca le parti in gomma`],
+ [`Acido citrico`,`cauto`,`occasionale e risciacquato; Bosch lo esclude in lavatrice`],
+ [`Alcol`,`cauto`,`l'uso ripetuto indurisce e gonfia la gomma`]],src:[`bosch_ace`,`bosch_cit`,`cdc_chem`]},
+smalto:{n:`Smalto (vasca, forno)`,tip:`Duro ma graffiabile; gli acidi forti lo opacizzano.`,r:[
+ [`Detergente, bicarbonato in pasta`,`si`,`sporco unto e aloni`],
+ [`Acido citrico`,`cauto`,`Altroconsumo: attenzione alle vasche smaltate; prova prima e risciacqua`],
+ [`Abrasivi forti, pagliette`,`no`,`righe`]],src:[`ac_test`,`ac_forno`]},
+tessuti:{n:`Tessuti colorati`,tip:`Gli ossidanti schiariscono i colori.`,r:[
+ [`Sapone di Marsiglia sulla macchia`,`si`,`pretrattamento`],
+ [`Percarbonato`,`cauto`,`solo colorati resistenti, dopo una prova`],
+ [`Candeggina, acqua ossigenata`,`no`,`scolorano`],
+ [`Percarbonato su lana e seta`,`no`,`le rovina`]],src:[`ac_smacch`,`ac_marsiglia`]}
+};
+</script>
+<script>
+document.getElementById('sos').innerHTML=`<div class="cols">
+<div class="warn" style="margin:0"><h4>Occhi</h4><ul><li>Sciacqua subito con acqua corrente tiepida per 15 minuti, palpebre aperte, togli le lenti a contatto.</li><li>Poi chiama un centro antiveleni o il 112, con l'etichetta in mano.</li></ul></div>
+<div class="warn" style="margin:0"><h4>Gas respirati o ingestione</h4><ul><li>Gas: esci all'aria aperta, apri le finestre, non tornare nella stanza.</li><li>Ingestione: <b>non far vomitare</b>, sciacqua la bocca, chiama subito.</li><li>Difficoltà a respirare o perdita di coscienza: <b>112</b>.</li></ul></div>
+</div>
+<h3>Centri antiveleni, attivi 24 ore su 24</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Città</th><th>Centro</th><th>Telefono</th></tr></thead><tbody>
+${[[`Milano`,`Ospedale Niguarda`,`02 66101029`],[`Pavia`,`Centro Nazionale di Informazione Tossicologica`,`0382 24444`],[`Bergamo`,`Ospedale Papa Giovanni XXIII`,`800 883300`],[`Verona`,`Centro antiveleni Veneto`,`800 011858`],[`Firenze`,`Ospedale Careggi`,`055 7947819`],[`Roma`,`Policlinico Gemelli`,`06 3054343`],[`Roma`,`Policlinico Umberto I`,`06 49978000`],[`Roma`,`Ospedale Bambino Gesù`,`06 68593726`],[`Napoli`,`Ospedale Cardarelli`,`081 5453333`],[`Foggia`,`Azienda Ospedaliera Universitaria`,`800 183459`]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><a href="tel:${r[2].replace(/ /g,'')}">${r[2]}</a></td></tr>`).join('')}
+</tbody></table></div>
+<p class="muted">Fonti: ${L('iss_cav','ISS, elenco dei centri antiveleni')}, ${L('msd','Manuale MSD, sostanze corrosive')}, ${L('mmwr','CDC MMWR 2020')}.</p>`;
+</script>
+<button id="up" class="up" type="button" aria-label="Torna su"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROOMS={cucina:'Cucina',bagno:'Bagno',bucato:'Bucato',elettro:'Elettrodomestici',casa:'Tutta la casa'};
+const EV={alto:'Prova alta',medio:'Prova media',basso:'Prova bassa'};
+const GROUPS=[[`calcare`,`Calcare`,[`anticalcare`,`bollitore`,`caffe`,`lavatrice`,`lavastoviglie`]],[`pulizia`,`Sgrassare e pulire`,[`sgrassatore`,`multiuso`,`vetri`,`bicarbonato`]],[`cucina`,`Cucina ed elettrodomestici`,[`induzione`,`microonde`,`frigorifero`,`lavastoviglie-filtro`]],[`pavimenti`,`Pavimenti e superfici`,[`gres`,`parquet`,`cotto`,`marmo`]],[`disinfezione`,`Disinfettare`,[`quando-disinfettare`,`alcol70`,`perossido`,`candeggina`]],[`bucato`,`Bucato e lavatrice`,[`percarbonato`,`marsiglia`,`soda`,`guarnizione`]],[`problemi`,`Problemi specifici`,[`muffa`,`fughe`,`scarichi`,`argento`]]];
+const ico=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+const chev='<span class="chev" aria-hidden="true">'+ico('<path d="m6 9 6 6 6-6"/>')+'</span>';
+const list=(a)=>a&&a.length?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+const src=(keys)=>'<ol class="src">'+keys.map(k=>{const s=S[k];return s?'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+s.t+'</a></li>':''}).join('')+'</ol>';
+const table=(head,rows,cls='')=>'<div class="tbl"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th'+(h.startsWith('#')?' class="num"':'')+'>'+h.replace(/^#/,'')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(head[i].startsWith('#')?' class="num"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const more=(title,body)=>'<details class="more"><summary>'+title+chev+'</summary><div>'+body+'</div></details>';
+const facts=q=>q?'<dl class="facts">'+[[`Dose`,q[0]],[`Posa`,q[1]],[`Si conserva`,q[2]],[`Costo`,q[3]]].filter(([k,v])=>v&&v!=='—').map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>':'';
+
+function card(r){
+ const q=Q[r.id];
+ return '<details class="card" name="ricetta" id="'+r.id+'" data-rooms="'+r.rooms.join(' ')+'" data-ev="'+r.ev+'">'+
+ '<summary><span class="ttl">'+r.t+'</span>'+chev+'<span class="sub">'+(q?q[0]:r.s)+'</span><span class="tags"><span class="tag ev '+r.ev+'">'+EV[r.ev]+'</span><span class="where">'+r.s+'</span></span></summary>'+
+ '<div class="body">'+
+ '<p class="verdict"><b>'+r.v+'</b></p>'+
+ facts(q)+
+ more('Perché funziona','<p>'+r.why+'</p>')+
+ (r.ing?'<h3>Ingredienti</h3>'+table(['Ingrediente','500 ml','1 litro'],r.ing,'ing'):'')+
+ (r.extra||'')+
+ (r.steps?'<h3>Preparazione</h3><ol class="steps">'+r.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')+
+ '<h3>Come si usa</h3><p>'+r.use+'</p>'+
+ '<div class="cols"><div class="yes"><h4>'+ico('<path d="m5 12 5 5 9-10"/>')+'Sì su</h4>'+list(r.yes)+'</div><div class="no"><h4>'+ico('<path d="M6 6l12 12M18 6 6 18"/>')+'No su</h4>'+list(r.no)+'</div></div>'+
+ '<div class="warn"><h4>Sicurezza</h4>'+list(r.safe)+'</div>'+
+ (r.keep&&r.keep!=='—'?'<h3>Conservazione</h3><p>'+r.keep+'</p>':'')+
+ (r.cost?'<h3>Costo</h3>'+table(['Voce','#Fai da te','#Commerciale'],r.cost,'stack')+(r.costNote?'<p class="muted">'+r.costNote+'</p>':''):'')+
+ more('Fonti ('+r.src.length+')',src(r.src))+
+ '<button type="button" class="btn close">Chiudi scheda</button>'+
+ '</div></details>';
+}
+
+/* elenco ricette per gruppi */
+const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+$('#list').innerHTML=GROUPS.map(([g,label,ids])=>'<div class="grp" id="g-'+g+'" data-g="'+g+'"><h3 class="gh">'+label+'</h3><div class="cards">'+ids.map(id=>card(byId[id])).join('')+'</div></div>').join('');
+
+/* tabelle fisse */
+for(const [id,head,rows,cls] of TABLES){const el=$('#'+id);if(el)el.innerHTML=table(head,rows,cls);}
+
+/* filtri e ricerca */
+const state={room:'all',ev:'all',q:''};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const cards=[...document.querySelectorAll('details.card')];
+const text=new Map(cards.map(c=>[c,norm(c.textContent)]));
+const match=(c,room,ev,words)=>(room==='all'||c.dataset.rooms.split(' ').includes(room))&&(ev==='all'||c.dataset.ev===ev)&&words.every(w=>text.get(c).includes(w));
+function apply(){
+ const words=norm(state.q).split(/\s+/).filter(Boolean);
+ let n=0;
+ for(const c of cards){const ok=match(c,state.room,state.ev,words);c.hidden=!ok;if(ok)n++;}
+ for(const g of document.querySelectorAll('.grp'))g.hidden=!g.querySelector('details.card:not([hidden])');
+ for(const b of document.querySelectorAll('.chip[data-room]'))b.querySelector('.n').textContent=cards.filter(c=>match(c,b.dataset.room,state.ev,words)).length;
+ $('#count').textContent=n===cards.length?n+' ricette':n+' di '+cards.length;
+ $('#empty').style.display=n?'none':'block';
+ $('.search').classList.toggle('has',!!state.q);
+ try{localStorage.setItem('pfd-filtri',JSON.stringify({room:state.room,ev:state.ev}))}catch(e){}
+}
+function press(group,val){for(const b of document.querySelectorAll('.chip[data-'+group+']'))b.setAttribute('aria-pressed',String(b.dataset[group]===val))}
+function resetAll(){state.room='all';state.ev='all';state.q='';$('#q').value='';press('room','all');press('ev','all');apply();}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.room){state.room=b.dataset.room;press('room',state.room)}
+ if(b.dataset.ev){state.ev=state.ev===b.dataset.ev?'all':b.dataset.ev;press('ev',state.ev)}
+ apply();
+});
+$('#q').addEventListener('input',e=>{state.q=e.target.value;apply();});
+$('#clear').addEventListener('click',()=>{$('#q').value='';state.q='';apply();$('#q').focus();});
+$('#reset').addEventListener('click',resetAll);
+try{const f=JSON.parse(localStorage.getItem('pfd-filtri')||'{}');if(f.room&&(f.room==='all'||ROOMS[f.room]))state.room=f.room;if(f.ev&&(f.ev==='all'||EV[f.ev]))state.ev=f.ev;}catch(e){}
+press('room',state.room);press('ev',state.ev);apply();
+
+/* apertura: porta la scheda in cima, sotto la barra */
+const barH=()=>$('.bar').offsetHeight+8;
+function reveal(el){const y=el.getBoundingClientRect().top;if(y<barH()||y>innerHeight*.6)scrollTo({top:scrollY+y-barH(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+for(const c of cards)c.addEventListener('toggle',()=>{if(c.open)requestAnimationFrame(()=>reveal(c));});
+document.addEventListener('click',e=>{const b=e.target.closest('.close');if(!b)return;const c=b.closest('details.card');c.open=false;reveal(c);});
+
+/* link a una scheda: aprila anche se è filtrata */
+function openId(id){const el=id&&document.getElementById(id);if(!el||el.tagName!=='DETAILS')return false;if(el.hidden)resetAll();el.open=true;requestAnimationFrame(()=>reveal(el));return true;}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(openId(a.getAttribute('href').slice(1)))e.preventDefault();});
+addEventListener('hashchange',()=>openId(location.hash.slice(1)));openId(location.hash.slice(1));
+
+/* torna su */
+const up=$('#up');addEventListener('scroll',()=>up.classList.toggle('show',scrollY>900),{passive:true});
+up.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- calcolatore di diluizioni ---------- */
+const PRE=[
+ [`Candeggina 0,1%`,`liq`,5,0.1,1000,`disinfezione delle superfici`],
+ [`Candeggina 0,5%`,`liq`,5,0.5,1000,`dopo vomito, feci, sangue`],
+ [`Alcol 70% da 90°`,`liq`,90,70,1000,`disinfettante`],
+ [`Alcol 70% da 95°`,`liq`,95,70,1000,`disinfettante`],
+ [`Anticalcare 20%`,`pol`,0,20,1000,`acido citrico, spray`],
+ [`Vetri 10%`,`pol`,0,10,500,`acido citrico, solo calcare sui vetri`],
+ [`Macchina del caffè 6%`,`pol`,0,6,500,`acido citrico`],
+ [`Lavastoviglie 15%`,`pol`,0,15,1000,`acido citrico, ciclo a vuoto`]
+];
+const num=v=>parseFloat(String(v).replace(',','.'));
+const fmt=(x,d=0)=>x.toLocaleString('it-IT',{maximumFractionDigits:d});
+let mode=`liq`;
+$('#presets').innerHTML=PRE.map((p,i)=>'<button type="button" class="chip" data-pre="'+i+'" aria-pressed="false">'+p[0]+'</button>').join('');
+function setMode(m){mode=m;for(const b of document.querySelectorAll('.segb'))b.setAttribute('aria-pressed',String(b.dataset.mode===m));$('#f-from').hidden=m==='pol';calc();}
+function calc(){
+ const from=num($('#c-from').value),to=num($('#c-to').value),vol=num($('#c-vol').value);
+ const out=$('#c-out'),note=$('#c-note');note.textContent='';
+ if(!(to>0)||!(vol>0)||(mode==='liq'&&!(from>0))){out.innerHTML='<span class="muted">Inserisci concentrazioni e quantità.</span>';return;}
+ if(mode==='liq'){
+  if(to>=from){out.innerHTML='<b>La concentrazione voluta deve essere più bassa di quella del prodotto.</b>';return;}
+  const p=vol*to/from;
+  out.innerHTML='<span class="big">'+fmt(p,p<10?1:0)+' ml</span><span>di prodotto, poi acqua fino a <b>'+fmt(vol)+' ml</b> (circa '+fmt(vol-p)+' ml d\'acqua)</span>';
+  note.textContent='Formula: ml di prodotto = quantità × concentrazione voluta ÷ concentrazione del prodotto. Si porta a volume perché alcol e acqua mescolati si contraggono un po\'.';
+ }else{
+  const g=vol*to/100;
+  out.innerHTML='<span class="big">'+fmt(g,g<10?1:0)+' g</span><span>di polvere, poi acqua fino a <b>'+fmt(vol)+' ml</b></span>';
+  note.textContent='Percentuale peso su volume: 20% = 20 g ogni 100 ml. Un cucchiaio raso ≈ 15 g.';
+ }
+}
+document.addEventListener('click',e=>{
+ const s=e.target.closest('.segb');if(s){setMode(s.dataset.mode);return;}
+ const b=e.target.closest('[data-pre]');if(!b)return;
+ const p=PRE[b.dataset.pre];for(const x of document.querySelectorAll('[data-pre]'))x.setAttribute('aria-pressed',String(x===b));
+ if(p[1]==='liq')$('#c-from').value=p[2];$('#c-to').value=p[3];$('#c-vol').value=p[4];setMode(p[1]);
+});
+for(const id of ['c-from','c-to','c-vol'])$('#'+id).addEventListener('input',()=>{for(const x of document.querySelectorAll('[data-pre]'))x.setAttribute('aria-pressed','false');calc();});
+setMode('liq');
+
+/* ---------- guida per materiale ---------- */
+const MK=Object.keys(MAT);
+let matSel=MK[0];
+try{const m=localStorage.getItem('pfd-mat');if(MAT[m])matSel=m;}catch(e){}
+$('#mat-sel').innerHTML=MK.map(k=>'<option value="'+k+'">'+MAT[k].n+'</option>').join('');
+const VERD={si:['Sì','ok'],cauto:['Con cautela','md'],no:['No','dg']};
+function showMat(k){
+ matSel=k;try{localStorage.setItem('pfd-mat',k)}catch(e){}
+ $('#mat-sel').value=k;
+ const m=MAT[k];
+ const rows=m.r.map(([prod,v,why])=>'<li class="mr '+v+'"><span class="mv">'+VERD[v][0]+'</span><span><b>'+prod+'</b><br><span class="muted">'+why+'</span></span></li>').join('');
+ $('#mat-out').innerHTML='<div class="panel"><p class="mat-tip">'+m.tip+'</p><ul class="mlist">'+rows+'</ul>'+(m.src?'<p class="muted">Fonti: '+m.src.map(s=>L(s,S[s].t.split(',')[0])).join(' · ')+'</p>':'')+'</div>';
+}
+$('#mat-sel').addEventListener('change',e=>showMat(e.target.value));
+showMat(matSel);
+
+/* ---------- manutenzione ---------- */
+const DUR={dolce:`Con acqua dolce i lavori contro il calcare si possono fare più di rado.`,media:`Se non conosci la durezza: la trovi sul sito del tuo gestore dell'acquedotto o in bolletta, in gradi francesi (°f).`,dura:`Con acqua dura il calcare si forma prima: intervalli più brevi.`};
+let done={};try{done=JSON.parse(localStorage.getItem('pfd-fatto')||'{}')}catch(e){}
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d;};
+const dstr=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function parseIso(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function renderMnt(){
+ const h=$('#durezza').value;$('#durezza-nota').textContent=DUR[h];
+ $('#mnt').innerHTML='<div class="cards">'+MNT.map(t=>{
+  const every=t.calc?t.d[h]:t.d;
+  const last=done[t.id]?parseIso(done[t.id]):null;
+  let st='<span class="st new">Mai segnato</span>',next='';
+  if(last){const nx=new Date(last);nx.setDate(nx.getDate()+every);const left=Math.round((nx-today())/864e5);
+   st=left<0?'<span class="st late">In ritardo di '+(-left)+' g</span>':left<=7?'<span class="st soon">Tra '+left+' g</span>':'<span class="st ok">Tra '+left+' g</span>';
+   next='Ultima volta '+dstr(last)+' · prossima '+dstr(nx);}
+  return '<div class="mrow"><div class="mi"><b>'+t.t+'</b><span class="muted">Ogni '+(every===7?'settimana':every===14?'2 settimane':every===30?'mese':every===365?'anno':every%30===0?every/30+' mesi':every+' giorni')+(t.calc?' con acqua '+h:'')+(t.link?' · <a href="#'+t.link+'">come si fa</a>':'')+'</span>'+(next?'<span class="muted">'+next+'</span>':'')+'</div><div class="ma">'+st+'<button type="button" class="btn sm" data-done="'+t.id+'">Fatto oggi</button>'+(last?'<button type="button" class="btn sm ghost" data-undo="'+t.id+'" aria-label="Annulla la data per '+t.t+'">Annulla</button>':'')+'</div></div>';
+ }).join('')+'</div><p class="muted">Frequenze: '+MNTSRC+'</p>';
+}
+try{const h=localStorage.getItem('pfd-durezza');if(h)$('#durezza').value=h;}catch(e){}
+$('#durezza').addEventListener('change',()=>{try{localStorage.setItem('pfd-durezza',$('#durezza').value)}catch(e){}renderMnt();});
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-done]'),u=e.target.closest('[data-undo]');if(!d&&!u)return;
+ if(d)done[d.dataset.done]=iso(today());else delete done[u.dataset.undo];
+ try{localStorage.setItem('pfd-fatto',JSON.stringify(done))}catch(e){}renderMnt();
+});
+renderMnt();
+
+/* ---------- costi con prezzi modificabili ---------- */
+let price={};try{price=JSON.parse(localStorage.getItem('pfd-prezzi')||'{}')}catch(e){}
+const pv=k=>price[k]!=null&&!isNaN(price[k])?price[k]:ING[k][2];
+$('#prezzi').innerHTML=Object.entries(ING).map(([k,[n,u]])=>'<label class="field row"><span>'+n+'</span><span class="inp"><input id="p-'+k+'" data-nohot data-price="'+k+'" type="number" inputmode="decimal" min="0" step="0.01" value="'+pv(k)+'"><i>€/'+u+'</i></span></label>').join('');
+function renderCost(){
+ const rows=COST.map(([id,label,unit,mix,comm,note])=>{const c=Object.entries(mix).reduce((s,[k,q])=>s+q*pv(k),0);return ['<a href="#'+id+'">'+label+'</a>',c.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'+unit,comm,note];});
+ $('#t-costi').innerHTML=table(['Ricetta','#Fai da te','#Commerciale','Nota'],rows,'stack');
+}
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.price;if(!k)return;price[k]=num(e.target.value);try{localStorage.setItem('pfd-prezzi',JSON.stringify(price))}catch(x){}renderCost();});
+$('#prezzi-reset').addEventListener('click',()=>{price={};try{localStorage.removeItem('pfd-prezzi')}catch(x){}for(const [k,v] of Object.entries(ING))$('#p-'+k).value=v[2];renderCost();});
+renderCost();
+
+/* ---------- etichette ---------- */
+const labOk=r=>Q[r.id]&&r.ing&&LAB[r.id];
+$('#labels').innerHTML=R.filter(labOk).map(r=>'<label class="lab"><input type="checkbox" class="lab-ck" id="l-'+r.id+'" checked data-nohot><span class="lab-c"><b>'+LAB[r.id][0]+'</b><span>'+Q[r.id][0]+'</span><span class="lab-hz">'+LAB[r.id][1]+'</span><span class="lab-d">Preparato il ____/____/________</span></span></label>').join('');
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+if(framed){$('#lab-print').hidden=true;$('#lab-hint').textContent='Per stampare, apri il file index.html dal computer: qui la stampa non è disponibile.';}
+$('#lab-print').addEventListener('click',()=>{document.body.classList.add('print-labels');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-labels'),500);});
+
+/* lista della spesa con spunte */
+let got={};try{got=JSON.parse(localStorage.getItem('pfd-spesa')||'{}')}catch(e){}
+for(const i of document.querySelectorAll('.shop input[type=checkbox]')){i.checked=!!got[i.id];i.closest('tr').classList.toggle('got',i.checked);
+ i.addEventListener('change',()=>{got[i.id]=i.checked;i.closest('tr').classList.toggle('got',i.checked);try{localStorage.setItem('pfd-spesa',JSON.stringify(got))}catch(e){}});}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-nohot]),textarea,select:not([data-nohot])').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
